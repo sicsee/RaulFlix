@@ -1,0 +1,85 @@
+# RaulFlix
+
+Tracker pessoal de filmes para dois perfis (**Nicolas** e **Ester**), inspirado no Letterboxd.
+
+## Stack
+
+- **Next.js 16** (App Router) + TypeScript
+- **Tailwind CSS v4**
+- **Prisma** + **PostgreSQL (Neon)**
+- **TMDB API** para busca automática de filmes
+
+## Funcionalidades (MVP)
+
+- Login por senha única (sessão segura via cookie HttpOnly)
+- Dois perfis fixos: Nicolas e Ester
+- Busca de filmes pela API do TMDB
+- Cadastro de filme com avaliações separadas por perfil
+- Nota decimal de **0 a 10** (passo 0.5), review opcional, data assistida, favorito
+- Marcação **"Vimos juntos"**
+- Watchlist por perfil
+- Top 10 manual por perfil
+- Tags compartilhadas (ex.: Comfort Movie, Chorei, Cinema)
+- Dashboard, histórico, estatísticas e configurações
+- UI mobile-first com animações
+
+## Configuração
+
+1. Instale dependências:
+
+```bash
+npm install
+```
+
+2. Copie o arquivo de ambiente:
+
+```bash
+cp .env.example .env
+```
+
+3. Preencha o `.env`:
+
+- `DATABASE_URL` / `DATABASE_URL_UNPOOLED`: conexão do Neon
+- `APP_PASSWORD`: senha de acesso ao app
+- `SESSION_SECRET`: segredo longo aleatório (32+ chars)
+- `TMDB_API_KEY`: chave da API do TMDB (v3)
+
+4. Gere o client do Prisma e aplique o schema:
+
+```bash
+npm run db:generate
+npm run db:push
+npm run db:seed
+```
+
+5. Rode em desenvolvimento:
+
+```bash
+npm run dev
+```
+
+Abra [http://localhost:3000](http://localhost:3000).
+
+## Scripts
+
+- `npm run dev` — desenvolvimento
+- `npm run build` — build de produção
+- `npm run start` — inicia produção
+- `npm run db:push` — aplica schema no banco
+- `npm run db:seed` — cria perfis/tags padrão
+- `npm run db:studio` — Prisma Studio
+
+## Segurança
+
+- Senha e segredo de sessão ficam apenas no servidor (`.env`).
+- Sessão assinada com HMAC em cookie `HttpOnly`, `SameSite=Lax`, `Secure` em produção.
+- Middleware protege as rotas da aplicação.
+- Integração TMDB feita no servidor (chave não exposta ao cliente).
+
+## Estrutura
+
+- `prisma/schema.prisma` — modelo de dados
+- `src/app` — rotas (App Router)
+- `src/components` — componentes de UI
+- `src/lib` — auth, db, tmdb, utilitários
+- `docs/PLANEJAMENTO.md` — planejamento do produto

@@ -1,0 +1,151 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DATABASE_URL_UNPOOLED")
+}
+
+model Profile {
+  id          String         @id @default(cuid())
+  slug        String         @unique
+  displayName String
+  avatarUrl   String?
+  bio         String?
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+
+  movieEntries MovieEntry[]
+  watchlist    WatchlistItem[]
+  top10        Top10Item[]
+
+  @@map("profiles")
+}
+
+model Movie {
+  id               String      @id @default(cuid())
+  tmdbId           Int         @unique
+  title            String
+  originalTitle    String?
+  overview         String?
+  posterPath       String?
+  backdropPath     String?
+  releaseDate      DateTime?
+  releaseYear      Int?
+  runtimeMinutes   Int?
+  originalLanguage String?
+  tmdbRating       Decimal?    @db.Decimal(4, 1)
+  tmdbVoteCount    Int?
+  watchedTogether  Boolean     @default(false)
+  createdAt        DateTime    @default(now())
+  updatedAt        DateTime    @updatedAt
+
+  genres       MovieGenre[]
+  tags         MovieTag[]
+  movieEntries MovieEntry[]
+  watchlist    WatchlistItem[]
+  top10        Top10Item[]
+
+  @@index([title])
+  @@index([releaseYear])
+  @@index([createdAt])
+  @@index([watchedTogether])
+  @@map("movies")
+}
+
+model Genre {
+  id     Int          @id
+  name   String       @unique
+  movies MovieGenre[]
+
+  @@map("genres")
+}
+
+model MovieGenre {
+  movieId String
+  movie   Movie  @relation(fields: [movieId], references: [id], onDelete: Cascade)
+  genreId Int
+  genre   Genre  @relation(fields: [genreId], references: [id], onDelete: Cascade)
+
+  @@id([movieId, genreId])
+  @@index([genreId])
+  @@map("movie_genres")
+}
+
+model Tag {
+  id        String     @id @default(cuid())
+  name      String
+  slug      String     @unique
+  color     String?
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+
+  movies MovieTag[]
+
+  @@map("tags")
+}
+
+model MovieTag {
+  movie   Movie  @relation(fields: [movieId], references: [id], onDelete: Cascade)
+  movieId String
+  tag     Tag    @relation(fields: [tagId], references: [id], onDelete: Cascade)
+  tagId   String
+
+  @@id([movieId, tagId])
+  @@index([tagId])
+  @@map("movie_tags")
+}
+
+model MovieEntry {
+  id          String    @id @default(cuid())
+  movie       Movie     @relation(fields: [movieId], references: [id], onDelete: Cascade)
+  movieId     String
+  profile     Profile   @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  profileId   String
+  rating      Decimal?  @db.Decimal(3, 1)
+  reviewText  String?
+  watchedAt   DateTime
+  favorite    Boolean   @default(false)
+  wouldRewatch Boolean?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@unique([movieId, profileId])
+  @@index([profileId, watchedAt])
+  @@index([profileId, favorite])
+  @@index([profileId, rating])
+  @@index([movieId])
+  @@map("movie_entries")
+}
+
+model WatchlistItem {
+  id        String   @id @default(cuid())
+  movie     Movie    @relation(fields: [movieId], references: [id], onDelete: Cascade)
+  movieId   String
+  profile   Profile  @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  profileId String
+  addedAt   DateTime @default(now())
+  note      String?
+
+  @@unique([movieId, profileId])
+  @@index([profileId, addedAt])
+  @@map("watchlist_items")
+}
+
+model Top10Item {
+  id        String   @id @default(cuid())
+  profile   Profile  @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  profileId String
+  movie     Movie    @relation(fields: [movieId], references: [id], onDelete: Cascade)
+  movieId   String
+  rank      Int
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([profileId, rank])
+  @@unique([profileId, movieId])
+  @@index([profileId])
+  @@map("top10_items")
+}

@@ -1,0 +1,42 @@
+{
+  "version": "0.1.0",
+  "scripts": {
+    "build": "prisma generate && next build",
+    "dev": "next dev",
+    "db:seed": "tsx prisma/seed.ts",
+    "db:migrate": "prisma migrate dev",
+    "lint": "next lint",
+    "db:push": "prisma db push",
+    "start": "next start",
+    "db:studio": "prisma studio",
+    "db:generate": "prisma generate"
+  },
+  "dependencies": {
+    "@neon/config": "^1.14.18",
+    "@neon/env": "^2.1.21",
+    "@prisma/client": "6.19.3",
+    "clsx": "^2.1.1",
+    "framer-motion": "^15.0.2",
+    "lucide-react": "^0.577.0",
+    "next": "16.5.1",
+    "react": "19.2.4",
+    "react-dom": "19.2.4",
+    "tailwind-merge": "^3.7.3",
+    "zod": "^4.4.3"
+  },
+  "private": true,
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^22.15.0",
+    "@types/react": "^19.2.2",
+    "@types/react-dom": "^19.2.2",
+    "prisma": "6.19.3",
+    "tailwindcss": "^4.3.5",
+    "tsx": "^4.20.6",
+    "typescript": "^5.9.3"
+  },
+  "name": "raulflix",
+  "prisma": {
+    "seed": "tsx prisma/seed.ts"
+  }
+}
