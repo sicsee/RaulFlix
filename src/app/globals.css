@@ -184,6 +184,19 @@ a.btn-danger { border-radius: var(--button-radius) !important; }
 }
 
 /* Buttons */
+.btn,
+.btn-primary,
+.btn-secondary,
+.btn-ghost,
+.btn-danger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  line-height: 1.2;
+  vertical-align: middle;
+}
+
 .btn {
   display: inline-flex;
   align-items: center;
