@@ -5,12 +5,13 @@ import Link from "next/link";
 import Image from "next/image";
 import {
   Clapperboard,
+  ChevronLeft,
+  ChevronRight,
   Film,
   Flame,
   Loader2,
   Sparkles,
   Star,
-  TrendingUp,
   Trophy,
 } from "lucide-react";
 import { tmdbPosterUrl } from "@/lib/tmdb-image";
@@ -36,6 +37,10 @@ type Labels = {
   empty: string;
   error: string;
   source: string;
+  previous: string;
+  next: string;
+  page: string;
+  of: string;
 };
 
 const LABELS: Record<string, Labels> = {
@@ -49,6 +54,10 @@ const LABELS: Record<string, Labels> = {
     empty: "Nenhuma sugestão por aqui agora.",
     error: "Não foi possível carregar as sugestões agora.",
     source: "TMDB",
+    previous: "Anterior",
+    next: "Próxima",
+    page: "Página",
+    of: "de",
   },
   en: {
     title: "Suggested movies",
@@ -60,6 +69,10 @@ const LABELS: Record<string, Labels> = {
     empty: "No suggestions here right now.",
     error: "Could not load suggestions right now.",
     source: "TMDB",
+    previous: "Previous",
+    next: "Next",
+    page: "Page",
+    of: "of",
   },
 };
 
@@ -90,6 +103,8 @@ export function DiscoverStrip({ locale }: { locale: string }) {
   const t = LABELS[locale] ?? LABELS["pt-BR"];
   const [kind, setKind] = useState<Kind>("recommendations");
   const [movies, setMovies] = useState<Movie[]>([]);
+  const [page, setPage] = useState(1);
+  const [totalPages, setTotalPages] = useState(1);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const activeRef = useRef(0);
@@ -103,6 +118,7 @@ export function DiscoverStrip({ locale }: { locale: string }) {
       setError(null);
       try {
         const params = new URLSearchParams({ kind });
+        params.set("page", String(page));
         params.set("lang", locale === "en" ? "en-US" : "pt-BR");
         const res = await fetch(`/api/tmdb/discover?${params.toString()}`, {
           signal: controller.signal,
@@ -112,9 +128,10 @@ export function DiscoverStrip({ locale }: { locale: string }) {
           const data = (await res.json().catch(() => ({}))) as { error?: string };
           throw new Error(data.error || `HTTP_${res.status}`);
         }
-        const data = (await res.json()) as { movies?: Movie[] };
+        const data = (await res.json()) as { movies?: Movie[]; totalPages?: number };
         if (reqId !== activeRef.current) return;
         setMovies(Array.isArray(data.movies) ? data.movies : []);
+        setTotalPages(typeof data.totalPages === "number" ? data.totalPages : 1);
       } catch (e) {
         if ((e as Error).name === "AbortError") return;
         if (reqId !== activeRef.current) return;
@@ -127,7 +144,7 @@ export function DiscoverStrip({ locale }: { locale: string }) {
 
     void run();
     return () => controller.abort();
-  }, [kind, locale]);
+  }, [kind, locale, page]);
 
   return (
     <section className="space-y-5 sm:space-y-6" aria-labelledby="discover-title">
@@ -169,7 +186,11 @@ export function DiscoverStrip({ locale }: { locale: string }) {
               type="button"
               role="tab"
               aria-selected={active}
-              onClick={() => setKind(tab.kind)}
+              onClick={() => {
+                setPage(1);
+                setTotalPages(1);
+                setKind(tab.kind);
+              }}
               className={[
                 "inline-flex shrink-0 items-center gap-2 rounded-xl border px-3.5 py-2 text-[13px] font-medium transition-all duration-200",
                 "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]/40",
@@ -282,6 +303,32 @@ export function DiscoverStrip({ locale }: { locale: string }) {
           })}
         </div>
       )}
+
+      {!error && totalPages > 1 ? (
+        <nav className="flex items-center justify-between gap-3 pt-1" aria-label={locale.startsWith("pt") ? "Paginação das sugestões" : "Suggestions pagination"}>
+          <button
+            type="button"
+            onClick={() => setPage((current) => Math.max(1, current - 1))}
+            disabled={loading || page <= 1}
+            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-[var(--border)] bg-white/[0.025] px-3 text-sm text-[var(--fg)] transition-colors hover:bg-white/[0.06] disabled:cursor-not-allowed disabled:opacity-40 sm:px-4"
+          >
+            <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+            <span>{t.previous}</span>
+          </button>
+          <span className="text-xs tabular-nums text-[var(--muted)]" aria-live="polite">
+            {t.page} {page} {t.of} {totalPages}
+          </span>
+          <button
+            type="button"
+            onClick={() => setPage((current) => Math.min(totalPages, current + 1))}
+            disabled={loading || page >= totalPages}
+            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-[var(--border)] bg-white/[0.025] px-3 text-sm text-[var(--fg)] transition-colors hover:bg-white/[0.06] disabled:cursor-not-allowed disabled:opacity-40 sm:px-4"
+          >
+            <span>{t.next}</span>
+            <ChevronRight className="h-4 w-4" aria-hidden="true" />
+          </button>
+        </nav>
+      ) : null}
 
       {loading ? (
         <div className="flex items-center gap-2 text-xs text-[var(--muted)]" aria-live="polite">

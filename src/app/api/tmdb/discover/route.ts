@@ -22,21 +22,27 @@ export async function GET(request: NextRequest) {
   if (!KINDS.includes(kind)) {
     return NextResponse.json({ error: "INVALID_KIND" }, { status: 400 });
   }
-  const page = Number(searchParams.get("page") || "1");
+  const requestedPage = Number(searchParams.get("page") || "1");
+  const page = Math.max(1, Math.min(Number.isFinite(requestedPage) ? requestedPage : 1, 40));
+  const tmdbPage = Math.ceil(page / 2);
+  const offset = ((page - 1) % 2) * 10;
   const id = Number(searchParams.get("id") || "0");
   const lang = searchParams.get("lang") === "en-US" ? "en-US" : "pt-BR";
 
   try {
     if (kind === "recommendations") {
       const signals = await getMovieRecommendationSignals();
-      const data = await getPersonalizedDiscoverMovies(signals.genreIds, page, lang);
+      const data = await getPersonalizedDiscoverMovies(signals.genreIds, tmdbPage, lang);
       const saved = new Set(signals.movieIds);
-      const movies = data.results.filter((movie) => !saved.has(movie.id));
-      return NextResponse.json({ movies }, { headers: { "Cache-Control": "private, max-age=300" } });
+      const movies = data.results.filter((movie) => !saved.has(movie.id)).slice(offset, offset + 10);
+      const totalPages = Math.max(1, Math.min(data.total_pages || 1, 20) * 2);
+      return NextResponse.json({ movies, page, totalPages }, { headers: { "Cache-Control": "private, max-age=300" } });
     }
 
-    const data = await getDiscoverMovies(kind, page, lang, id || undefined);
-    return NextResponse.json({ movies: data.results }, { headers: { "Cache-Control": "public, max-age=1800" } });
+    const data = await getDiscoverMovies(kind, tmdbPage, lang, id || undefined);
+    const movies = data.results.slice(offset, offset + 10);
+    const totalPages = Math.max(1, Math.min(data.total_pages || 1, 20) * 2);
+    return NextResponse.json({ movies, page, totalPages }, { headers: { "Cache-Control": "public, max-age=1800" } });
   } catch (err) {
     const message = err instanceof Error ? err.message : "TMDB_ERROR";
     return NextResponse.json({ error: message }, { status: 500 });
