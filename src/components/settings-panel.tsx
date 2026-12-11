@@ -3,11 +3,12 @@
 import { useEffect, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { startRegistration } from "@simplewebauthn/browser";
-import { Fingerprint, Trash2, Plus, Globe, ShieldCheck, Loader2, KeyRound, Smartphone } from "lucide-react";
+import { Fingerprint, Trash2, Plus, Globe, ShieldCheck, Loader2, KeyRound, Smartphone, Volume2, VolumeX } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import type { Dictionary, Locale } from "@/lib/i18n";
+import { getUiSoundsEnabled, playUiSound, setUiSoundsEnabled } from "@/lib/ui-sounds";
 
 type Passkey = {
   id: string;
@@ -34,6 +35,7 @@ export function SettingsPanel({
   const [registering, setRegistering] = useState(false);
   const [webauthnReady, setWebauthnReady] = useState<boolean | null>(null);
   const [label, setLabel] = useState("");
+  const [soundsEnabled, setSoundsEnabled] = useState(false);
   const [message, setMessage] = useState<{ type: "ok" | "err"; text: string } | null>(null);
   const [isPending, startTransition] = useTransition();
 
@@ -52,12 +54,20 @@ export function SettingsPanel({
 
   useEffect(() => {
     loadPasskeys();
+    setSoundsEnabled(getUiSoundsEnabled());
     setWebauthnReady(
       typeof window !== "undefined" &&
         window.isSecureContext &&
         typeof window.PublicKeyCredential !== "undefined",
     );
   }, []);
+
+  function toggleSounds() {
+    const next = !soundsEnabled;
+    setSoundsEnabled(next);
+    setUiSoundsEnabled(next);
+    if (next) playUiSound("success", true);
+  }
 
   async function registerPasskey() {
     setRegistering(true);
@@ -198,6 +208,36 @@ export function SettingsPanel({
               <span className="text-base">🇺🇸</span> English
             </button>
           </div>
+        </CardContent>
+      </Card>
+
+      {/* Interface sounds */}
+      <Card>
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2 text-base">
+            {soundsEnabled ? <Volume2 className="h-4 w-4 text-[var(--accent)]" /> : <VolumeX className="h-4 w-4 text-[var(--accent)]" />}
+            {locale === "pt" ? "Sons da interface" : "Interface sounds"}
+          </CardTitle>
+          <p className="text-sm text-[var(--muted)]">
+            {locale === "pt" ? "Ative sons suaves para ações como favoritar e salvar." : "Enable subtle sounds for actions like favoriting and saving."}
+          </p>
+        </CardHeader>
+        <CardContent>
+          <button
+            type="button"
+            role="switch"
+            aria-checked={soundsEnabled}
+            onClick={toggleSounds}
+            className={`inline-flex min-h-12 w-full items-center justify-between gap-4 rounded-xl border px-4 py-2.5 text-left text-sm transition sm:w-auto sm:min-w-64 ${soundsEnabled ? "border-[var(--accent)]/40 bg-[var(--accent)]/10 text-[var(--fg)]" : "border-[var(--border)] bg-white/[0.02] text-[var(--muted)]"}`}
+          >
+            <span>{locale === "pt" ? "Reproduzir sons" : "Play interface sounds"}</span>
+            <span className="inline-flex items-center gap-3">
+              <span className="text-xs font-semibold">{soundsEnabled ? (locale === "pt" ? "Ativos" : "On") : (locale === "pt" ? "Desativados" : "Off")}</span>
+              <span className={`relative h-6 w-11 rounded-full transition-colors ${soundsEnabled ? "bg-[var(--accent)]" : "bg-white/15"}`} aria-hidden="true">
+                <span className={`absolute top-0.5 h-5 w-5 rounded-full bg-white shadow transition-transform ${soundsEnabled ? "translate-x-[22px]" : "translate-x-0.5"}`} />
+              </span>
+            </span>
+          </button>
         </CardContent>
       </Card>
 

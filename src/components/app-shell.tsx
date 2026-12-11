@@ -15,12 +15,9 @@ import {
   X,
   Film,
   Search,
-  Volume2,
-  VolumeX,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { Dictionary, Locale } from "@/lib/i18n";
-import { getUiSoundsEnabled, playUiSound, setUiSoundsEnabled } from "@/lib/ui-sounds";
 
 type Profile = { name: string; slug: string; avatarUrl: string | null };
 
@@ -39,8 +36,6 @@ export function AppShell({
   const router = useRouter();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [loggingOut, setLoggingOut] = useState(false);
-  const [soundsEnabled, setSoundsEnabled] = useState(false);
-  const soundsLabel = locale === "pt" ? "Sons da interface" : "Interface sounds";
 
   const nav = [
     { href: "/", label: dict.nav.home, icon: Home, match: (p: string) => p === "/" },
@@ -73,17 +68,6 @@ export function AppShell({
   useEffect(() => {
     setMobileOpen(false);
   }, [pathname]);
-
-  useEffect(() => {
-    setSoundsEnabled(getUiSoundsEnabled());
-  }, []);
-
-  function toggleSounds() {
-    const next = !soundsEnabled;
-    setSoundsEnabled(next);
-    setUiSoundsEnabled(next);
-    if (next) playUiSound("success", true);
-  }
 
   // lock scroll when drawer open
   useEffect(() => {
@@ -188,19 +172,6 @@ export function AppShell({
             <Plus size={17} strokeWidth={2} />
             <span>{dict.nav.addMovie}</span>
           </Link>
-
-          <button
-            type="button"
-            onClick={toggleSounds}
-            aria-pressed={soundsEnabled}
-            className="flex w-full items-center justify-between gap-3 rounded-xl border border-[var(--border)] bg-white/[0.02] px-3 py-2.5 text-xs text-[var(--muted)] transition-colors hover:bg-white/[0.05] hover:text-[var(--text)]"
-          >
-            <span className="inline-flex items-center gap-2">
-              {soundsEnabled ? <Volume2 size={15} /> : <VolumeX size={15} />}
-              {soundsLabel}
-            </span>
-            <span>{soundsEnabled ? (locale === "pt" ? "Ativos" : "On") : (locale === "pt" ? "Desativados" : "Off")}</span>
-          </button>
 
           <div className="flex items-center justify-between gap-3 rounded-xl border border-[var(--border)] bg-white/[0.02] px-3 py-2.5">
             <div className="flex items-center gap-2 min-w-0">
@@ -324,18 +295,6 @@ export function AppShell({
             </nav>
 
             <div className="p-4 border-t border-[var(--border)] space-y-3 bg-[#0b0f15]">
-              <button
-                type="button"
-                onClick={toggleSounds}
-                aria-pressed={soundsEnabled}
-                className="flex min-h-11 w-full items-center justify-between gap-3 rounded-xl border border-[var(--border)] bg-white/[0.02] px-3 text-sm text-[var(--muted)]"
-              >
-                <span className="inline-flex items-center gap-2">
-                  {soundsEnabled ? <Volume2 size={16} /> : <VolumeX size={16} />}
-                  {soundsLabel}
-                </span>
-                <span className="text-xs">{soundsEnabled ? (locale === "pt" ? "Ativos" : "On") : (locale === "pt" ? "Desativados" : "Off")}</span>
-              </button>
               <Link
                 href="/add"
                 onClick={() => setMobileOpen(false)}
