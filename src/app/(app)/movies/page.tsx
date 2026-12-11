@@ -55,7 +55,7 @@ export default async function MoviesPage({
   };
 
   const [{ items, total, page, pageSize }, genres, tags] = await Promise.all([
-    listMovies(filters),
+    listMovies({ ...filters, status: "WATCHED" }),
     listDistinctGenres(),
     listTags(),
   ]);
