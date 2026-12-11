@@ -78,7 +78,7 @@ export default async function WatchlistPage({ searchParams }: Props) {
             </p>
           ) : null}
           <Link
-            href="/add"
+            href="/add?status=WATCHLIST"
             className="btn-primary inline-flex min-h-11 w-full items-center justify-center gap-2 px-4 py-2.5 text-sm sm:w-auto"
           >
             <Plus size={16} />
@@ -109,7 +109,7 @@ export default async function WatchlistPage({ searchParams }: Props) {
           actionLabel={dict.watchlist_page.emptyCta}
           actionHref="/movies"
           secondaryLabel={dict.nav.addMovie}
-          secondaryHref="/add"
+          secondaryHref="/add?status=WATCHLIST"
         />
       ) : (
         <>

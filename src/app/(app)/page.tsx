@@ -196,7 +196,7 @@ export default async function DashboardPage() {
                 : "When you find something to watch, save it here so you don't forget."
             }
             action={
-              <Link href="/add" className="btn-secondary inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold">
+              <Link href="/add?status=WATCHLIST" className="btn-secondary inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold">
                 <Plus size={15} />
                 {isPt ? "Adicionar à watchlist" : "Add to watchlist"}
               </Link>

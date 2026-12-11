@@ -195,21 +195,21 @@ function todayISO() {
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 }
 
-function makeDefaultProfileDraft(): ProfileEntryDraft {
+function makeDefaultProfileDraft(status: EntryStatus = "WATCHED"): ProfileEntryDraft {
   return {
     enabled: true,
-    status: "WATCHED",
+    status,
     rating: null,
     reviewShort: "",
-    watchedDate: todayISO(),
+    watchedDate: status === "WATCHED" ? todayISO() : "",
     isFavorite: false,
   };
 }
 
-function makeDefaultDraft(): Draft {
+function makeDefaultDraft(status: EntryStatus = "WATCHED"): Draft {
   return {
-    nicolas: makeDefaultProfileDraft(),
-    ester: { ...makeDefaultProfileDraft(), enabled: false },
+    nicolas: makeDefaultProfileDraft(status),
+    ester: { ...makeDefaultProfileDraft(status), enabled: false },
     tags: [],
   };
 }
@@ -218,10 +218,12 @@ export function AddMovieFlow({
   tags,
   initialTags,
   locale,
+  initialStatus = "WATCHED",
 }: {
   tags?: { id: string; name: string; slug: string }[];
   initialTags?: { id: string; name: string; slug: string }[];
   locale: string;
+  initialStatus?: EntryStatus;
 }) {
   const availableTags = tags ?? initialTags ?? [];
   const t = locale === "pt" || locale.startsWith("pt-") ? pt : en;
@@ -239,7 +241,7 @@ export function AddMovieFlow({
   const [loadingDetails, setLoadingDetails] = useState<number | null>(null);
   const [modalOpen, setModalOpen] = useState(false);
 
-  const [draft, setDraft] = useState<Draft>(() => makeDefaultDraft());
+  const [draft, setDraft] = useState<Draft>(() => makeDefaultDraft(initialStatus));
   const [tagInput, setTagInput] = useState("");
   const [saving, setSaving] = useState(false);
   const [saveError, setSaveError] = useState<string | null>(null);
@@ -323,7 +325,7 @@ export function AddMovieFlow({
       setSelected(m);
       setModalOpen(true);
       // reset draft when selecting a new movie (keep tags? reset to clean)
-      setDraft(makeDefaultDraft());
+      setDraft(makeDefaultDraft(initialStatus));
       setSuccess(false);
     } catch (err) {
       setSearchError(err instanceof Error ? err.message : t.saveError);
@@ -415,10 +417,10 @@ export function AddMovieFlow({
       const movieId = data?.movie?.id as string | undefined;
       setSuccess(true);
       if (movieId) {
-        router.push(`/movies/${movieId}`);
+        router.push(initialStatus === "WATCHLIST" ? "/watchlist" : `/movies/${movieId}`);
         router.refresh();
       } else {
-        router.push("/movies");
+        router.push(initialStatus === "WATCHLIST" ? "/watchlist" : "/movies");
         router.refresh();
       }
     } catch (err) {

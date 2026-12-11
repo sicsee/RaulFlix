@@ -4,8 +4,17 @@ import { AddMovieFlow } from "@/components/add-movie-flow";
 
 export const dynamic = "force-dynamic";
 
-export default async function AddPage() {
-  const [{ locale, dict }, tags] = await Promise.all([getI18n(), listTags()]);
+type Props = {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+};
+
+function firstParam(value: string | string[] | undefined) {
+  return Array.isArray(value) ? value[0] : value;
+}
+
+export default async function AddPage({ searchParams }: Props) {
+  const [params, { locale, dict }, tags] = await Promise.all([searchParams, getI18n(), listTags()]);
+  const initialStatus = firstParam(params.status) === "WATCHLIST" ? "WATCHLIST" : "WATCHED";
   return (
     <div className="space-y-6">
       <div>
@@ -16,6 +25,7 @@ export default async function AddPage() {
       <AddMovieFlow
         initialTags={tags.map((t) => ({ id: t.id, name: t.name, slug: t.slug }))}
         locale={locale}
+        initialStatus={initialStatus}
       />
     </div>
   );
