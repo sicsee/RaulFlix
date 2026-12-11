@@ -24,25 +24,36 @@ export async function GET(request: NextRequest) {
   }
   const requestedPage = Number(searchParams.get("page") || "1");
   const page = Math.max(1, Math.min(Number.isFinite(requestedPage) ? requestedPage : 1, 40));
-  const tmdbPage = Math.ceil(page / 2);
-  const offset = ((page - 1) % 2) * 10;
-  const id = Number(searchParams.get("id") || "0");
   const lang = searchParams.get("lang") === "en-US" ? "en-US" : "pt-BR";
 
   try {
-    if (kind === "recommendations") {
-      const signals = await getMovieRecommendationSignals();
-      const data = await getPersonalizedDiscoverMovies(signals.genreIds, tmdbPage, lang);
-      const saved = new Set(signals.movieIds);
-      const movies = data.results.filter((movie) => !saved.has(movie.id)).slice(offset, offset + 10);
-      const totalPages = Math.max(1, Math.min(data.total_pages || 1, 20) * 2);
-      return NextResponse.json({ movies, page, totalPages }, { headers: { "Cache-Control": "private, max-age=300" } });
+    const signals = kind === "recommendations" ? await getMovieRecommendationSignals() : null;
+    const saved = new Set(signals?.movieIds ?? []);
+    const seen = new Set<number>();
+    const collected: Awaited<ReturnType<typeof getDiscoverMovies>>["results"] = [];
+    const start = (page - 1) * 10;
+    const end = start + 10;
+    let sourcePages = 20;
+
+    for (let sourcePage = 1; sourcePage <= sourcePages && collected.length <= end; sourcePage += 1) {
+      const data = kind === "recommendations"
+        ? await getPersonalizedDiscoverMovies(signals?.genreIds ?? [], sourcePage, lang)
+        : await getDiscoverMovies(kind, sourcePage, lang);
+      sourcePages = Math.max(1, Math.min(data.total_pages || 1, 20));
+
+      for (const movie of data.results) {
+        if (saved.has(movie.id) || seen.has(movie.id)) continue;
+        seen.add(movie.id);
+        collected.push(movie);
+      }
     }
 
-    const data = await getDiscoverMovies(kind, tmdbPage, lang, id || undefined);
-    const movies = data.results.slice(offset, offset + 10);
-    const totalPages = Math.max(1, Math.min(data.total_pages || 1, 20) * 2);
-    return NextResponse.json({ movies, page, totalPages }, { headers: { "Cache-Control": "public, max-age=1800" } });
+    const movies = collected.slice(start, end);
+    const hasMore = collected.length > end;
+    const headers = kind === "recommendations"
+      ? { "Cache-Control": "private, max-age=300" }
+      : { "Cache-Control": "public, max-age=1800" };
+    return NextResponse.json({ movies, page, hasMore }, { headers });
   } catch (err) {
     const message = err instanceof Error ? err.message : "TMDB_ERROR";
     return NextResponse.json({ error: message }, { status: 500 });

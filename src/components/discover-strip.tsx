@@ -40,7 +40,6 @@ type Labels = {
   previous: string;
   next: string;
   page: string;
-  of: string;
 };
 
 const LABELS: Record<string, Labels> = {
@@ -57,7 +56,6 @@ const LABELS: Record<string, Labels> = {
     previous: "Anterior",
     next: "Próxima",
     page: "Página",
-    of: "de",
   },
   en: {
     title: "Suggested movies",
@@ -72,7 +70,6 @@ const LABELS: Record<string, Labels> = {
     previous: "Previous",
     next: "Next",
     page: "Page",
-    of: "of",
   },
 };
 
@@ -104,7 +101,7 @@ export function DiscoverStrip({ locale }: { locale: string }) {
   const [kind, setKind] = useState<Kind>("recommendations");
   const [movies, setMovies] = useState<Movie[]>([]);
   const [page, setPage] = useState(1);
-  const [totalPages, setTotalPages] = useState(1);
+  const [hasMore, setHasMore] = useState(false);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const activeRef = useRef(0);
@@ -128,15 +125,16 @@ export function DiscoverStrip({ locale }: { locale: string }) {
           const data = (await res.json().catch(() => ({}))) as { error?: string };
           throw new Error(data.error || `HTTP_${res.status}`);
         }
-        const data = (await res.json()) as { movies?: Movie[]; totalPages?: number };
+        const data = (await res.json()) as { movies?: Movie[]; hasMore?: boolean };
         if (reqId !== activeRef.current) return;
         setMovies(Array.isArray(data.movies) ? data.movies : []);
-        setTotalPages(typeof data.totalPages === "number" ? data.totalPages : 1);
+        setHasMore(data.hasMore === true);
       } catch (e) {
         if ((e as Error).name === "AbortError") return;
         if (reqId !== activeRef.current) return;
         setError((e as Error).message || "error");
         setMovies([]);
+        setHasMore(false);
       } finally {
         if (reqId === activeRef.current) setLoading(false);
       }
@@ -188,7 +186,7 @@ export function DiscoverStrip({ locale }: { locale: string }) {
               aria-selected={active}
               onClick={() => {
                 setPage(1);
-                setTotalPages(1);
+                setHasMore(false);
                 setKind(tab.kind);
               }}
               className={[
@@ -304,11 +302,14 @@ export function DiscoverStrip({ locale }: { locale: string }) {
         </div>
       )}
 
-      {!error && totalPages > 1 ? (
+      {page > 1 || hasMore ? (
         <nav className="flex items-center justify-between gap-3 pt-1" aria-label={locale.startsWith("pt") ? "Paginação das sugestões" : "Suggestions pagination"}>
           <button
             type="button"
-            onClick={() => setPage((current) => Math.max(1, current - 1))}
+            onClick={() => {
+              setHasMore(false);
+              setPage((current) => Math.max(1, current - 1));
+            }}
             disabled={loading || page <= 1}
             className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-[var(--border)] bg-white/[0.025] px-3 text-sm text-[var(--fg)] transition-colors hover:bg-white/[0.06] disabled:cursor-not-allowed disabled:opacity-40 sm:px-4"
           >
@@ -316,12 +317,15 @@ export function DiscoverStrip({ locale }: { locale: string }) {
             <span>{t.previous}</span>
           </button>
           <span className="text-xs tabular-nums text-[var(--muted)]" aria-live="polite">
-            {t.page} {page} {t.of} {totalPages}
+            {t.page} {page}
           </span>
           <button
             type="button"
-            onClick={() => setPage((current) => Math.min(totalPages, current + 1))}
-            disabled={loading || page >= totalPages}
+            onClick={() => {
+              setHasMore(false);
+              setPage((current) => current + 1);
+            }}
+            disabled={loading || !hasMore}
             className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-[var(--border)] bg-white/[0.025] px-3 text-sm text-[var(--fg)] transition-colors hover:bg-white/[0.06] disabled:cursor-not-allowed disabled:opacity-40 sm:px-4"
           >
             <span>{t.next}</span>
