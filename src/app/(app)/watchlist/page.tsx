@@ -107,9 +107,7 @@ export default async function WatchlistPage({ searchParams }: Props) {
           title={dict.watchlist_page.emptyTitle}
           description={dict.watchlist_page.emptyBody}
           actionLabel={dict.watchlist_page.emptyCta}
-          actionHref="/movies"
-          secondaryLabel={dict.nav.addMovie}
-          secondaryHref="/add?status=WATCHLIST"
+          actionHref="/add?status=WATCHLIST"
         />
       ) : (
         <>
