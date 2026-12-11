@@ -454,7 +454,7 @@ export function AddMovieFlow({
         <button
           type="button"
           onClick={() => router.back()}
-          className="btn-ghost self-start"
+          className="btn btn-ghost self-start"
         >
           <ArrowLeft size={16} />
           {t.back}
@@ -488,7 +488,7 @@ export function AddMovieFlow({
             <button
               type="submit"
               disabled={searching || q.trim().length < 2}
-              className="btn-primary justify-center sm:min-w-[130px]"
+              className="btn btn-primary justify-center sm:min-w-[130px]"
             >
               {searching ? <Loader2 size={16} className="animate-spin" /> : <Search size={16} />}
               {searching ? t.searching : t.searchButton}
@@ -862,7 +862,7 @@ export function AddMovieFlow({
                   <option key={tag.id} value={tag.name} />
                 ))}
               </datalist>
-              <button type="button" onClick={() => addTag()} className="btn-secondary !px-4">
+              <button type="button" onClick={() => addTag()} className="btn btn-secondary !px-4">
                 <Plus size={15} />
                 <span className="hidden sm:inline">{t.addTag}</span>
               </button>
@@ -917,7 +917,7 @@ export function AddMovieFlow({
           ) : null}
 
           <div className="flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
-            <button type="button" onClick={() => setModalOpen(false)} disabled={saving} className="btn-ghost justify-center">
+            <button type="button" onClick={() => setModalOpen(false)} disabled={saving} className="btn btn-ghost justify-center">
               {t.change}
             </button>
             <button
