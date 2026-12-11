@@ -115,7 +115,7 @@ function buildWhere(opts: ListOptions): Prisma.MovieWhereInput {
     }
   }
 
-  if (opts.genre) and.push({ genres: { some: { genre: { slug: opts.genre } } } });
+  if (opts.genre) and.push({ genres: { some: { genre: { OR: [{ slug: opts.genre }, { name: opts.genre }] } } } });
   if (opts.tag) and.push({ tags: { some: { tag: { name: { equals: opts.tag, mode: "insensitive" } } } } });
   if (opts.year) and.push({ releaseYear: opts.year });
 
