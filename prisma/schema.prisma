@@ -8,56 +8,65 @@ datasource db {
   directUrl = env("DATABASE_URL_UNPOOLED")
 }
 
+enum MovieEntryStatus {
+  WATCHED
+  WATCHLIST
+}
+
 model Profile {
-  id          String         @id @default(cuid())
-  slug        String         @unique
+  id          String       @id @default(cuid())
+  slug        String       @unique
   displayName String
   avatarUrl   String?
   bio         String?
-  createdAt   DateTime       @default(now())
-  updatedAt   DateTime       @updatedAt
+  themeColor  String       @default("#64748b")
+  isOwner     Boolean      @default(false)
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
 
-  movieEntries MovieEntry[]
-  watchlist    WatchlistItem[]
-  top10        Top10Item[]
+  entries    MovieEntry[]
+  watchlist  WatchlistItem[]
+  top10      Top10Item[]
 
   @@map("profiles")
 }
 
 model Movie {
-  id               String      @id @default(cuid())
-  tmdbId           Int         @unique
-  title            String
-  originalTitle    String?
-  overview         String?
-  posterPath       String?
-  backdropPath     String?
-  releaseDate      DateTime?
-  releaseYear      Int?
-  runtimeMinutes   Int?
+  id           String      @id @default(cuid())
+  tmdbId       Int         @unique
+  title        String
+  originalTitle String?
+  overview     String?
+  posterPath   String?
+  backdropPath String?
+  releaseDate  DateTime?
+  releaseYear  Int?
+  runtime      Int?
   originalLanguage String?
-  tmdbRating       Decimal?    @db.Decimal(4, 1)
-  tmdbVoteCount    Int?
-  watchedTogether  Boolean     @default(false)
-  createdAt        DateTime    @default(now())
-  updatedAt        DateTime    @updatedAt
+  voteAverageTmdb  Decimal?  @db.Decimal(4, 3)
+  director     String?
+  cast         String?
+  tagline      String?
+  createdAt    DateTime    @default(now())
+  updatedAt    DateTime    @updatedAt
 
   genres       MovieGenre[]
-  tags         MovieTag[]
-  movieEntries MovieEntry[]
+  entries      MovieEntry[]
   watchlist    WatchlistItem[]
   top10        Top10Item[]
+  tags         MovieTag[]
 
   @@index([title])
-  @@index([releaseYear])
+  @@index([releaseDate])
   @@index([createdAt])
-  @@index([watchedTogether])
   @@map("movies")
 }
 
 model Genre {
-  id     Int          @id
-  name   String       @unique
+  id     String       @id @default(cuid())
+  tmdbId Int?         @unique
+  name   String
+  slug   String       @unique
   movies MovieGenre[]
 
   @@map("genres")
@@ -65,87 +74,102 @@ model Genre {
 
 model MovieGenre {
   movieId String
-  movie   Movie  @relation(fields: [movieId], references: [id], onDelete: Cascade)
-  genreId Int
-  genre   Genre  @relation(fields: [genreId], references: [id], onDelete: Cascade)
+  genreId String
+  movie   Movie @relation(fields: [movieId], references: [id], onDelete: Cascade)
+  genre   Genre @relation(fields: [genreId], references: [id], onDelete: Cascade)
 
   @@id([movieId, genreId])
-  @@index([genreId])
   @@map("movie_genres")
 }
 
-model Tag {
-  id        String     @id @default(cuid())
-  name      String
-  slug      String     @unique
-  color     String?
-  createdAt DateTime   @default(now())
-  updatedAt DateTime   @updatedAt
+model MovieEntry {
+  id          String           @id @default(cuid())
+  movieId     String
+  profileId   String
+  status      MovieEntryStatus @default(WATCHED)
+  rating      Decimal?         @db.Decimal(3, 1)
+  watchedDate DateTime?
+  reviewShort String?
+  reviewLong  String?
+  isFavorite  Boolean          @default(false)
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @updatedAt
 
+  movie   Movie   @relation(fields: [movieId], references: [id], onDelete: Cascade)
+  profile Profile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+
+  @@unique([movieId, profileId])
+  @@index([profileId, status])
+  @@index([watchedDate])
+  @@index([isFavorite])
+  @@map("movie_entries")
+}
+
+model WatchlistItem {
+  id        String   @id @default(cuid())
+  movieId   String
+  profileId String
+  note      String?
+  priority  Int      @default(0)
+  createdAt DateTime @default(now())
+
+  movie   Movie   @relation(fields: [movieId], references: [id], onDelete: Cascade)
+  profile Profile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+
+  @@unique([movieId, profileId])
+  @@index([profileId, priority])
+  @@map("watchlist_items")
+}
+
+model Tag {
+  id     String     @id @default(cuid())
+  name   String     @unique
+  slug   String     @unique
+  color  String?
   movies MovieTag[]
 
   @@map("tags")
 }
 
 model MovieTag {
-  movie   Movie  @relation(fields: [movieId], references: [id], onDelete: Cascade)
   movieId String
-  tag     Tag    @relation(fields: [tagId], references: [id], onDelete: Cascade)
   tagId   String
+  movie   Movie @relation(fields: [movieId], references: [id], onDelete: Cascade)
+  tag     Tag   @relation(fields: [tagId], references: [id], onDelete: Cascade)
 
   @@id([movieId, tagId])
-  @@index([tagId])
   @@map("movie_tags")
-}
-
-model MovieEntry {
-  id          String    @id @default(cuid())
-  movie       Movie     @relation(fields: [movieId], references: [id], onDelete: Cascade)
-  movieId     String
-  profile     Profile   @relation(fields: [profileId], references: [id], onDelete: Cascade)
-  profileId   String
-  rating      Decimal?  @db.Decimal(3, 1)
-  reviewText  String?
-  watchedAt   DateTime
-  favorite    Boolean   @default(false)
-  wouldRewatch Boolean?
-  createdAt   DateTime  @default(now())
-  updatedAt   DateTime  @updatedAt
-
-  @@unique([movieId, profileId])
-  @@index([profileId, watchedAt])
-  @@index([profileId, favorite])
-  @@index([profileId, rating])
-  @@index([movieId])
-  @@map("movie_entries")
-}
-
-model WatchlistItem {
-  id        String   @id @default(cuid())
-  movie     Movie    @relation(fields: [movieId], references: [id], onDelete: Cascade)
-  movieId   String
-  profile   Profile  @relation(fields: [profileId], references: [id], onDelete: Cascade)
-  profileId String
-  addedAt   DateTime @default(now())
-  note      String?
-
-  @@unique([movieId, profileId])
-  @@index([profileId, addedAt])
-  @@map("watchlist_items")
 }
 
 model Top10Item {
   id        String   @id @default(cuid())
-  profile   Profile  @relation(fields: [profileId], references: [id], onDelete: Cascade)
   profileId String
-  movie     Movie    @relation(fields: [movieId], references: [id], onDelete: Cascade)
   movieId   String
   rank      Int
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  @@unique([profileId, rank])
+  profile Profile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  movie   Movie   @relation(fields: [movieId], references: [id], onDelete: Cascade)
+
   @@unique([profileId, movieId])
-  @@index([profileId])
+  @@unique([profileId, rank])
+  @@index([profileId, rank])
   @@map("top10_items")
+}
+
+model PasskeyCredential {
+  id           String    @id
+  credentialId String    @unique
+  publicKey    String
+  counter      Int       @default(0)
+  transports   String    @default("[]")
+  deviceType   String?
+  backedUp     Boolean   @default(false)
+  label        String?
+  createdAt    DateTime  @default(now())
+  lastUsedAt   DateTime?
+
+  @@index([createdAt])
+  @@map("passkey_credentials")
 }
