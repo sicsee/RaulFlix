@@ -332,7 +332,7 @@ export function AppShell({
                   className="flex flex-col items-center -mt-5"
                   aria-label={item.label}
                 >
-                  <span className="inline-flex h-14 w-14 items-center justify-center rounded-xl bg-[linear-gradient(135deg,#e8be68,#c9852a)] text-[#140f07] shadow-[0_10px_28px_rgba(226,180,90,0.32)] ring-4 ring-[#0a0c11]">
+                  <span className="inline-flex h-14 w-14 items-center justify-center rounded-xl bg-[linear-gradient(135deg,#e8be68,#c9852a)] text-[#140f07] shadow-[0_10px_28px_rgba(226,180,90,0.32)]">
                     <Plus size={24} strokeWidth={2} />
                   </span>
                 </Link>
