@@ -1,10 +1,10 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import {
-  Clapperboard,
   Home,
   LogOut,
   Plus,
@@ -49,7 +49,7 @@ export function AppShell({
   const mobileNav = [
     { href: "/", label: dict.nav.home, icon: Home, match: (p: string) => p === "/" },
     { href: "/movies", label: dict.nav.movies, icon: Film, match: (p: string) => p.startsWith("/movies") },
-    { href: "/add", label: dict.common.add, icon: Plus, match: (p: string) => p === "/add", accent: true },
+    { href: "/add", label: dict.nav.addMovie, icon: Plus, match: (p: string) => p === "/add", accent: true },
     { href: "/watchlist", label: dict.nav.watchlist, icon: Bookmark, match: (p: string) => p.startsWith("/watchlist") },
     { href: "/settings", label: dict.nav.settings, icon: Settings, match: (p: string) => p.startsWith("/settings") },
   ];
@@ -91,9 +91,14 @@ export function AppShell({
       <aside className="hidden lg:flex lg:fixed lg:inset-y-0 lg:left-0 lg:w-[260px] lg:flex-col lg:border-r lg:border-[var(--border)] lg:bg-[rgba(8,10,14,0.82)] lg:backdrop-blur-xl z-40">
         <div className="px-6 pt-7 pb-6">
           <Link href="/" className="group inline-flex items-center gap-3">
-            <span className="relative inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[linear-gradient(135deg,#e2b45a,#a86a1f)] text-[#140f07] shadow-[0_8px_24px_rgba(226,180,90,0.25)]">
-              <Clapperboard size={20} strokeWidth={1.8} />
-            </span>
+            <Image
+              src="/logo.png"
+              alt="RaulFlix"
+              width={40}
+              height={40}
+              priority
+              className="h-10 w-10 rounded-xl object-cover ring-1 ring-white/10 shadow-[0_8px_24px_rgba(0,0,0,0.35)]"
+            />
             <div className="leading-none">
               <span className="block font-display text-[22px] tracking-tight text-[var(--text)]">
                 Raul<span className="text-[var(--accent)]">Flix</span>
@@ -193,9 +198,14 @@ export function AppShell({
       <header className="lg:hidden sticky top-0 z-40 border-b border-[var(--border)] bg-[rgba(9,11,16,0.82)] backdrop-blur-xl safe-top">
         <div className="flex h-[60px] items-center justify-between px-4">
           <Link href="/" className="flex items-center gap-2.5 min-w-0">
-            <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[linear-gradient(135deg,#e2b45a,#a86a1f)] text-[#140f07] shadow-[0_6px_18px_rgba(226,180,90,0.22)]">
-              <Clapperboard size={18} strokeWidth={1.8} />
-            </span>
+            <Image
+              src="/logo.png"
+              alt="RaulFlix"
+              width={36}
+              height={36}
+              priority
+              className="h-9 w-9 rounded-xl object-cover ring-1 ring-white/10 shadow-[0_6px_18px_rgba(0,0,0,0.35)]"
+            />
             <span className="font-display text-[20px] tracking-tight text-[var(--text)]">
               Raul<span className="text-[var(--accent)]">Flix</span>
             </span>

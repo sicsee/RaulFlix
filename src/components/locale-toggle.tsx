@@ -8,7 +8,7 @@ import type { Locale } from "@/lib/i18n";
 export function LocaleToggle({ locale, label }: { locale: Locale; label?: string }) {
   const router = useRouter();
   const [pending, startTransition] = useTransition();
-  const next = locale === "pt-BR" ? "en" : "pt-BR";
+  const next = locale === "pt" ? "en" : "pt";
 
   function toggle() {
     startTransition(async () => {
@@ -31,7 +31,7 @@ export function LocaleToggle({ locale, label }: { locale: Locale; label?: string
       title={label ?? "Switch language"}
     >
       <Languages size={14} />
-      <span>{locale === "pt-BR" ? "PT" : "EN"}</span>
+      <span>{locale === "pt" ? "PT" : "EN"}</span>
     </button>
   );
 }
