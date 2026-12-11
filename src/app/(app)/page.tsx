@@ -18,7 +18,7 @@ export default async function DashboardPage() {
 
   const [stats, recentResult, watchlistResult, topRatedResult] = await Promise.all([
     getDashboardStats(),
-    listMovies({ sort: "recent", limit: 10 }),
+    listMovies({ status: "WATCHED", sort: "recent", limit: 10 }),
     listMovies({ status: "WATCHLIST", sort: "recent", limit: 10 }),
     listMovies({ sort: "rating_desc", limit: 10 }),
   ]);
