@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter, useSearchParams } from "next/navigation";
-import { useTransition } from "react";
+import { useEffect, useRef, useState, useTransition } from "react";
 import { Search, SlidersHorizontal, X } from "lucide-react";
 
 type Tag = { id: string; name: string; color: string | null };
@@ -24,7 +24,17 @@ export function MoviesFilters({ locale, basePath, genres, tags, initial }: Props
   const router = useRouter();
   const sp = useSearchParams();
   const [pending, startTransition] = useTransition();
+  const [query, setQuery] = useState(initial.q);
+  const searchTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
   const isPt = locale === "pt" || locale.startsWith("pt-");
+
+  useEffect(() => {
+    setQuery(initial.q);
+  }, [initial.q]);
+
+  useEffect(() => () => {
+    if (searchTimeout.current) clearTimeout(searchTimeout.current);
+  }, []);
 
   const labels = {
     search: isPt ? "Buscar por título..." : "Search by title...",
@@ -42,6 +52,7 @@ export function MoviesFilters({ locale, basePath, genres, tags, initial }: Props
   };
 
   function update(key: string, value: string) {
+    if (searchTimeout.current) clearTimeout(searchTimeout.current);
     const next = new URLSearchParams(sp.toString());
     if (value) next.set(key, value);
     else next.delete(key);
@@ -50,6 +61,8 @@ export function MoviesFilters({ locale, basePath, genres, tags, initial }: Props
   }
 
   function clearAll() {
+    if (searchTimeout.current) clearTimeout(searchTimeout.current);
+    setQuery("");
     startTransition(() => router.push(basePath));
   }
 
@@ -86,15 +99,19 @@ export function MoviesFilters({ locale, basePath, genres, tags, initial }: Props
           <Search size={16} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-white/30" />
           <input
             type="text"
-            defaultValue={initial.q}
+            value={query}
             placeholder={labels.search}
             onChange={(event) => {
               const value = event.target.value;
-              const timeout = setTimeout(() => update("q", value), 350);
-              return () => clearTimeout(timeout);
+              setQuery(value);
+              if (searchTimeout.current) clearTimeout(searchTimeout.current);
+              searchTimeout.current = setTimeout(() => update("q", value), 350);
             }}
             onKeyDown={(event) => {
-              if (event.key === "Enter") update("q", (event.target as HTMLInputElement).value);
+              if (event.key === "Enter") {
+                if (searchTimeout.current) clearTimeout(searchTimeout.current);
+                update("q", (event.target as HTMLInputElement).value);
+              }
             }}
             className="input-base !pl-10"
           />

@@ -62,7 +62,7 @@ export default async function DashboardPage() {
           <div className="absolute inset-0 bg-gradient-to-t from-[#0C0B0A] via-[#0C0B0A]/20 to-transparent" />
         </div>
 
-        <div className="relative flex min-h-[440px] flex-col justify-end p-6 sm:min-h-[500px] sm:p-8 md:min-h-[560px] md:p-12">
+        <div className="relative flex min-h-[380px] flex-col justify-end p-5 sm:min-h-[500px] sm:p-8 md:min-h-[560px] md:p-12">
           <div className="max-w-2xl">
             <p className="eyebrow mb-4 inline-flex items-center gap-2 rounded-full border border-[#e8b84b]/20 bg-[#e8b84b]/[0.06] px-3 py-1.5 text-[#e8b84b]">
               <Sparkles size={12} className="shrink-0" />
