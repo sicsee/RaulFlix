@@ -94,6 +94,11 @@ body::after {
 a { color: inherit; text-decoration: none; }
 img { display: block; }
 button { font: inherit; }
+button:not([role="switch"]) { border-radius: var(--button-radius) !important; }
+a.btn-primary,
+a.btn-secondary,
+a.btn-ghost,
+a.btn-danger { border-radius: var(--button-radius) !important; }
 
 ::-webkit-scrollbar { width: 10px; height: 10px; }
 ::-webkit-scrollbar-track { background: transparent; }

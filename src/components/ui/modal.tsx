@@ -60,7 +60,7 @@ export function Modal({ open, onClose, title, description, children, className, 
             </div>
             <button
               onClick={onClose}
-              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-[#8a857d] hover:text-[#f5f1ea] hover:bg-white/[0.06] transition-colors"
+              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-[#8a857d] hover:text-[#f5f1ea] hover:bg-white/[0.06] transition-colors"
               aria-label="Close"
             >
               <X size={18} />
@@ -70,7 +70,7 @@ export function Modal({ open, onClose, title, description, children, className, 
         {!title && !description && (
           <button
             onClick={onClose}
-            className="absolute right-4 top-4 z-10 inline-flex h-9 w-9 items-center justify-center rounded-full text-[#8a857d] hover:text-[#f5f1ea] hover:bg-white/[0.06] transition-colors"
+            className="absolute right-4 top-4 z-10 inline-flex h-9 w-9 items-center justify-center rounded-xl text-[#8a857d] hover:text-[#f5f1ea] hover:bg-white/[0.06] transition-colors"
             aria-label="Close"
           >
             <X size={18} />

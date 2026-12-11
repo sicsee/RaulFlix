@@ -56,7 +56,7 @@ export function Pagination({
           aria-label={previousLabel}
           aria-disabled={prevDisabled}
           tabIndex={prevDisabled ? -1 : undefined}
-          className={`inline-flex h-11 min-w-[44px] items-center justify-center gap-1.5 rounded-lg border border-white/[0.08] px-3 text-sm font-medium transition-colors ${
+          className={`inline-flex h-11 min-w-[44px] items-center justify-center gap-1.5 rounded-xl border border-white/[0.08] px-3 text-sm font-medium transition-colors ${
             prevDisabled
               ? "pointer-events-none opacity-35 text-white/50"
               : "text-[var(--text-secondary)] hover:bg-white/[0.06] hover:text-white"
@@ -75,7 +75,7 @@ export function Pagination({
           aria-label={nextLabel}
           aria-disabled={nextDisabled}
           tabIndex={nextDisabled ? -1 : undefined}
-          className={`inline-flex h-11 min-w-[44px] items-center justify-center gap-1.5 rounded-lg border border-white/[0.08] px-3 text-sm font-medium transition-colors ${
+          className={`inline-flex h-11 min-w-[44px] items-center justify-center gap-1.5 rounded-xl border border-white/[0.08] px-3 text-sm font-medium transition-colors ${
             nextDisabled
               ? "pointer-events-none opacity-35 text-white/50"
               : "text-[var(--text-secondary)] hover:bg-white/[0.06] hover:text-white"
@@ -117,7 +117,7 @@ function PageLink({ n, active, href }: { n: number; active: number; href: string
     <Link
       href={href}
       aria-current={isActive ? "page" : undefined}
-      className={`inline-flex h-10 min-w-[40px] items-center justify-center rounded-lg px-3 text-sm font-medium transition-colors ${
+      className={`inline-flex h-10 min-w-[40px] items-center justify-center rounded-xl px-3 text-sm font-medium transition-colors ${
         isActive
           ? "bg-[var(--accent)] text-white shadow-[0_2px_10px_rgba(229,9,20,0.25)]"
           : "text-[var(--text-secondary)] hover:bg-white/[0.06] hover:text-white"
