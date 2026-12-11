@@ -329,13 +329,12 @@ export function AppShell({
                 <Link
                   key={item.href}
                   href={item.href}
-                  className="flex flex-col items-center gap-1 -mt-5"
+                  className="flex flex-col items-center -mt-5"
                   aria-label={item.label}
                 >
                   <span className="inline-flex h-14 w-14 items-center justify-center rounded-xl bg-[linear-gradient(135deg,#e8be68,#c9852a)] text-[#140f07] shadow-[0_10px_28px_rgba(226,180,90,0.32)] ring-4 ring-[#0a0c11]">
                     <Plus size={24} strokeWidth={2} />
                   </span>
-                  <span className="text-[10px] font-medium text-[var(--muted)]">{item.label}</span>
                 </Link>
               );
             }
