@@ -4,20 +4,28 @@ import { useRouter } from "next/navigation";
 import { useTransition } from "react";
 import { Languages } from "lucide-react";
 import type { Locale } from "@/lib/i18n";
+import { useToast } from "@/components/toast-provider";
 
 export function LocaleToggle({ locale, label }: { locale: Locale; label?: string }) {
   const router = useRouter();
+  const toast = useToast();
   const [pending, startTransition] = useTransition();
   const next = locale === "pt" ? "en" : "pt";
 
   function toggle() {
     startTransition(async () => {
-      await fetch("/api/locale", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ locale: next }),
-      });
-      router.refresh();
+      try {
+        const response = await fetch("/api/locale", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ locale: next }),
+        });
+        if (!response.ok) throw new Error("LOCALE_SAVE_FAILED");
+        toast.success(next === "pt" ? "Idioma atualizado." : "Language updated.");
+        router.refresh();
+      } catch {
+        toast.error(locale === "pt" ? "Não foi possível alterar o idioma." : "Could not change the language.");
+      }
     });
   }
 

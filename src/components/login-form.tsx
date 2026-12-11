@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 import { startAuthentication } from "@simplewebauthn/browser";
 import { ArrowRight, KeyRound, Loader2, Lock } from "lucide-react";
+import { useToast } from "@/components/toast-provider";
 
 type Dictionary = {
   password: string;
@@ -44,6 +45,7 @@ export function LoginForm({
   redirectTo: string;
   dict: Dictionary;
 }) {
+  const toast = useToast();
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
   const [pkLoading, setPkLoading] = useState(false);
@@ -72,7 +74,9 @@ export function LoginForm({
       });
       if (!res.ok) {
         const data = await res.json().catch(() => ({}));
-        setError(data.error === "INVALID_PASSWORD" ? dict.invalidPassword : dict.genericError);
+        const message = data.error === "INVALID_PASSWORD" ? dict.invalidPassword : dict.genericError;
+        setError(message);
+        toast.error(message);
         return;
       }
       // Hard navigation is more reliable on mobile browsers / LAN IP origins
@@ -82,6 +86,7 @@ export function LoginForm({
       return;
     } catch {
       setError(dict.genericError);
+      toast.error(dict.genericError);
     } finally {
       setLoading(false);
     }
@@ -113,13 +118,16 @@ export function LoginForm({
       return;
     } catch (err) {
       const detail = err instanceof Error ? err.message : String(err ?? "");
+      let message: string;
       if (detail.includes("PASSKEY_REQUIRES_DOMAIN")) {
-        setError(dict.domainRequired ?? dict.httpsRequired);
+        message = dict.domainRequired ?? dict.httpsRequired;
       } else if (detail.includes("PASSKEY_REQUIRES_HTTPS") || detail.includes("PASSKEY_ORIGIN_INVALID")) {
-        setError(dict.httpsRequired);
+        message = dict.httpsRequired;
       } else {
-        setError(passkeyErrorMessage(err, dict.genericError));
+        message = passkeyErrorMessage(err, dict.genericError);
       }
+      setError(message);
+      toast.error(message);
     } finally {
       setPkLoading(false);
     }

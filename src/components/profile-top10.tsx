@@ -6,6 +6,7 @@ import Image from "next/image";
 import { GripVertical, Plus, Trash2, Save, Search, X, Trophy, Film } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { useToast } from "@/components/toast-provider";
 
 type MovieLite = {
   id: string;
@@ -30,6 +31,8 @@ type Props = {
     remove: string;
     dragHint: string;
     limitReached: string;
+    saved: string;
+    saveFailed: string;
   };
 };
 
@@ -67,11 +70,11 @@ function rankTheme(index: number) {
 
 export function ProfileTop10({ slug, initial, candidates, labels }: Props) {
   const router = useRouter();
+  const toast = useToast();
   const [items, setItems] = useState<MovieLite[]>(initial.slice(0, 10));
   const [query, setQuery] = useState("");
   const [pickerOpen, setPickerOpen] = useState(false);
   const [isPending, startTransition] = useTransition();
-  const [message, setMessage] = useState<string | null>(null);
   const [draggingId, setDraggingId] = useState<string | null>(null);
 
   const available = useMemo(() => {
@@ -94,12 +97,10 @@ export function ProfileTop10({ slug, initial, candidates, labels }: Props) {
     if (items.some((i) => i.id === movie.id)) return;
     setItems((prev) => [...prev, movie]);
     setQuery("");
-    setMessage(null);
   }
 
   function remove(id: string) {
     setItems((prev) => prev.filter((i) => i.id !== id));
-    setMessage(null);
   }
 
   function move(from: number, to: number) {
@@ -128,7 +129,6 @@ export function ProfileTop10({ slug, initial, candidates, labels }: Props) {
   }
 
   function save() {
-    setMessage(null);
     startTransition(async () => {
       try {
         const res = await fetch(`/api/profiles/${slug}/top10`, {
@@ -140,10 +140,10 @@ export function ProfileTop10({ slug, initial, candidates, labels }: Props) {
           const data = await res.json().catch(() => ({}));
           throw new Error((data as { error?: string })?.error || "SAVE_FAILED");
         }
-        setMessage("ok");
+        toast.success(labels.saved);
         router.refresh();
       } catch (err) {
-        setMessage(err instanceof Error ? err.message : "SAVE_FAILED");
+        toast.error(labels.saveFailed);
       }
     });
   }
@@ -296,14 +296,6 @@ export function ProfileTop10({ slug, initial, candidates, labels }: Props) {
             {items.length >= 10 ? labels.limitReached : labels.add}
           </button>
 
-          {message === "ok" ? (
-            <span className="inline-flex items-center gap-1.5 text-sm text-emerald-300/90">
-              <span className="inline-block h-1.5 w-1.5 rounded-full bg-emerald-300" />
-              Salvo
-            </span>
-          ) : message ? (
-            <span className="text-sm text-[#F2C6C2]">{message}</span>
-          ) : null}
         </div>
 
         {pickerOpen && items.length < 10 && (

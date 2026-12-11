@@ -735,3 +735,35 @@ textarea.field-input { height: auto; padding: 12px 14px; resize: vertical; line-
     scroll-behavior: auto !important;
   }
 }
+@keyframes toast-enter {
+  from { opacity: 0; transform: translate3d(0, -8px, 0) scale(0.985); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+
+.toast-viewport {
+  position: fixed;
+  z-index: 100;
+  top: calc(env(safe-area-inset-top) + 0.75rem);
+  left: 0.75rem;
+  right: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+  pointer-events: none;
+}
+
+.toast-viewport > * { pointer-events: auto; }
+.toast-enter { animation: toast-enter 180ms ease-out both; }
+
+@media (min-width: 640px) {
+  .toast-viewport {
+    top: calc(env(safe-area-inset-top) + 1rem);
+    left: auto;
+    right: 1rem;
+    width: min(26rem, calc(100vw - 2rem));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toast-enter { animation: none; }
+}

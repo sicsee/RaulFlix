@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { Heart, Bookmark, Eye, Trash2, Trophy, Users, Loader2, Check } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { RatingStars } from "@/components/rating-stars";
+import { useToast } from "@/components/toast-provider";
 
 type ProfileSlug = "nicolas" | "ester";
 type EntryStatus = "WATCHED" | "WATCHLIST" | "DROPPED";
@@ -93,6 +94,8 @@ const COPY = {
     inTop10: "No Top 10",
     top10Limit: "Este perfil já tem 10 filmes no Top 10.",
     top10Error: "Não foi possível atualizar o Top 10.",
+    top10Added: "Filme adicionado ao Top 10.",
+    top10Removed: "Filme removido do Top 10.",
     noEntry: "Sem avaliação ainda",
     editingFor: "Avaliando como",
     synced: "Mesma nota para os dois",
@@ -125,6 +128,8 @@ const COPY = {
     inTop10: "In Top 10",
     top10Limit: "This profile already has 10 movies in Top 10.",
     top10Error: "Could not update Top 10.",
+    top10Added: "Movie added to Top 10.",
+    top10Removed: "Movie removed from Top 10.",
     noEntry: "No review yet",
     editingFor: "Rating as",
     synced: "Same rating for both",
@@ -228,8 +233,8 @@ export function MovieDetailActions({
   top10Slugs,
 }: Props) {
   const t = COPY[locale];
+  const toast = useToast();
   const router = useRouter();
-  const [message, setMessage] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
   const [activeSlug, setActiveSlug] = useState<ProfileSlug>("nicolas");
   const [watchedTogether, setWatchedTogether] = useState(false);
@@ -278,7 +283,6 @@ export function MovieDetailActions({
 
   function handleSelectProfile(slug: ProfileSlug) {
     setActiveSlug(slug);
-    setMessage(null);
   }
 
   function handleToggleTogether() {
@@ -294,7 +298,6 @@ export function MovieDetailActions({
       }
       return next;
     });
-    setMessage(null);
   }
 
   function handleUpdateActive(patch: Partial<Draft>) {
@@ -321,7 +324,6 @@ export function MovieDetailActions({
   }
 
   async function handleSave() {
-    setMessage(null);
     const targets: ProfileSlug[] = watchedTogether ? ["nicolas", "ester"] : [activeSlug];
     const draftsToSave = targets.map((slug) => ({ slug, draft: drafts[slug] }));
 
@@ -357,17 +359,16 @@ export function MovieDetailActions({
         });
         return next;
       });
-      setMessage(watchedTogether ? t.savedBoth : t.saved);
+      toast.success(watchedTogether ? t.savedBoth : t.saved);
       router.refresh();
-    } catch (err) {
-      setMessage(err instanceof Error && err.message && err.message !== "SAVE_FAILED" ? err.message : t.saveError);
+    } catch {
+      toast.error(t.saveError);
     } finally {
       setSaving(false);
     }
   }
 
   async function handleRemove() {
-    setMessage(null);
     const slug = activeSlug;
     const entry = entryBySlug[slug];
     if (!entry) return;
@@ -386,10 +387,10 @@ export function MovieDetailActions({
       setDrafts((prev) => ({ ...prev, [slug]: toDraft(null) }));
       // If together mode was on, keep the other profile intact but turn off together to avoid confusion.
       if (watchedTogether) setWatchedTogether(false);
-      setMessage(t.removed);
+      toast.success(t.removed);
       router.refresh();
-    } catch (err) {
-      setMessage(err instanceof Error && err.message && err.message !== "REMOVE_FAILED" ? err.message : t.removeError);
+    } catch {
+      toast.error(t.removeError);
     } finally {
       setSaving(false);
     }
@@ -406,7 +407,6 @@ export function MovieDetailActions({
   async function toggleTop10(slug: ProfileSlug) {
     if (top10Busy) return;
     setTop10Busy(slug);
-    setMessage(null);
     try {
       const isIn = top10Set.has(slug);
       if (isIn) {
@@ -422,14 +422,15 @@ export function MovieDetailActions({
         const data = await res.json().catch(() => ({}));
         if (!res.ok) {
           const err = (data as { error?: string })?.error;
-          setMessage(err === "TOP10_LIMIT" ? t.top10Limit : t.top10Error);
+          toast.error(err === "TOP10_LIMIT" ? t.top10Limit : t.top10Error);
           return;
         }
         setTop10Set((prev) => new Set([...prev, slug]));
       }
+      toast.success(isIn ? t.top10Removed : t.top10Added);
       router.refresh();
     } catch {
-      setMessage(t.top10Error);
+      toast.error(t.top10Error);
     } finally {
       setTop10Busy(null);
     }
@@ -671,12 +672,6 @@ export function MovieDetailActions({
               {t.remove}
             </button>
           </div>
-
-          {message ? (
-            <p className={cn("text-sm", message === t.saved || message === t.savedBoth ? "text-emerald-300/90" : "text-[#F2C6C2]")}>
-              {message}
-            </p>
-          ) : null}
 
           <p className="text-xs leading-relaxed text-white/40">{t.hint}</p>
         </div>

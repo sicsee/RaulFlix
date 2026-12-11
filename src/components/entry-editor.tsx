@@ -6,6 +6,7 @@ import { Loader2, Save, Trash2, Heart } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { cn, ratingColor, formatRating } from "@/lib/utils";
+import { useToast } from "@/components/toast-provider";
 
 type ProfileSlug = "nicolas" | "ester";
 
@@ -80,6 +81,7 @@ function toNullableRating(v: string): number | null {
 
 export function EntryEditor({ locale, movieId, profile, initial, onSaved }: Props) {
   const router = useRouter();
+  const toast = useToast();
   const t = labels[locale] ?? labels["pt-BR"];
   const [status, setStatus] = useState<"WATCHED" | "WATCHLIST">(initial.status);
   const [rating, setRating] = useState<string>(initial.rating != null ? String(initial.rating) : "");
@@ -88,16 +90,12 @@ export function EntryEditor({ locale, movieId, profile, initial, onSaved }: Prop
   const [isFavorite, setIsFavorite] = useState<boolean>(!!initial.isFavorite);
   const [saving, setSaving] = useState(false);
   const [removing, setRemoving] = useState(false);
-  const [msg, setMsg] = useState<string | null>(null);
-  const [error, setError] = useState<string | null>(null);
 
   const numericRating = toNullableRating(rating);
 
   async function handleSave(e: React.FormEvent) {
     e.preventDefault();
     setSaving(true);
-    setMsg(null);
-    setError(null);
     try {
       const res = await fetch(`/api/movies/${movieId}/entries`, {
         method: "POST",
@@ -114,12 +112,11 @@ export function EntryEditor({ locale, movieId, profile, initial, onSaved }: Prop
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error((data as { error?: string })?.error || t.error);
-      setMsg(t.saved);
+      toast.success(t.saved);
       onSaved?.();
       router.refresh();
     } catch (err: unknown) {
-      const message = err instanceof Error ? err.message : t.error;
-      setError(message);
+      toast.error(err instanceof Error ? err.message : t.error);
     } finally {
       setSaving(false);
     }
@@ -128,18 +125,15 @@ export function EntryEditor({ locale, movieId, profile, initial, onSaved }: Prop
   async function handleRemove() {
     if (!confirm(t.confirmRemove)) return;
     setRemoving(true);
-    setMsg(null);
-    setError(null);
     try {
       const res = await fetch(`/api/movies/${movieId}/entries?profile=${profile.slug}`, { method: "DELETE" });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error((data as { error?: string })?.error || t.error);
-      setMsg(t.removed);
+      toast.success(t.removed);
       onSaved?.();
       router.refresh();
     } catch (err: unknown) {
-      const message = err instanceof Error ? err.message : t.error;
-      setError(message);
+      toast.error(err instanceof Error ? err.message : t.error);
     } finally {
       setRemoving(false);
     }
@@ -235,8 +229,6 @@ export function EntryEditor({ locale, movieId, profile, initial, onSaved }: Prop
           {removing ? <Loader2 className="h-4 w-4 mr-2 animate-spin" /> : <Trash2 className="h-4 w-4 mr-2" />}
           {removing ? t.removing : t.remove}
         </Button>
-        {msg ? <span className="text-xs text-emerald-300/90">{msg}</span> : null}
-        {error ? <span className="text-xs text-rose-300/90">{error}</span> : null}
       </div>
     </form>
   );

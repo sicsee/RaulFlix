@@ -121,6 +121,8 @@ export default async function WatchlistPage({ searchParams }: Props) {
                     .filter((entry) => entry.status === "WATCHLIST")
                     .map((entry) => entry.profileSlug)}
                   label={dict.watchlist_page.remove}
+                  successLabel={locale === "pt" ? "Filme removido da watchlist." : "Movie removed from watchlist."}
+                  errorLabel={locale === "pt" ? "Não foi possível remover o filme da watchlist." : "Could not remove the movie from the watchlist."}
                 />
               </div>
             ))}

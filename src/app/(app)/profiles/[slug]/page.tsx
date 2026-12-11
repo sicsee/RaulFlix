@@ -174,6 +174,8 @@ export default async function ProfilePage({
             remove: p.removeFromTop10,
             dragHint: p.top10DragHint,
             limitReached: p.top10Limit,
+            saved: isPt ? "Top 10 salvo." : "Top 10 saved.",
+            saveFailed: isPt ? "Não foi possível salvar o Top 10." : "Could not save the Top 10.",
           }}
         />
       </section>

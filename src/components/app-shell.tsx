@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { Dictionary, Locale } from "@/lib/i18n";
+import { useToast } from "@/components/toast-provider";
 
 type Profile = { name: string; slug: string; avatarUrl: string | null };
 
@@ -34,6 +35,7 @@ export function AppShell({
 }) {
   const pathname = usePathname();
   const router = useRouter();
+  const toast = useToast();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [loggingOut, setLoggingOut] = useState(false);
 
@@ -57,9 +59,13 @@ export function AppShell({
   async function handleLogout() {
     setLoggingOut(true);
     try {
-      await fetch("/api/auth/logout", { method: "POST" });
+      const response = await fetch("/api/auth/logout", { method: "POST" });
+      if (!response.ok) throw new Error("LOGOUT_FAILED");
+      toast.success(locale === "pt" ? "Sessão encerrada." : "Signed out.");
       router.push("/login");
       router.refresh();
+    } catch {
+      toast.error(locale === "pt" ? "Não foi possível sair da conta." : "Could not sign out.");
     } finally {
       setLoggingOut(false);
     }

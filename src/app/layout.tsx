@@ -3,6 +3,7 @@ import { Manrope, Sora } from "next/font/google";
 import "./globals.css";
 import { getLocale } from "@/lib/locale";
 import { getDictionary } from "@/lib/i18n";
+import { ToastProvider } from "@/components/toast-provider";
 
 const manrope = Manrope({
   subsets: ["latin"],
@@ -48,7 +49,7 @@ export default async function RootLayout({
   return (
     <html lang={locale} className={`${manrope.variable} ${sora.variable}`}>
       <body className="min-h-screen bg-[#0a0d12] text-[#f3f1ec] antialiased">
-        {children}
+        <ToastProvider>{children}</ToastProvider>
       </body>
     </html>
   );

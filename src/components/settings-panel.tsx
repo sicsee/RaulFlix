@@ -9,6 +9,7 @@ import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import type { Dictionary, Locale } from "@/lib/i18n";
 import { getUiSoundsEnabled, playUiSound, setUiSoundsEnabled } from "@/lib/ui-sounds";
+import { useToast } from "@/components/toast-provider";
 
 type Passkey = {
   id: string;
@@ -30,13 +31,13 @@ export function SettingsPanel({
 }) {
   const locale = initialLocale;
   const router = useRouter();
+  const toast = useToast();
   const [passkeys, setPasskeys] = useState<Passkey[]>([]);
   const [loading, setLoading] = useState(true);
   const [registering, setRegistering] = useState(false);
   const [webauthnReady, setWebauthnReady] = useState<boolean | null>(null);
   const [label, setLabel] = useState("");
   const [soundsEnabled, setSoundsEnabled] = useState(false);
-  const [message, setMessage] = useState<{ type: "ok" | "err"; text: string } | null>(null);
   const [isPending, startTransition] = useTransition();
 
   async function loadPasskeys() {
@@ -67,13 +68,15 @@ export function SettingsPanel({
     setSoundsEnabled(next);
     setUiSoundsEnabled(next);
     if (next) playUiSound("success", true);
+    toast.success(next
+      ? (locale === "pt" ? "Sons da interface ativados." : "Interface sounds enabled.")
+      : (locale === "pt" ? "Sons da interface desativados." : "Interface sounds disabled."));
   }
 
   async function registerPasskey() {
     setRegistering(true);
-    setMessage(null);
     if (webauthnReady === false) {
-      setMessage({ type: "err", text: dict.settings.passkeyHttpsRequired });
+      toast.error(dict.settings.passkeyHttpsRequired);
       setRegistering(false);
       return;
     }
@@ -99,22 +102,22 @@ export function SettingsPanel({
       }
 
       setLabel("");
-      setMessage({ type: "ok", text: dict.settings.passkeyRegistered });
+      toast.success(dict.settings.passkeyRegistered);
       await loadPasskeys();
     } catch (err: any) {
       console.error(err);
       const name = err?.name || "";
       const detail = String(err?.message || "");
       if (detail.includes("PASSKEY_REQUIRES_DOMAIN")) {
-        setMessage({ type: "err", text: dict.settings.passkeyDomainRequired });
+        toast.error(dict.settings.passkeyDomainRequired);
       } else if (detail.includes("PASSKEY_REQUIRES_HTTPS") || detail.includes("PASSKEY_ORIGIN_INVALID")) {
-        setMessage({ type: "err", text: dict.settings.passkeyHttpsRequired });
+        toast.error(dict.settings.passkeyHttpsRequired);
       } else if (name === "NotAllowedError" || detail.includes("NotAllowedError")) {
-        setMessage({ type: "err", text: dict.settings.passkeyCancelled });
+        toast.error(dict.settings.passkeyCancelled);
       } else if (name === "InvalidStateError" || detail.includes("InvalidStateError")) {
-        setMessage({ type: "err", text: dict.settings.passkeyAlreadyExists });
+        toast.error(dict.settings.passkeyAlreadyExists);
       } else {
-        setMessage({ type: "err", text: dict.settings.passkeyRegisterError });
+        toast.error(dict.settings.passkeyRegisterError);
       }
     } finally {
       setRegistering(false);
@@ -123,17 +126,17 @@ export function SettingsPanel({
 
   async function deletePasskey(id: string) {
     if (!confirm(dict.settings.passkeyDeleteConfirm)) return;
-    setMessage(null);
-    const res = await fetch("/api/auth/passkey/delete", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ id }),
-    });
-    if (res.ok) {
+    try {
+      const res = await fetch("/api/auth/passkey/delete", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id }),
+      });
+      if (!res.ok) throw new Error("PASSKEY_DELETE_FAILED");
       setPasskeys((prev) => prev.filter((p) => p.id !== id));
-      setMessage({ type: "ok", text: dict.settings.passkeyDeleted });
-    } else {
-      setMessage({ type: "err", text: dict.settings.passkeyDeleteError });
+      toast.success(dict.settings.passkeyDeleted);
+    } catch {
+      toast.error(dict.settings.passkeyDeleteError);
     }
   }
 
@@ -149,29 +152,23 @@ export function SettingsPanel({
 
   function switchLocale(next: Locale) {
     startTransition(async () => {
-      await fetch("/api/locale", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ locale: next }),
-      });
-      router.refresh();
+      try {
+        const response = await fetch("/api/locale", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ locale: next }),
+        });
+        if (!response.ok) throw new Error("LOCALE_SAVE_FAILED");
+        toast.success(next === "pt" ? "Idioma atualizado." : "Language updated.");
+        router.refresh();
+      } catch {
+        toast.error(next === "pt" ? "Não foi possível alterar o idioma." : "Could not change the language.");
+      }
     });
   }
 
   return (
     <div className="space-y-6">
-      {message && (
-        <div
-          className={`rounded-xl border px-4 py-3 text-sm ${
-            message.type === "ok"
-              ? "border-emerald-500/20 bg-emerald-500/10 text-emerald-200"
-              : "border-red-500/20 bg-red-500/10 text-red-200"
-          }`}
-        >
-          {message.text}
-        </div>
-      )}
-
       {/* Language */}
       <Card>
         <CardHeader>

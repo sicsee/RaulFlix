@@ -26,6 +26,7 @@ import { tmdbImage } from "@/lib/tmdb-image";
 import { cn } from "@/lib/utils";
 import { Modal } from "@/components/ui/modal";
 import { playUiSound } from "@/lib/ui-sounds";
+import { useToast } from "@/components/toast-provider";
 
 type ProfileSlug = "nicolas" | "ester";
 type EntryStatus = "WATCHED" | "WATCHLIST";
@@ -233,6 +234,7 @@ export function AddMovieFlow({
   locale: string;
   initialStatus?: EntryStatus;
 }) {
+  const toast = useToast();
   const availableTags = tags ?? initialTags ?? [];
   const t = locale === "pt" || locale.startsWith("pt-") ? pt : en;
   const router = useRouter();
@@ -405,10 +407,12 @@ export function AddMovieFlow({
   async function onSave() {
     if (!selected) {
       setSaveError(t.configureFirst);
+      toast.error(t.configureFirst);
       return;
     }
     if (!draft.nicolas.enabled && !draft.ester.enabled) {
       setSaveError(t.minOneProfile);
+      toast.error(t.minOneProfile);
       return;
     }
 
@@ -449,6 +453,9 @@ export function AddMovieFlow({
       const movieId = data?.movie?.id as string | undefined;
       setSuccess(true);
       playUiSound("success");
+      toast.success(savedToWatchlist
+        ? (locale === "pt" ? "Filme adicionado à watchlist." : "Movie added to your watchlist.")
+        : t.saveSuccess);
       if (movieId) {
         router.push(savedToWatchlist ? "/watchlist" : `/movies/${movieId}`);
         router.refresh();
@@ -457,7 +464,9 @@ export function AddMovieFlow({
         router.refresh();
       }
     } catch (err) {
-      setSaveError(err instanceof Error ? err.message : t.saveError);
+      const message = err instanceof Error ? err.message : t.saveError;
+      setSaveError(message);
+      toast.error(message);
     } finally {
       setSaving(false);
     }

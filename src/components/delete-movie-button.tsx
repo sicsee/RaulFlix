@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Trash2, Loader2 } from "lucide-react";
+import { useToast } from "@/components/toast-provider";
 
 export function DeleteMovieButton({
   movieId,
@@ -16,6 +17,7 @@ export function DeleteMovieButton({
   className?: string;
 }) {
   const router = useRouter();
+  const toast = useToast();
   const [loading, setLoading] = useState(false);
 
   async function onDelete() {
@@ -25,10 +27,11 @@ export function DeleteMovieButton({
       const res = await fetch(`/api/movies/${movieId}`, { method: "DELETE" });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error((data as any).error || "DELETE_FAILED");
+      toast.success("Filme excluído.");
       router.push("/movies");
       router.refresh();
     } catch (err) {
-      alert(err instanceof Error ? err.message : "Erro ao excluir.");
+      toast.error(err instanceof Error ? err.message : "Não foi possível excluir o filme.");
       setLoading(false);
     }
   }

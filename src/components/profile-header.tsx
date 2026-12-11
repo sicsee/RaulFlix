@@ -3,10 +3,11 @@
 import { useMemo, useRef, useState, type ChangeEvent } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
-import { Check, ImagePlus, Loader2, Pencil, Save, Trash2, Upload, X } from "lucide-react";
+import { ImagePlus, Loader2, Pencil, Save, Trash2, Upload, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { ProfileImageCropper } from "@/components/profile-image-cropper";
+import { useToast } from "@/components/toast-provider";
 
 type ImageKind = "avatar" | "banner";
 
@@ -26,6 +27,7 @@ export function ProfileHeader({
   slug, displayName, bio, avatarColor, avatarUrl, avatarPreviewUrl, bannerUrl, bannerPreviewUrl, locale,
 }: Props) {
   const router = useRouter();
+  const toast = useToast();
   const isPt = locale === "pt";
   const avatarInputRef = useRef<HTMLInputElement>(null);
   const bannerInputRef = useRef<HTMLInputElement>(null);
@@ -40,7 +42,6 @@ export function ProfileHeader({
   const [bannerDirty, setBannerDirty] = useState(false);
   const [cropJob, setCropJob] = useState<{ file: File; kind: ImageKind } | null>(null);
   const [saving, setSaving] = useState(false);
-  const [message, setMessage] = useState<string | null>(null);
 
   const initial = useMemo(() => (name.trim()[0] || displayName.trim()[0] || "?").toUpperCase(), [name, displayName]);
   const shownAvatar = avatarData ?? (avatarDirty ? avatar || null : avatarPreviewUrl);
@@ -51,14 +52,13 @@ export function ProfileHeader({
     event.currentTarget.value = "";
     if (!file) return;
     if (!file.type.startsWith("image/")) {
-      setMessage(isPt ? "Escolha um arquivo de imagem." : "Choose an image file.");
+      toast.error(isPt ? "Escolha um arquivo de imagem." : "Choose an image file.");
       return;
     }
     if (file.size > 15 * 1024 * 1024) {
-      setMessage(isPt ? "A imagem deve ter até 15 MB." : "The image must be 15 MB or smaller.");
+      toast.error(isPt ? "A imagem deve ter até 15 MB." : "The image must be 15 MB or smaller.");
       return;
     }
-    setMessage(null);
     setCropJob({ file, kind });
   }
 
@@ -77,7 +77,6 @@ export function ProfileHeader({
 
   async function save() {
     setSaving(true);
-    setMessage(null);
     try {
       const body = {
         displayName: name,
@@ -99,10 +98,10 @@ export function ProfileHeader({
       setAvatarDirty(false);
       setBannerDirty(false);
       setEditing(false);
-      setMessage(isPt ? "Perfil atualizado." : "Profile updated.");
+      toast.success(isPt ? "Perfil atualizado." : "Profile updated.");
       router.refresh();
     } catch {
-      setMessage(isPt ? "Não foi possível salvar o perfil." : "Could not save the profile.");
+      toast.error(isPt ? "Não foi possível salvar o perfil." : "Could not save the profile.");
     } finally {
       setSaving(false);
     }
@@ -121,7 +120,6 @@ export function ProfileHeader({
       setCropJob(null);
     }
     setEditing((value) => !value);
-    setMessage(null);
   }
 
   function removeImage(kind: ImageKind) {
@@ -200,7 +198,6 @@ export function ProfileHeader({
                 {saving ? <Loader2 size={15} className="animate-spin" /> : <Save size={15} />}
                 {isPt ? "Salvar perfil" : "Save profile"}
               </Button>
-              {message ? <span role="status" className="inline-flex items-center gap-1.5 text-sm text-white/60"><Check size={14} />{message}</span> : null}
             </div>
           </div>
         )}
