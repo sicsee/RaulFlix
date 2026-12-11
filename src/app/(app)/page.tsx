@@ -168,7 +168,7 @@ export default async function DashboardPage() {
       </section>
 
       {/* DISCOVER / SUGGESTIONS (TMDB) - client component, no function props */}
-      <DiscoverStrip locale={locale} sourceTmdbId={featured?.tmdbId ?? null} />
+      <DiscoverStrip locale={locale} />
 
       {/* WATCHLIST */}
       <section className="space-y-5">

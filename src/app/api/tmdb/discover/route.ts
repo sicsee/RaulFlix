@@ -3,6 +3,8 @@ import { cookies } from "next/headers";
 import { isAuthenticatedCookieValue } from "@/lib/auth";
 import { SESSION_COOKIE } from "@/lib/constants";
 import { getDiscoverMovies, isTmdbConfigured, type TmdbDiscoverKind } from "@/lib/tmdb";
+import { getPersonalizedDiscoverMovies } from "@/lib/tmdb";
+import { getMovieRecommendationSignals } from "@/server/movies";
 
 const KINDS: TmdbDiscoverKind[] = ["trending", "popular", "top_rated", "recommendations"];
 
@@ -25,6 +27,14 @@ export async function GET(request: NextRequest) {
   const lang = searchParams.get("lang") === "en-US" ? "en-US" : "pt-BR";
 
   try {
+    if (kind === "recommendations") {
+      const signals = await getMovieRecommendationSignals();
+      const data = await getPersonalizedDiscoverMovies(signals.genreIds, page, lang);
+      const saved = new Set(signals.movieIds);
+      data.results = data.results.filter((movie) => !saved.has(movie.id));
+      return NextResponse.json(data, { headers: { "Cache-Control": "private, max-age=300" } });
+    }
+
     const data = await getDiscoverMovies(kind, page, lang, id || undefined);
     return NextResponse.json(data, { headers: { "Cache-Control": "public, max-age=1800" } });
   } catch (err) {

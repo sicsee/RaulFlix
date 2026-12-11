@@ -118,6 +118,26 @@ export async function getDiscoverMovies(
   }
 }
 
+export async function getPersonalizedDiscoverMovies(
+  genreIds: number[],
+  page = 1,
+  language = "pt-BR",
+): Promise<TmdbSearchResponse> {
+  if (genreIds.length === 0) return getDiscoverMovies("popular", page, language);
+  const safePage = Math.max(1, Math.min(Number(page) || 1, 20));
+  return tmdbFetch<TmdbSearchResponse>(
+    "/discover/movie",
+    {
+      with_genres: genreIds.join("|"),
+      sort_by: "popularity.desc",
+      "vote_count.gte": 50,
+      include_adult: "false",
+      page: safePage,
+    },
+    language,
+  );
+}
+
 export async function getMovieDetails(tmdbId: number, language = "pt-BR"): Promise<TmdbMovieDetailNormalized> {
   const detail = await tmdbFetch<TmdbMovieDetail>(
     `/movie/${tmdbId}`,

@@ -205,6 +205,43 @@ export async function listMovies(opts: ListOptions = {}): Promise<ListMoviesResu
   return { items, total, page, pageSize, totalPages: Math.max(1, Math.ceil(total / pageSize)) };
 }
 
+export async function getMovieRecommendationSignals() {
+  await ensureDefaultProfiles();
+  const movies = await prisma.movie.findMany({
+    select: {
+      tmdbId: true,
+      genres: { select: { genre: { select: { tmdbId: true } } } },
+      entries: {
+        where: { status: "WATCHED" },
+        select: { rating: true, isFavorite: true },
+      },
+    },
+  });
+
+  const genreScores = new Map<number, number>();
+  for (const movie of movies) {
+    const watchedEntries = movie.entries;
+    if (watchedEntries.length === 0) continue;
+    const movieScore = watchedEntries.reduce((total, entry) => {
+      const rating = entry.rating == null ? 6 : Number(entry.rating.toString());
+      const ratingWeight = Math.max(0, Math.min(1, (rating - 5) / 5));
+      return total + 0.5 + ratingWeight + (entry.isFavorite ? 1.5 : 0);
+    }, 0) / watchedEntries.length;
+
+    for (const { genre } of movie.genres) {
+      if (genre.tmdbId == null) continue;
+      genreScores.set(genre.tmdbId, (genreScores.get(genre.tmdbId) ?? 0) + movieScore);
+    }
+  }
+
+  const genreIds = [...genreScores.entries()]
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 3)
+    .map(([genreId]) => genreId);
+
+  return { genreIds, movieIds: movies.map((movie) => movie.tmdbId) };
+}
+
 export async function getMovieById(id: string) {
   await ensureDefaultProfiles();
   const movie = await prisma.movie.findUnique({

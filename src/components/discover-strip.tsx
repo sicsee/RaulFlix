@@ -44,7 +44,7 @@ type Labels = {
 const LABELS: Record<string, Labels> = {
   "pt-BR": {
     title: "Filmes sugeridos",
-    subtitle: "Listas famosas e bem recomendadas para encontrar o próximo filme.",
+    subtitle: "Sugestões automáticas com base no que vocês curtiram.",
     forYou: "Para vocês",
     trending: "Em alta",
     popular: "Populares",
@@ -56,7 +56,7 @@ const LABELS: Record<string, Labels> = {
   },
   en: {
     title: "Suggested movies",
-    subtitle: "Famous, well-loved lists to help you pick your next watch.",
+    subtitle: "Automatic picks based on the movies you enjoyed.",
     forYou: "For you",
     trending: "Trending",
     popular: "Popular",
@@ -72,11 +72,10 @@ type Tab = {
   kind: Kind;
   labelKey: keyof Pick<Labels, "forYou" | "trending" | "popular" | "topRated">;
   icon: typeof Sparkles;
-  requiresSource?: boolean;
 };
 
 const TABS: Tab[] = [
-  { kind: "recommendations", labelKey: "forYou", icon: Sparkles, requiresSource: true },
+  { kind: "recommendations", labelKey: "forYou", icon: Sparkles },
   { kind: "trending", labelKey: "trending", icon: Flame },
   { kind: "popular", labelKey: "popular", icon: Clapperboard },
   { kind: "top_rated", labelKey: "topRated", icon: Trophy },
@@ -92,29 +91,13 @@ function SkeletonCard() {
   );
 }
 
-export function DiscoverStrip({
-  locale,
-  sourceTmdbId,
-}: {
-  locale: string;
-  sourceTmdbId?: number | null;
-}) {
+export function DiscoverStrip({ locale }: { locale: string }) {
   const t = LABELS[locale] ?? LABELS["pt-BR"];
-  const hasSource = typeof sourceTmdbId === "number" && Number.isFinite(sourceTmdbId);
-  const visibleTabs = TABS.filter((tab) => !tab.requiresSource || hasSource);
-
-  const [kind, setKind] = useState<Kind>(hasSource ? "recommendations" : "trending");
+  const [kind, setKind] = useState<Kind>("recommendations");
   const [movies, setMovies] = useState<Movie[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const activeRef = useRef(0);
-
-  useEffect(() => {
-    // If the source disappears, make sure we don't stay on recommendations.
-    if (!hasSource && kind === "recommendations") {
-      setKind("trending");
-    }
-  }, [hasSource, kind]);
 
   useEffect(() => {
     const reqId = ++activeRef.current;
@@ -126,9 +109,6 @@ export function DiscoverStrip({
       try {
         const params = new URLSearchParams({ kind });
         params.set("lang", locale === "en" ? "en-US" : "pt-BR");
-        if (kind === "recommendations" && hasSource) {
-          params.set("id", String(sourceTmdbId));
-        }
         const res = await fetch(`/api/tmdb/discover?${params.toString()}`, {
           signal: controller.signal,
           cache: "no-store",
@@ -152,7 +132,7 @@ export function DiscoverStrip({
 
     void run();
     return () => controller.abort();
-  }, [kind, sourceTmdbId, hasSource]);
+  }, [kind, locale]);
 
   return (
     <section className="space-y-5 sm:space-y-6" aria-labelledby="discover-title">
@@ -193,7 +173,7 @@ export function DiscoverStrip({
         role="tablist"
         aria-label={t.title}
       >
-        {visibleTabs.map((tab) => {
+        {TABS.map((tab) => {
           const active = kind === tab.kind;
           const Icon = tab.icon;
           return (
