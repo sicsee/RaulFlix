@@ -11,16 +11,18 @@ type Props = {
   basePath: string;
   genres: string[];
   tags: Tag[];
+  showWatchedBy?: boolean;
   initial: {
     q: string;
     genre: string;
     year: string;
     sort: string;
     tag: string;
+    watchedBy?: string;
   };
 };
 
-export function MoviesFilters({ locale, basePath, genres, tags, initial }: Props) {
+export function MoviesFilters({ locale, basePath, genres, tags, showWatchedBy = false, initial }: Props) {
   const router = useRouter();
   const sp = useSearchParams();
   const [pending, startTransition] = useTransition();
@@ -41,6 +43,10 @@ export function MoviesFilters({ locale, basePath, genres, tags, initial }: Props
     allGenres: isPt ? "Todos os gêneros" : "All genres",
     allYears: isPt ? "Todos os anos" : "All years",
     allTags: isPt ? "Todas as tags" : "All tags",
+    allProfiles: isPt ? "Qualquer perfil" : "Any profile",
+    watchedBy: isPt ? "Quem assistiu" : "Watched by",
+    nicolas: "Nicolas",
+    ester: "Ester",
     sort: isPt ? "Ordenar" : "Sort",
     sortAdded: isPt ? "Adicionados recentemente" : "Recently added",
     sortTitle: isPt ? "Título (A–Z)" : "Title (A–Z)",
@@ -75,7 +81,7 @@ export function MoviesFilters({ locale, basePath, genres, tags, initial }: Props
   for (let year = currentYear + 1; year >= 1950; year--) years.push(year);
 
   const hasFilters = !!(
-    initial.q || initial.genre || initial.year || initial.tag || (initial.sort && initial.sort !== "recent")
+    initial.q || initial.genre || initial.year || initial.tag || initial.watchedBy || (initial.sort && initial.sort !== "recent")
   );
 
   return (
@@ -98,7 +104,10 @@ export function MoviesFilters({ locale, basePath, genres, tags, initial }: Props
         )}
       </div>
 
-      <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-[minmax(0,1.5fr)_repeat(4,minmax(0,1fr))]">
+      <div className={showWatchedBy
+        ? "grid gap-3 md:grid-cols-2 xl:grid-cols-[minmax(0,1.5fr)_repeat(5,minmax(0,1fr))]"
+        : "grid gap-3 md:grid-cols-2 xl:grid-cols-[minmax(0,1.5fr)_repeat(4,minmax(0,1fr))]"
+      }>
         <label className="relative block">
           <Search size={16} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-white/30" />
           <input
@@ -120,6 +129,19 @@ export function MoviesFilters({ locale, basePath, genres, tags, initial }: Props
             className="input-base !pl-10"
           />
         </label>
+
+        {showWatchedBy ? (
+          <select
+            value={initial.watchedBy ?? ""}
+            onChange={(event) => update("watchedBy", event.target.value)}
+            className="input-base select-base"
+            aria-label={labels.watchedBy}
+          >
+            <option value="">{labels.allProfiles}</option>
+            <option value="nicolas">{labels.nicolas}</option>
+            <option value="ester">{labels.ester}</option>
+          </select>
+        ) : null}
 
         <select defaultValue={initial.genre} onChange={(event) => update("genre", event.target.value)} className="input-base select-base">
           <option value="">{labels.allGenres}</option>

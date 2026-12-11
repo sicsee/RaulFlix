@@ -92,6 +92,7 @@ type ListOptions = {
   genre?: string | null;
   tag?: string | null;
   year?: number | null;
+  watchedBy?: "nicolas" | "ester" | null;
   favoritedBy?: "nicolas" | "ester" | null;
   limit?: number;
   page?: number;
@@ -118,6 +119,13 @@ function buildWhere(opts: ListOptions): Prisma.MovieWhereInput {
   if (opts.genre) and.push({ genres: { some: { genre: { OR: [{ slug: opts.genre }, { name: opts.genre }] } } } });
   if (opts.tag) and.push({ tags: { some: { tag: { name: { equals: opts.tag, mode: "insensitive" } } } } });
   if (opts.year) and.push({ releaseYear: opts.year });
+  if (opts.watchedBy) {
+    and.push({
+      entries: {
+        some: { profile: { slug: opts.watchedBy }, status: "WATCHED" },
+      },
+    });
+  }
 
   const status = opts.status ?? "ALL";
   const profile = opts.profile ?? "both";

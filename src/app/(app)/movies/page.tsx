@@ -36,6 +36,10 @@ export default async function MoviesPage({
 
   const rawSort = typeof sp.sort === "string" ? sp.sort : "recent";
   const sort = SORTS[rawSort] ?? "recent";
+  const rawWatchedBy = typeof sp.watchedBy === "string" ? sp.watchedBy : "";
+  const watchedBy: "nicolas" | "ester" | undefined = rawWatchedBy === "nicolas" || rawWatchedBy === "ester"
+    ? rawWatchedBy as "nicolas" | "ester"
+    : undefined;
   const filters = {
     q: typeof sp.q === "string" ? sp.q : undefined,
     genre: typeof sp.genre === "string" ? sp.genre : undefined,
@@ -45,6 +49,7 @@ export default async function MoviesPage({
         : undefined,
     sort,
     tag: typeof sp.tag === "string" ? sp.tag : undefined,
+    watchedBy,
     page: typeof sp.page === "string" ? Number(sp.page) : 1,
     pageSize: 24,
   };
@@ -82,12 +87,14 @@ export default async function MoviesPage({
         genres={genres}
         tags={tags.map((tag) => ({ id: tag.id, name: tag.name, color: tag.color }))}
         basePath="/movies"
+        showWatchedBy
         initial={{
           q: filters.q || "",
           genre: filters.genre || "",
           year: filters.year != null ? String(filters.year) : "",
           sort,
           tag: filters.tag || "",
+          watchedBy: filters.watchedBy || "",
         }}
       />
 

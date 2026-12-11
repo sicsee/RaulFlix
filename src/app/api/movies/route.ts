@@ -38,11 +38,13 @@ export async function GET(request: NextRequest) {
   const status = rawStatus === "WATCHED" || rawStatus === "WATCHLIST" ? rawStatus : "ALL";
   const rawFav = searchParams.get("favoritedBy");
   const favoritedBy = rawFav === "nicolas" || rawFav === "ester" ? rawFav : undefined;
+  const rawWatchedBy = searchParams.get("watchedBy");
+  const watchedBy = rawWatchedBy === "nicolas" || rawWatchedBy === "ester" ? rawWatchedBy : undefined;
   const sort = (searchParams.get("sort") as any) || "recent";
   const page = Number(searchParams.get("page") || "1");
   const pageSize = Number(searchParams.get("pageSize") || "24");
 
-  const data = await listMovies({ q, genre, tag, status, favoritedBy, sort, page, pageSize });
+  const data = await listMovies({ q, genre, tag, status, watchedBy, favoritedBy, sort, page, pageSize });
   return NextResponse.json(data);
 }
 
