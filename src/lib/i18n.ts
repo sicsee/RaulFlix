@@ -70,7 +70,7 @@ const pt = {
     saved: "Salvo",
   },
   dashboard: {
-    greeting: "Boa noite, Raulzitos",
+    greeting: "Boa noite, Nicolas & Ester",
     greetingSub: "O que vamos assistir hoje?",
     continueWatching: "Continue de onde parou",
     recentMovies: "Adicionados recentemente",
@@ -374,7 +374,7 @@ const en: Dictionary = {
     saved: "Saved",
   },
   dashboard: {
-    greeting: "Good evening, Raulzitos",
+    greeting: "Good evening, Nicolas & Ester",
     greetingSub: "What are we watching today?",
     continueWatching: "Pick up where you left off",
     recentMovies: "Recently added",

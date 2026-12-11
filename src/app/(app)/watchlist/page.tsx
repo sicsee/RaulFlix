@@ -74,16 +74,17 @@ export default async function WatchlistPage({ searchParams }: Props) {
               {totalLabel}
             </p>
           ) : null}
-          <Link
-            href="/add?status=WATCHLIST"
-            className="btn-primary inline-flex min-h-11 w-full items-center justify-center gap-2 px-4 py-2.5 text-sm sm:w-auto"
-          >
-            <Plus size={16} />
-            <span>{dict.nav.addMovie}</span>
-          </Link>
         </div>
       </header>
 
+      <div className="flex items-start gap-3">
+      <Link
+        href="/add?status=WATCHLIST"
+        className="btn-primary inline-flex min-h-12 shrink-0 items-center justify-center gap-2 px-4 text-sm"
+      >
+        <Plus size={16} />
+        <span>{dict.nav.addMovie}</span>
+      </Link>
       <MoviesFilters
         locale={locale}
         genres={genres}
@@ -95,6 +96,7 @@ export default async function WatchlistPage({ searchParams }: Props) {
           sort,
         }}
       />
+      </div>
 
       {movies.length === 0 ? (
         <EmptyState

@@ -23,7 +23,7 @@ export function MoviesFilters({ locale, basePath, genres, showWatchedBy = false,
   const sp = useSearchParams();
   const [pending, startTransition] = useTransition();
   const [query, setQuery] = useState(initial.q);
-  const [mobileOpen, setMobileOpen] = useState(false);
+  const [filtersOpen, setFiltersOpen] = useState(false);
   const searchTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
   const isPt = locale === "pt" || locale.startsWith("pt-");
 
@@ -51,7 +51,7 @@ export function MoviesFilters({ locale, basePath, genres, showWatchedBy = false,
     sortWatched: isPt ? "Assistidos recentemente" : "Recently watched",
     clear: isPt ? "Limpar filtros" : "Clear filters",
     filters: isPt ? "Filtros" : "Filters",
-    openFilters: isPt ? "Mostrar filtros" : "Show filters",
+    openFilters: isPt ? "Filtros" : "Filters",
     closeFilters: isPt ? "Ocultar filtros" : "Hide filters",
   };
 
@@ -83,23 +83,22 @@ export function MoviesFilters({ locale, basePath, genres, showWatchedBy = false,
   );
 
   return (
-    <div className="panel p-4 sm:p-5">
-      <div className="mb-4 flex items-center justify-between gap-3">
-        <div className="flex items-center gap-2 text-sm font-medium text-white/70">
-          <SlidersHorizontal size={15} className="text-[#d7a85b]" />
-          <span>{labels.filters}</span>
-          {pending && <span className="ml-1 h-1.5 w-1.5 animate-pulse rounded-full bg-[#d7a85b]" />}
-        </div>
+    <div className="panel min-w-0 flex-1 p-3 sm:p-4">
+      <div className="flex items-center justify-between gap-3">
         <div className="flex items-center gap-2">
           <button
             type="button"
-            onClick={() => setMobileOpen((open) => !open)}
-            aria-expanded={mobileOpen}
-            className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-white/10 bg-white/[0.035] px-3 text-xs font-medium text-white/75 transition hover:border-[#d7a85b]/25 hover:text-white md:hidden"
+            onClick={() => setFiltersOpen((open) => !open)}
+            aria-expanded={filtersOpen}
+            aria-controls="movies-filter-options"
+            className="inline-flex min-h-10 items-center gap-2 rounded-xl px-3 text-sm font-medium text-white/75 transition hover:bg-white/[0.05] hover:text-white"
           >
-            <span>{mobileOpen ? labels.closeFilters : labels.openFilters}</span>
-            <ChevronDown size={14} className={`transition-transform ${mobileOpen ? "rotate-180" : ""}`} />
+            <SlidersHorizontal size={15} className="text-[#d7a85b]" />
+            <span>{filtersOpen ? labels.closeFilters : labels.openFilters}</span>
+            <ChevronDown size={14} className={`transition-transform ${filtersOpen ? "rotate-180" : ""}`} />
           </button>
+          {pending && <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#d7a85b]" />}
+        </div>
         {hasFilters && (
           <button
             type="button"
@@ -113,7 +112,7 @@ export function MoviesFilters({ locale, basePath, genres, showWatchedBy = false,
         </div>
       </div>
 
-      <div className={`${mobileOpen ? "grid" : "hidden md:grid"} gap-3 ${showWatchedBy
+      <div id="movies-filter-options" className={`${filtersOpen ? "mt-4 grid" : "hidden"} gap-3 ${showWatchedBy
         ? "md:grid-cols-2 xl:grid-cols-[minmax(0,1.5fr)_repeat(4,minmax(0,1fr))]"
         : "md:grid-cols-2 xl:grid-cols-[minmax(0,1.5fr)_repeat(3,minmax(0,1fr))]"}`
       }>

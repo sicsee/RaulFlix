@@ -70,15 +70,16 @@ export default async function MoviesPage({
             {total} {t.movies_page.countLabel}
           </p>
         </div>
-        <Link
+      </header>
+
+      <div className="flex items-start gap-3">
+      <Link
           href="/add"
-          className="inline-flex items-center gap-2 self-start rounded-xl bg-[#e6b15c] px-5 py-3 text-sm font-semibold text-[#120f0a] shadow-[0_8px_24px_rgba(230,177,92,0.18)] transition hover:bg-[#f0c06f]"
+          className="inline-flex min-h-12 shrink-0 items-center gap-2 rounded-xl bg-[#e6b15c] px-4 text-sm font-semibold text-[#120f0a] shadow-[0_8px_24px_rgba(230,177,92,0.18)] transition hover:bg-[#f0c06f]"
         >
           <Plus size={16} />
           {t.nav.addMovie}
         </Link>
-      </header>
-
       <MoviesFilters
         locale={locale}
         genres={genres}
@@ -92,6 +93,7 @@ export default async function MoviesPage({
           watchedBy: filters.watchedBy || "",
         }}
       />
+      </div>
 
       {items.length === 0 ? (
         <div className="panel flex flex-col items-center justify-center px-6 py-16 text-center">

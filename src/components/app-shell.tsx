@@ -39,6 +39,10 @@ export function AppShell({
   const toast = useToast();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [loggingOut, setLoggingOut] = useState(false);
+  const [movieSearchOpen, setMovieSearchOpen] = useState(false);
+  const [movieQuery, setMovieQuery] = useState("");
+  const [movieResults, setMovieResults] = useState<{ id: number; title: string; release_date: string; poster_path: string | null }[]>([]);
+  const [movieSearching, setMovieSearching] = useState(false);
 
   const nav = [
     { href: "/", label: dict.nav.home, icon: Home, match: (p: string) => p === "/" },
@@ -75,6 +79,31 @@ export function AppShell({
   useEffect(() => {
     setMobileOpen(false);
   }, [pathname]);
+
+  useEffect(() => {
+    const query = movieQuery.trim();
+    if (!movieSearchOpen || query.length < 2) {
+      setMovieResults([]);
+      setMovieSearching(false);
+      return;
+    }
+    const controller = new AbortController();
+    const timeout = setTimeout(async () => {
+      setMovieSearching(true);
+      try {
+        const lang = locale === "en" ? "en-US" : "pt-BR";
+        const response = await fetch(`/api/tmdb/search?q=${encodeURIComponent(query)}&lang=${lang}`, { signal: controller.signal });
+        if (!response.ok) throw new Error("SEARCH_FAILED");
+        const data = await response.json();
+        setMovieResults(data.results ?? []);
+      } catch {
+        if (!controller.signal.aborted) setMovieResults([]);
+      } finally {
+        if (!controller.signal.aborted) setMovieSearching(false);
+      }
+    }, 300);
+    return () => { clearTimeout(timeout); controller.abort(); };
+  }, [movieQuery, movieSearchOpen, locale]);
 
   // lock scroll when drawer open
   useEffect(() => {
@@ -210,13 +239,14 @@ export function AppShell({
           </Link>
 
           <div className="flex items-center gap-1.5">
-            <Link
-              href="/movies"
+            <button
+              type="button"
+              onClick={() => setMovieSearchOpen(true)}
               className="inline-flex h-9 w-9 items-center justify-center rounded-xl text-[var(--muted)] hover:text-[var(--text)] hover:bg-white/[0.05]"
-              aria-label={dict.nav.movies}
+              aria-label={locale === "pt" ? "Buscar filme" : "Search movies"}
             >
               <Search size={18} />
-            </Link>
+            </button>
             <button
               onClick={() => setMobileOpen((v) => !v)}
               className="inline-flex h-9 w-9 items-center justify-center rounded-xl text-[var(--muted)] hover:text-[var(--text)] hover:bg-white/[0.05]"
@@ -312,6 +342,29 @@ export function AppShell({
       )}
 
       {/* Main content */}
+      {movieSearchOpen && (
+        <div className="fixed inset-0 z-[60] flex items-start justify-center bg-black/70 px-4 pt-[10vh] backdrop-blur-sm" onMouseDown={(event) => { if (event.target === event.currentTarget) setMovieSearchOpen(false); }}>
+          <section role="dialog" aria-modal="true" aria-label={locale === "pt" ? "Buscar filmes" : "Search movies"} className="w-full max-w-xl overflow-hidden rounded-2xl border border-white/10 bg-[#11151c] shadow-2xl">
+            <div className="flex items-center gap-3 border-b border-white/[0.08] px-4">
+              <Search size={18} className="shrink-0 text-[var(--accent)]" />
+              <input autoFocus value={movieQuery} onChange={(event) => setMovieQuery(event.target.value)} onKeyDown={(event) => { if (event.key === "Escape") setMovieSearchOpen(false); }} placeholder={locale === "pt" ? "Buscar qualquer filme..." : "Search any movie..."} className="h-14 min-w-0 flex-1 bg-transparent text-sm text-white outline-none placeholder:text-white/40" />
+              <button type="button" onClick={() => setMovieSearchOpen(false)} aria-label={locale === "pt" ? "Fechar busca" : "Close search"} className="rounded-lg p-2 text-white/50 hover:bg-white/5 hover:text-white"><X size={18} /></button>
+            </div>
+            <div className="max-h-[60vh] overflow-y-auto p-2">
+              {movieSearching ? <p className="px-3 py-5 text-sm text-white/50">{locale === "pt" ? "Buscando filmes..." : "Searching movies..."}</p> : null}
+              {!movieSearching && movieQuery.trim().length < 2 ? <p className="px-3 py-5 text-sm text-white/50">{locale === "pt" ? "Digite pelo menos 2 caracteres." : "Type at least 2 characters."}</p> : null}
+              {!movieSearching && movieQuery.trim().length >= 2 && movieResults.length === 0 ? <p className="px-3 py-5 text-sm text-white/50">{locale === "pt" ? "Nenhum filme encontrado." : "No movies found."}</p> : null}
+              {movieResults.map((movie) => (
+                <Link key={movie.id} href={`/movies/tmdb/${movie.id}`} onClick={() => setMovieSearchOpen(false)} className="flex items-center gap-3 rounded-xl p-2 transition hover:bg-white/[0.06]">
+                  <div className="h-16 w-11 shrink-0 overflow-hidden rounded-md bg-white/[0.06]">{movie.poster_path ? <Image src={`https://image.tmdb.org/t/p/w185${movie.poster_path}`} alt="" width={44} height={64} className="h-full w-full object-cover" /> : null}</div>
+                  <div className="min-w-0"><p className="truncate text-sm font-medium text-white">{movie.title}</p><p className="mt-1 text-xs text-white/45">{movie.release_date?.slice(0, 4) || "—"}</p></div>
+                </Link>
+              ))}
+            </div>
+          </section>
+        </div>
+      )}
+
       <div className="lg:pl-[260px] min-w-0">
         <main className="min-h-screen pb-[calc(88px+env(safe-area-inset-bottom))] lg:pb-10">
           <div className="page-wrap py-5 sm:py-7 lg:py-10">{children}</div>
