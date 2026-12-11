@@ -2,31 +2,28 @@
 
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState, useTransition } from "react";
-import { Search, SlidersHorizontal, X } from "lucide-react";
-
-type Tag = { id: string; name: string; color: string | null };
+import { Search, SlidersHorizontal, X, ChevronDown } from "lucide-react";
 
 type Props = {
   locale: string;
   basePath: string;
   genres: string[];
-  tags: Tag[];
   showWatchedBy?: boolean;
   initial: {
     q: string;
     genre: string;
     year: string;
     sort: string;
-    tag: string;
     watchedBy?: string;
   };
 };
 
-export function MoviesFilters({ locale, basePath, genres, tags, showWatchedBy = false, initial }: Props) {
+export function MoviesFilters({ locale, basePath, genres, showWatchedBy = false, initial }: Props) {
   const router = useRouter();
   const sp = useSearchParams();
   const [pending, startTransition] = useTransition();
   const [query, setQuery] = useState(initial.q);
+  const [mobileOpen, setMobileOpen] = useState(false);
   const searchTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
   const isPt = locale === "pt" || locale.startsWith("pt-");
 
@@ -42,7 +39,6 @@ export function MoviesFilters({ locale, basePath, genres, tags, showWatchedBy = 
     search: isPt ? "Buscar por título..." : "Search by title...",
     allGenres: isPt ? "Todos os gêneros" : "All genres",
     allYears: isPt ? "Todos os anos" : "All years",
-    allTags: isPt ? "Todas as tags" : "All tags",
     allProfiles: isPt ? "Qualquer perfil" : "Any profile",
     watchedBy: isPt ? "Quem assistiu" : "Watched by",
     nicolas: "Nicolas",
@@ -55,6 +51,8 @@ export function MoviesFilters({ locale, basePath, genres, tags, showWatchedBy = 
     sortWatched: isPt ? "Assistidos recentemente" : "Recently watched",
     clear: isPt ? "Limpar filtros" : "Clear filters",
     filters: isPt ? "Filtros" : "Filters",
+    openFilters: isPt ? "Mostrar filtros" : "Show filters",
+    closeFilters: isPt ? "Ocultar filtros" : "Hide filters",
   };
 
   function update(key: string, value: string) {
@@ -81,7 +79,7 @@ export function MoviesFilters({ locale, basePath, genres, tags, showWatchedBy = 
   for (let year = currentYear + 1; year >= 1950; year--) years.push(year);
 
   const hasFilters = !!(
-    initial.q || initial.genre || initial.year || initial.tag || initial.watchedBy || (initial.sort && initial.sort !== "recent")
+    initial.q || initial.genre || initial.year || initial.watchedBy || (initial.sort && initial.sort !== "recent")
   );
 
   return (
@@ -92,6 +90,16 @@ export function MoviesFilters({ locale, basePath, genres, tags, showWatchedBy = 
           <span>{labels.filters}</span>
           {pending && <span className="ml-1 h-1.5 w-1.5 animate-pulse rounded-full bg-[#d7a85b]" />}
         </div>
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setMobileOpen((open) => !open)}
+            aria-expanded={mobileOpen}
+            className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-white/10 bg-white/[0.035] px-3 text-xs font-medium text-white/75 transition hover:border-[#d7a85b]/25 hover:text-white md:hidden"
+          >
+            <span>{mobileOpen ? labels.closeFilters : labels.openFilters}</span>
+            <ChevronDown size={14} className={`transition-transform ${mobileOpen ? "rotate-180" : ""}`} />
+          </button>
         {hasFilters && (
           <button
             type="button"
@@ -102,11 +110,12 @@ export function MoviesFilters({ locale, basePath, genres, tags, showWatchedBy = 
             {labels.clear}
           </button>
         )}
+        </div>
       </div>
 
-      <div className={showWatchedBy
-        ? "grid gap-3 md:grid-cols-2 xl:grid-cols-[minmax(0,1.5fr)_repeat(5,minmax(0,1fr))]"
-        : "grid gap-3 md:grid-cols-2 xl:grid-cols-[minmax(0,1.5fr)_repeat(4,minmax(0,1fr))]"
+      <div className={`${mobileOpen ? "grid" : "hidden md:grid"} gap-3 ${showWatchedBy
+        ? "md:grid-cols-2 xl:grid-cols-[minmax(0,1.5fr)_repeat(4,minmax(0,1fr))]"
+        : "md:grid-cols-2 xl:grid-cols-[minmax(0,1.5fr)_repeat(3,minmax(0,1fr))]"}`
       }>
         <label className="relative block">
           <Search size={16} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-white/30" />
@@ -151,11 +160,6 @@ export function MoviesFilters({ locale, basePath, genres, tags, showWatchedBy = 
         <select defaultValue={initial.year} onChange={(event) => update("year", event.target.value)} className="input-base select-base">
           <option value="">{labels.allYears}</option>
           {years.map((year) => <option key={year} value={String(year)}>{year}</option>)}
-        </select>
-
-        <select defaultValue={initial.tag} onChange={(event) => update("tag", event.target.value)} className="input-base select-base">
-          <option value="">{labels.allTags}</option>
-          {tags.map((tag) => <option key={tag.id} value={tag.name}>{tag.name}</option>)}
         </select>
 
         <select defaultValue={initial.sort} onChange={(event) => update("sort", event.target.value)} className="input-base select-base" aria-label={labels.sort}>

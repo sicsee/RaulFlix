@@ -10,8 +10,6 @@ import {
   BookmarkPlus,
   Eye,
   Loader2,
-  Plus,
-  X,
   Check,
   ArrowLeft,
   Film,
@@ -69,7 +67,6 @@ type ProfileEntryDraft = {
 type Draft = {
   nicolas: ProfileEntryDraft;
   ester: ProfileEntryDraft;
-  tags: string[];
 };
 
 type T = {
@@ -97,9 +94,6 @@ type T = {
   review: string;
   reviewPlaceholder: string;
   favorite: string;
-  tags: string;
-  tagsPlaceholder: string;
-  addTag: string;
   save: string;
   saving: string;
   cancel: string;
@@ -139,9 +133,6 @@ const pt: T = {
   review: "Review curta",
   reviewPlaceholder: "O que achou do filme? (opcional)",
   favorite: "Favorito",
-  tags: "Tags",
-  tagsPlaceholder: "Ex: conforto, animação, oscar...",
-  addTag: "Adicionar",
   save: "Salvar filme",
   saving: "Salvando...",
   cancel: "Cancelar",
@@ -181,9 +172,6 @@ const en: T = {
   review: "Short review",
   reviewPlaceholder: "What did you think? (optional)",
   favorite: "Favorite",
-  tags: "Tags",
-  tagsPlaceholder: "e.g. comfort, animation, oscar...",
-  addTag: "Add",
   save: "Save movie",
   saving: "Saving...",
   cancel: "Cancel",
@@ -219,23 +207,17 @@ function makeDefaultDraft(status: EntryStatus = "WATCHED"): Draft {
   return {
     nicolas: makeDefaultProfileDraft(status),
     ester: { ...makeDefaultProfileDraft(status), enabled: status === "WATCHLIST" },
-    tags: [],
   };
 }
 
 export function AddMovieFlow({
-  tags,
-  initialTags,
   locale,
   initialStatus = "WATCHED",
 }: {
-  tags?: { id: string; name: string; slug: string }[];
-  initialTags?: { id: string; name: string; slug: string }[];
   locale: string;
   initialStatus?: EntryStatus;
 }) {
   const toast = useToast();
-  const availableTags = tags ?? initialTags ?? [];
   const t = locale === "pt" || locale.startsWith("pt-") ? pt : en;
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -253,7 +235,6 @@ export function AddMovieFlow({
   const [watchedTogether, setWatchedTogether] = useState(false);
 
   const [draft, setDraft] = useState<Draft>(() => makeDefaultDraft(initialStatus));
-  const [tagInput, setTagInput] = useState("");
   const [saving, setSaving] = useState(false);
   const [saveError, setSaveError] = useState<string | null>(null);
   const [success, setSuccess] = useState(false);
@@ -336,7 +317,7 @@ export function AddMovieFlow({
       setSelected(m);
       setModalOpen(true);
       setWatchedTogether(false);
-      // reset draft when selecting a new movie (keep tags? reset to clean)
+      // Start each selected movie with a clean entry draft.
       setDraft(makeDefaultDraft(initialStatus));
       setSuccess(false);
     } catch (err) {
@@ -372,23 +353,6 @@ export function AddMovieFlow({
       }
       return next;
     });
-  }
-
-  function addTag(name?: string) {
-    const raw = (name ?? tagInput).trim();
-    if (!raw) return;
-    // normalize: keep display as typed but avoid duplicates case-insensitively
-    const exists = draft.tags.some((x) => x.toLowerCase() === raw.toLowerCase());
-    if (exists) {
-      setTagInput("");
-      return;
-    }
-    setDraft((prev) => ({ ...prev, tags: [...prev.tags, raw].slice(0, 20) }));
-    setTagInput("");
-  }
-
-  function removeTag(name: string) {
-    setDraft((prev) => ({ ...prev, tags: prev.tags.filter((x) => x !== name) }));
   }
 
   const canSave = useMemo(() => {
@@ -441,7 +405,6 @@ export function AddMovieFlow({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           tmdbId: selected.tmdbId,
-          initialTags: draft.tags,
           nicolas: entries.find((e) => e.profile === "nicolas"),
           ester: entries.find((e) => e.profile === "ester"),
         }),
@@ -472,13 +435,6 @@ export function AddMovieFlow({
     }
   }
 
-  const suggestedTags = useMemo(() => {
-    const q = tagInput.trim().toLowerCase();
-    const base = availableTags.map((x) => x.name);
-    const filtered = q ? base.filter((name) => name.toLowerCase().includes(q)) : base;
-    // exclude already picked
-    return filtered.filter((name) => !draft.tags.some((t) => t.toLowerCase() === name.toLowerCase())).slice(0, 8);
-  }, [availableTags, tagInput, draft.tags]);
   const profileSlugs: ProfileSlug[] = watchedTogether ? ["nicolas"] : ["nicolas", "ester"];
 
   return (
@@ -913,74 +869,6 @@ export function AddMovieFlow({
                 );
               })}
             </div>
-          </div>
-
-          {/* Tags */}
-          <div className="card p-5">
-            <div className="mb-3">
-              <p className="section-label mb-1">{t.tags}</p>
-              <p className="text-xs text-[#8a857d]">Organize o filme com marcadores (opcional).</p>
-            </div>
-            <div className="flex gap-2">
-              <input
-                value={tagInput}
-                onChange={(e) => setTagInput(e.target.value)}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter") {
-                    e.preventDefault();
-                    addTag();
-                  }
-                }}
-                placeholder={t.tagsPlaceholder}
-                className="field-input"
-                list="tag-suggestions"
-              />
-              <datalist id="tag-suggestions">
-                {availableTags.map((tag) => (
-                  <option key={tag.id} value={tag.name} />
-                ))}
-              </datalist>
-              <button type="button" onClick={() => addTag()} className="btn btn-secondary !px-4">
-                <Plus size={15} />
-                <span className="hidden sm:inline">{t.addTag}</span>
-              </button>
-            </div>
-
-            {suggestedTags.length > 0 ? (
-              <div className="mt-3 flex flex-wrap gap-1.5">
-                {suggestedTags.map((name) => (
-                  <button
-                    key={name}
-                    type="button"
-                    onClick={() => addTag(name)}
-                    className="rounded-xl border border-white/[0.08] bg-white/[0.03] px-2.5 py-1 text-[11px] text-[#bdb7ad] hover:border-[#d4a256]/25 hover:bg-[#d4a256]/[0.06] hover:text-[#ecd7a8]"
-                  >
-                    + {name}
-                  </button>
-                ))}
-              </div>
-            ) : null}
-
-            {draft.tags.length > 0 ? (
-              <div className="mt-4 flex flex-wrap gap-2">
-                {draft.tags.map((tag) => (
-                  <span
-                    key={tag}
-                    className="inline-flex items-center gap-1.5 rounded-full border border-[#d4a256]/20 bg-[#d4a256]/[0.08] px-3 py-1 text-xs text-[#ecd7a8]"
-                  >
-                    {tag}
-                    <button
-                      type="button"
-                      onClick={() => removeTag(tag)}
-                      className="text-[#d4a256]/70 hover:text-[#f5e6bf]"
-                      aria-label={`Remover ${tag}`}
-                    >
-                      <X size={12} />
-                    </button>
-                  </span>
-                ))}
-              </div>
-            ) : null}
           </div>
 
           {saveError ? (

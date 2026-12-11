@@ -1,5 +1,4 @@
 import { getI18n } from "@/lib/locale";
-import { listTags } from "@/server/tags";
 import { AddMovieFlow } from "@/components/add-movie-flow";
 
 export const dynamic = "force-dynamic";
@@ -13,7 +12,7 @@ function firstParam(value: string | string[] | undefined) {
 }
 
 export default async function AddPage({ searchParams }: Props) {
-  const [params, { locale, dict }, tags] = await Promise.all([searchParams, getI18n(), listTags()]);
+  const [params, { locale, dict }] = await Promise.all([searchParams, getI18n()]);
   const initialStatus = firstParam(params.status) === "WATCHLIST" ? "WATCHLIST" : "WATCHED";
   return (
     <div className="space-y-6">
@@ -23,7 +22,6 @@ export default async function AddPage({ searchParams }: Props) {
         <p className="mt-2 text-[#A1A1AA]">{dict.add_flow.subtitle}</p>
       </div>
       <AddMovieFlow
-        initialTags={tags.map((t) => ({ id: t.id, name: t.name, slug: t.slug }))}
         locale={locale}
         initialStatus={initialStatus}
       />

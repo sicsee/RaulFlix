@@ -269,16 +269,16 @@ function StatCard({
   accent: string;
 }) {
   return (
-    <div className="panel flex items-center gap-4 p-4 sm:p-5">
+    <div className="panel flex min-h-[126px] flex-col items-start gap-2.5 p-3 sm:min-h-0 sm:flex-row sm:items-center sm:gap-4 sm:p-5">
       <div
-        className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl"
+        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl sm:h-11 sm:w-11"
         style={{ backgroundColor: `${accent}14`, color: accent, boxShadow: `inset 0 0 0 1px ${accent}22` }}
       >
         {icon}
       </div>
       <div className="min-w-0">
-        <p className="font-display text-2xl font-semibold tracking-tight text-[#F5F1EB]">{value}</p>
-        <p className="truncate text-[11px] font-medium uppercase tracking-[0.14em] text-[#8A827A]">{label}</p>
+        <p className="font-display text-xl font-semibold tracking-tight text-[#F5F1EB] sm:text-2xl">{value}</p>
+        <p className="line-clamp-2 break-words text-[9px] font-medium uppercase leading-snug tracking-[0.1em] text-[#8A827A] sm:text-[11px] sm:tracking-[0.14em]">{label}</p>
       </div>
     </div>
   );

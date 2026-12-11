@@ -19,6 +19,7 @@ import {
 import { cn } from "@/lib/utils";
 import type { Dictionary, Locale } from "@/lib/i18n";
 import { useToast } from "@/components/toast-provider";
+import { ProfileAvatar } from "@/components/profile-avatar";
 
 type Profile = { name: string; slug: string; avatarUrl: string | null };
 
@@ -140,22 +141,13 @@ export function AppShell({
                     <span className="absolute left-0 top-1/2 h-5 w-[3px] -translate-y-1/2 rounded-full bg-[var(--accent)]" />
                   )}
                   {profile ? (
-                    <span
-                      className={cn(
-                        "inline-flex h-7 w-7 items-center justify-center rounded-full text-[10px] font-bold ring-1 transition-all",
-                        profile.slug === "nicolas"
-                          ? "bg-[var(--nicolas-soft)] text-[var(--nicolas)] ring-[rgba(124,184,255,0.25)]"
-                          : "bg-[var(--ester-soft)] text-[var(--ester)] ring-[rgba(255,154,176,0.25)]",
-                        active && "ring-2",
-                      )}
-                    >
-                      {profile.avatarUrl ? (
-                        // eslint-disable-next-line @next/next/no-img-element
-                        <img src={profile.avatarUrl} alt="" className="h-full w-full rounded-full object-cover" />
-                      ) : (
-                        profile.name.slice(0, 1).toUpperCase()
-                      )}
-                    </span>
+                    <ProfileAvatar
+                      slug={profile.slug}
+                      name={profile.name}
+                      color={profile.slug === "nicolas" ? "#5B9BD5" : "#D98BA0"}
+                      imageUrl={profile.avatarUrl}
+                      className={cn("h-7 w-7 text-[10px] ring-1 transition-all", active && "ring-2")}
+                    />
                   ) : (
                     <Icon
                       size={18}
@@ -182,8 +174,8 @@ export function AppShell({
           <div className="flex items-center justify-between gap-3 rounded-xl border border-[var(--border)] bg-white/[0.02] px-3 py-2.5">
             <div className="flex items-center gap-2 min-w-0">
               <div className="flex -space-x-1.5">
-                <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-[var(--nicolas-soft)] text-[9px] font-bold text-[var(--nicolas)] ring-2 ring-[#0c1016]">N</span>
-                <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-[var(--ester-soft)] text-[9px] font-bold text-[var(--ester)] ring-2 ring-[#0c1016]">E</span>
+                {nicolas && <ProfileAvatar slug={nicolas.slug} name={nicolas.name} color="#5B9BD5" imageUrl={nicolas.avatarUrl} className="h-6 w-6 text-[9px] ring-2 ring-[#0c1016]" />}
+                {ester && <ProfileAvatar slug={ester.slug} name={ester.name} color="#D98BA0" imageUrl={ester.avatarUrl} className="h-6 w-6 text-[9px] ring-2 ring-[#0c1016]" />}
               </div>
               <span className="truncate text-[11px] text-[var(--muted)]">Nicolas & Ester</span>
             </div>
@@ -280,16 +272,13 @@ export function AppShell({
                     )}
                   >
                     {profile ? (
-                      <span
-                        className={cn(
-                          "inline-flex h-8 w-8 items-center justify-center rounded-full text-[11px] font-bold ring-1",
-                          profile.slug === "nicolas"
-                            ? "bg-[var(--nicolas-soft)] text-[var(--nicolas)] ring-[rgba(124,184,255,0.25)]"
-                            : "bg-[var(--ester-soft)] text-[var(--ester)] ring-[rgba(255,154,176,0.25)]",
-                        )}
-                      >
-                        {profile.name.slice(0, 1).toUpperCase()}
-                      </span>
+                      <ProfileAvatar
+                        slug={profile.slug}
+                        name={profile.name}
+                        color={profile.slug === "nicolas" ? "#5B9BD5" : "#D98BA0"}
+                        imageUrl={profile.avatarUrl}
+                        className="h-8 w-8 text-[11px]"
+                      />
                     ) : (
                       <Icon size={19} strokeWidth={1.6} className={active ? "text-[var(--accent)]" : ""} />
                     )}

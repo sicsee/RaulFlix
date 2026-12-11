@@ -7,6 +7,7 @@ import { getI18n } from "@/lib/locale";
 import { formatRating, formatRuntime, formatDate } from "@/lib/utils";
 import { tmdbBackdropUrl, tmdbPosterUrl } from "@/lib/tmdb-image";
 import { MovieDetailActions } from "@/components/movie-detail-actions";
+import { ProfileAvatar } from "@/components/profile-avatar";
 
 export const revalidate = 30;
 
@@ -38,6 +39,7 @@ export default async function MovieDetailPage({
     profileName: entry.profile.displayName,
     profileSlug: entry.profile.slug,
     profileAvatarColor: entry.profile.themeColor,
+    profileAvatarUrl: `/api/profiles/${entry.profile.slug}/image?asset=avatar`,
     rating: entry.rating == null ? null : Number(entry.rating),
     status: entry.status,
     reviewShort: entry.reviewShort,
@@ -47,7 +49,6 @@ export default async function MovieDetailPage({
     isFavorite: entry.isFavorite,
   }));
   const top10Slugs = movie.top10.map((item) => item.profile.slug as "nicolas" | "ester");
-  const tags = movie.tags.map(({ tag }) => ({ id: tag.id, name: tag.name, color: tag.color }));
   const mediaLabel = isPt ? "Filme" : "Movie";
 
   return (
@@ -224,9 +225,7 @@ export default async function MovieDetailPage({
                     <article key={entry.id} className="rounded-2xl border border-white/[0.07] bg-[#121110] p-5" style={{ boxShadow: `inset 0 1px 0 ${accent}22` }}>
                       <div className="flex items-start justify-between gap-3">
                         <div className="flex items-center gap-3">
-                          <span className="inline-flex h-9 w-9 items-center justify-center rounded-full text-xs font-bold text-[#0E0D0C]" style={{ backgroundColor: accent }}>
-                            {entry.profileName.slice(0, 1).toUpperCase()}
-                          </span>
+                          <ProfileAvatar slug={String(entry.profileSlug)} name={entry.profileName} color={accent} className="h-9 w-9 text-xs" />
                           <div>
                             <p className="text-sm font-semibold text-[#F5F1EB]">{entry.profileName}</p>
                             <p className="text-[11px] text-[#8A827A]">
@@ -321,7 +320,6 @@ export default async function MovieDetailPage({
                 reviewShort: entry.reviewShort ?? null,
                 reviewLong: entry.reviewLong ?? null,
               }))}
-              initialTags={tags}
               top10Slugs={top10Slugs}
               locale={locale}
             />

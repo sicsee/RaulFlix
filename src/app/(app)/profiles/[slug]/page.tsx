@@ -111,13 +111,13 @@ export default async function ProfilePage({
       {/* Profile stats */}
       <section className="grid grid-cols-2 gap-3 md:grid-cols-4">
         {stats.map((s) => (
-          <div key={s.label} className="panel p-4 sm:p-5">
+          <div key={s.label} className="panel min-h-[116px] p-3 sm:min-h-0 sm:p-5">
             <div className="flex items-center gap-2 text-white/45">
               <s.icon className="h-4 w-4" style={{ color: accent }} aria-hidden="true" />
-              <span className="text-[10px] font-semibold uppercase tracking-[0.16em]">{s.label}</span>
+              <span className="line-clamp-2 break-words text-[9px] font-semibold uppercase leading-snug tracking-[0.1em] sm:text-[10px] sm:tracking-[0.16em]">{s.label}</span>
             </div>
-            <p className="font-display mt-3 text-2xl font-semibold text-[var(--foreground)] sm:text-3xl">{s.value}</p>
-            <p className="mt-1 text-[11px] text-white/40">{s.hint}</p>
+            <p className="font-display mt-2 break-words text-xl font-semibold text-[var(--foreground)] sm:mt-3 sm:text-3xl">{s.value}</p>
+            <p className="mt-1 line-clamp-2 text-[10px] leading-snug text-white/40 sm:text-[11px]">{s.hint}</p>
           </div>
         ))}
       </section>

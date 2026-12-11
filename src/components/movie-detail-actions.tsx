@@ -19,7 +19,7 @@ export type MovieDetailEntry = {
   watchedDate: string | null;
   isFavorite: boolean;
   updatedAt: string;
-  profile: { id: string; slug: ProfileSlug; name: string; avatarColor: string | null };
+  profile: { id: string; slug: ProfileSlug; name: string; avatarColor: string | null; avatarUrl?: string | null };
 };
 
 /** Flat/loose shape accepted for backward/forward compatibility (e.g. page.tsx mapper). */
@@ -39,9 +39,8 @@ export type MovieDetailEntryInput = {
   displayName?: string | null;
   avatarColor?: string | null;
   profile?: { id?: string; slug?: string | null; name?: string | null; avatarColor?: string | null } | null;
+  profileAvatarUrl?: string | null;
 };
-
-export type MovieDetailTag = { id: string; name: string; color: string | null };
 
 type Props = {
   movieId: string;
@@ -50,8 +49,6 @@ type Props = {
   entries?: MovieDetailEntryInput[];
   /** Legacy prop name (backward compat). */
   initialEntries?: MovieDetailEntryInput[];
-  /** Accepted for forward-compat; currently unused by this component. */
-  initialTags?: Array<string | MovieDetailTag> | null;
   locale?: "pt" | "en";
   /** Perfis que já possuem este filme no Top 10. */
   top10Slugs?: ProfileSlug[];
@@ -189,7 +186,7 @@ function normalizeEntry(raw: MovieDetailEntryInput): MovieDetailEntry | null {
     watchedDate: normalizeDate(raw.watchedDate ?? raw.watchedAt),
     isFavorite: Boolean(raw.isFavorite),
     updatedAt: asString(raw.updatedAt) ?? new Date(0).toISOString(),
-    profile: { id: profileId, slug, name, avatarColor },
+    profile: { id: profileId, slug, name, avatarColor, avatarUrl: raw.profileAvatarUrl },
   };
 }
 

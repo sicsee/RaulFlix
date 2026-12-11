@@ -227,7 +227,7 @@ export function SettingsPanel({
             onClick={toggleSounds}
             className={`inline-flex min-h-12 w-full items-center justify-between gap-4 rounded-xl border px-4 py-2.5 text-left text-sm transition sm:w-auto sm:min-w-64 ${soundsEnabled ? "border-[var(--accent)]/40 bg-[var(--accent)]/10 text-[var(--fg)]" : "border-[var(--border)] bg-white/[0.02] text-[var(--muted)]"}`}
           >
-            <span>{locale === "pt" ? "Reproduzir sons" : "Play interface sounds"}</span>
+            <span className="min-w-0 flex-1">{locale === "pt" ? "Reproduzir sons" : "Play interface sounds"}</span>
             <span className="inline-flex items-center gap-3">
               <span className="text-xs font-semibold">{soundsEnabled ? (locale === "pt" ? "Ativos" : "On") : (locale === "pt" ? "Desativados" : "Off")}</span>
               <span className={`relative h-6 w-11 rounded-full transition-colors ${soundsEnabled ? "bg-[var(--accent)]" : "bg-white/15"}`} aria-hidden="true">

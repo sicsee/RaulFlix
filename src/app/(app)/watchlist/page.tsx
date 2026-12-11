@@ -2,7 +2,6 @@ import Link from "next/link";
 import { Bookmark, Plus } from "lucide-react";
 import { getI18n } from "@/lib/locale";
 import { listMovies, listDistinctGenres } from "@/server/movies";
-import { listTags } from "@/server/tags";
 import { MoviesFilters } from "@/components/movies-filters";
 import { Pagination } from "@/components/pagination";
 import { EmptyState } from "@/components/empty-state";
@@ -26,19 +25,17 @@ export default async function WatchlistPage({ searchParams }: Props) {
   const { locale, dict } = await getI18n();
   const sort = (spStr(sp.sort) as MovieSort) || "recent";
 
-  const [data, genres, tags] = await Promise.all([
+  const [data, genres] = await Promise.all([
     listMovies({
       q: spStr(sp.q),
       sort,
       genre: spStr(sp.genre),
-      tag: spStr(sp.tag),
       year: Number(spStr(sp.year)) || undefined,
       status: "WATCHLIST",
       page: Number(spStr(sp.page) || "1"),
       pageSize: 24,
     }),
     listDistinctGenres(),
-    listTags(),
   ]);
 
   const movies = data.items;
@@ -90,14 +87,12 @@ export default async function WatchlistPage({ searchParams }: Props) {
       <MoviesFilters
         locale={locale}
         genres={genres}
-        tags={tags.map((tag) => ({ id: tag.id, name: tag.name, color: tag.color }))}
         basePath="/watchlist"
         initial={{
           q: spStr(sp.q) || "",
           genre: spStr(sp.genre) || "",
           year: spStr(sp.year) || "",
           sort,
-          tag: spStr(sp.tag) || "",
         }}
       />
 

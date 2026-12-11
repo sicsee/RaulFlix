@@ -5,9 +5,11 @@ import { formatRating, formatRuntime } from "@/lib/utils";
 import { tmdbPosterUrl } from "@/lib/tmdb-image";
 import { getDictionary, type Locale } from "@/lib/i18n";
 import type { MovieCardDTO } from "@/lib/types";
+import { ProfileAvatar } from "@/components/profile-avatar";
 
 type Entry = {
   profile: { slug: string; name: string; avatarColor: string | null };
+  avatarUrl?: string | null;
   status: "WATCHED" | "WATCHLIST";
   rating: string | number | null;
 };
@@ -60,14 +62,14 @@ export function MovieCard({
         <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[2] flex items-end justify-between gap-2 p-2.5 pt-12" style={{ background: "linear-gradient(to top, rgba(10,10,10,0.85) 0%, rgba(10,10,10,0.35) 55%, transparent 100%)" }}>
           <div className="flex items-center gap-1">
             {watchedBy.map((e) => (
-              <span
+              <ProfileAvatar
                 key={e.profile.slug}
-                className="flex h-[22px] w-[22px] items-center justify-center rounded-full text-[10px] font-bold text-white ring-2 ring-black/20"
-                style={{ backgroundColor: e.profile.avatarColor ?? "#7a746c" }}
-                title={e.profile.name}
-              >
-                {e.profile.name.charAt(0)}
-              </span>
+                slug={e.profile.slug}
+                name={e.profile.name}
+                color={e.profile.avatarColor}
+                imageUrl={e.avatarUrl}
+                className="h-[22px] w-[22px] ring-2 ring-black/30"
+              />
             ))}
             {movie.entries.some((e) => e.status === "WATCHLIST") && watchedBy.length === 0 && (
               <span className="flex h-[22px] w-[22px] items-center justify-center rounded-full bg-white/10 text-white ring-2 ring-black/20 backdrop-blur-sm">

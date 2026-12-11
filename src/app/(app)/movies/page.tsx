@@ -2,7 +2,6 @@ import Link from "next/link";
 import { Plus, Film } from "lucide-react";
 import { getI18n } from "@/lib/locale";
 import { listMovies, listDistinctGenres } from "@/server/movies";
-import { listTags } from "@/server/tags";
 import type { MovieSort } from "@/lib/types";
 import { MovieCard } from "@/components/movie-card";
 import { MoviesFilters } from "@/components/movies-filters";
@@ -48,16 +47,14 @@ export default async function MoviesPage({
         ? Number(sp.year)
         : undefined,
     sort,
-    tag: typeof sp.tag === "string" ? sp.tag : undefined,
     watchedBy,
     page: typeof sp.page === "string" ? Number(sp.page) : 1,
     pageSize: 24,
   };
 
-  const [{ items, total, page, pageSize }, genres, tags] = await Promise.all([
+  const [{ items, total, page, pageSize }, genres] = await Promise.all([
     listMovies({ ...filters, status: "WATCHED" }),
     listDistinctGenres(),
-    listTags(),
   ]);
   const totalPages = Math.max(1, Math.ceil(total / pageSize));
 
@@ -85,7 +82,6 @@ export default async function MoviesPage({
       <MoviesFilters
         locale={locale}
         genres={genres}
-        tags={tags.map((tag) => ({ id: tag.id, name: tag.name, color: tag.color }))}
         basePath="/movies"
         showWatchedBy
         initial={{
@@ -93,7 +89,6 @@ export default async function MoviesPage({
           genre: filters.genre || "",
           year: filters.year != null ? String(filters.year) : "",
           sort,
-          tag: filters.tag || "",
           watchedBy: filters.watchedBy || "",
         }}
       />
