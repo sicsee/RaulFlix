@@ -23,6 +23,7 @@ import {
 import { RatingStars } from "@/components/rating-stars";
 import { tmdbImage } from "@/lib/tmdb-image";
 import { cn } from "@/lib/utils";
+import { Modal } from "@/components/ui/modal";
 
 type ProfileSlug = "nicolas" | "ester";
 type EntryStatus = "WATCHED" | "WATCHLIST";
@@ -118,7 +119,7 @@ const pt: T = {
   noResultsHint: "Tente outro título ou confira a grafia.",
   addMovie: "Adicionar",
   selected: "Filme selecionado",
-  change: "Trocar",
+  change: "Trocar filme",
   year: "Ano",
   runtime: "Duração",
   tmdb: "TMDB",
@@ -158,7 +159,7 @@ const en: T = {
   noResultsHint: "Try another title or check the spelling.",
   addMovie: "Add",
   selected: "Selected movie",
-  change: "Change",
+  change: "Change movie",
   year: "Year",
   runtime: "Runtime",
   tmdb: "TMDB",
@@ -236,6 +237,7 @@ export function AddMovieFlow({
 
   const [selected, setSelected] = useState<MovieDetails | null>(null);
   const [loadingDetails, setLoadingDetails] = useState<number | null>(null);
+  const [modalOpen, setModalOpen] = useState(false);
 
   const [draft, setDraft] = useState<Draft>(() => makeDefaultDraft());
   const [tagInput, setTagInput] = useState("");
@@ -319,6 +321,7 @@ export function AddMovieFlow({
       if (!res.ok) throw new Error(data?.error || "DETAILS_FAILED");
       const m = data.movie as MovieDetails;
       setSelected(m);
+      setModalOpen(true);
       // reset draft when selecting a new movie (keep tags? reset to clean)
       setDraft(makeDefaultDraft());
       setSuccess(false);
@@ -453,8 +456,8 @@ export function AddMovieFlow({
         </button>
       </div>
 
-      <div className="grid gap-6 xl:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
-        {/* Left: search + results */}
+      <div className="space-y-5">
+        {/* Search and results */}
         <section className="card p-5 sm:p-6">
           <div className="mb-4 flex items-center gap-2">
             <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#d4a256]/10 text-[#d4a256]">
@@ -580,19 +583,25 @@ export function AddMovieFlow({
           </div>
         </section>
 
-        {/* Right: selected + form */}
-        <section className="space-y-5">
-          <div className="card overflow-hidden">
-            <div className="border-b border-white/[0.06] px-5 py-4">
-              <p className="section-label mb-1">{t.selected}</p>
-              <h2 className="font-display text-xl font-semibold text-[#f5f1ea]">
-                {selected ? selected.title : "—"}
-              </h2>
-            </div>
-
-            {selected ? (
-              <div className="p-5">
-                <div className="flex gap-4">
+        <Modal
+          open={modalOpen && selected !== null}
+          onClose={() => {
+            if (!saving) setModalOpen(false);
+          }}
+          title={selected?.title ?? t.selected}
+          description={
+            selected
+              ? [selected.releaseDate?.slice(0, 4), selected.runtime ? `${selected.runtime} min` : null]
+                  .filter(Boolean)
+                  .join(" · ")
+              : undefined
+          }
+          size="lg"
+          className="max-w-3xl"
+        >
+        <div className="space-y-5">
+          {selected ? (
+              <div className="flex gap-4 rounded-2xl border border-white/[0.07] bg-white/[0.025] p-4">
                   <div className="relative aspect-[2/3] w-28 shrink-0 overflow-hidden rounded-xl bg-[#16181d] ring-1 ring-white/[0.08]">
                     {selected.posterUrl ? (
                       <Image src={selected.posterUrl} alt={selected.title} fill className="object-cover" sizes="112px" />
@@ -638,14 +647,7 @@ export function AddMovieFlow({
                     </p>
                   </div>
                 </div>
-              </div>
-            ) : (
-              <div className="px-5 py-10 text-center">
-                <Film size={28} className="mx-auto mb-3 text-[#6a665f]" />
-                <p className="text-sm text-[#8a857d]">{t.configureFirst}</p>
-              </div>
-            )}
-          </div>
+          ) : null}
 
           {/* Profiles form */}
           <div className="card p-5">
@@ -793,19 +795,31 @@ export function AddMovieFlow({
                           </span>
                         </label>
 
-                        <label className="inline-flex items-center gap-2.5 cursor-pointer text-sm text-[#d8d3ca]">
+                        <label className="inline-flex cursor-pointer">
                           <input
                             type="checkbox"
                             checked={entry.isFavorite}
                             onChange={(e) => updateProfile(slug, { isFavorite: e.target.checked })}
                             disabled={entry.status !== "WATCHED"}
-                            className="h-4 w-4 rounded border-white/20 bg-black/30 accent-[#e6a3b8] disabled:opacity-40"
+                            className="peer sr-only"
                           />
-                          <Heart
-                            size={15}
-                            className={entry.isFavorite ? "fill-[#e6a3b8] text-[#e6a3b8]" : "text-[#8a857d]"}
-                          />
-                          {t.favorite}
+                          <span
+                            className={cn(
+                              "inline-flex min-h-10 items-center gap-2 rounded-xl border px-3 text-sm transition-colors",
+                              "peer-focus-visible:outline-none peer-focus-visible:ring-2 peer-focus-visible:ring-[#d4a256]/70",
+                              entry.isFavorite
+                                ? "border-[#e6a3b8]/35 bg-[#e6a3b8]/10 text-[#f1c1d0]"
+                                : "border-white/[0.08] bg-white/[0.025] text-[#a8a29a] hover:border-white/[0.14] hover:bg-white/[0.05]",
+                              entry.status !== "WATCHED" && "cursor-not-allowed opacity-40"
+                            )}
+                          >
+                            <Heart
+                              size={16}
+                              className={entry.isFavorite ? "fill-current" : ""}
+                              aria-hidden="true"
+                            />
+                            {t.favorite}
+                          </span>
                         </label>
                       </div>
                     ) : null}
@@ -895,20 +909,21 @@ export function AddMovieFlow({
           ) : null}
 
           <div className="flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
-            <button type="button" onClick={() => router.back()} className="btn-ghost justify-center">
-              {t.cancel}
+            <button type="button" onClick={() => setModalOpen(false)} disabled={saving} className="btn-ghost justify-center">
+              {t.change}
             </button>
             <button
               type="button"
               onClick={() => void onSave()}
               disabled={!canSave || saving}
-              className="btn-primary justify-center sm:min-w-[180px]"
+              className="btn btn-primary justify-center gap-2 sm:min-w-[180px]"
             >
               {saving ? <Loader2 size={16} className="animate-spin" /> : <Check size={16} />}
               {saving ? t.saving : t.save}
             </button>
           </div>
-        </section>
+        </div>
+        </Modal>
       </div>
     </div>
   );
