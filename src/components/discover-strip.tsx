@@ -14,8 +14,7 @@ import {
   Star,
   Trophy,
 } from "lucide-react";
-import { tmdbBackdropUrl, tmdbPosterUrl } from "@/lib/tmdb-image";
-import { Modal } from "@/components/ui/modal";
+import { tmdbPosterUrl } from "@/lib/tmdb-image";
 
 type Movie = {
   id: number;
@@ -25,18 +24,6 @@ type Movie = {
   release_date?: string;
   vote_average?: number;
   overview?: string;
-};
-
-type MovieDetails = {
-  title: string;
-  originalTitle?: string | null;
-  overview?: string | null;
-  releaseDate?: string | null;
-  runtime?: number | null;
-  genres?: string[];
-  posterUrl?: string | null;
-  backdropUrl?: string | null;
-  voteAverage?: number | null;
 };
 
 type Kind = "recommendations" | "trending" | "popular" | "top_rated";
@@ -54,12 +41,6 @@ type Labels = {
   previous: string;
   next: string;
   page: string;
-  detailsLoading: string;
-  detailsError: string;
-  addMovie: string;
-  noOverview: string;
-  runtime: string;
-  minutes: string;
 };
 
 const LABELS: Record<string, Labels> = {
@@ -76,12 +57,6 @@ const LABELS: Record<string, Labels> = {
     previous: "Anterior",
     next: "Próxima",
     page: "Página",
-    detailsLoading: "Carregando detalhes...",
-    detailsError: "Não foi possível carregar os detalhes completos.",
-    addMovie: "Adicionar filme",
-    noOverview: "Sinopse indisponível.",
-    runtime: "Duração",
-    minutes: "min",
   },
   en: {
     title: "Suggested movies",
@@ -96,12 +71,6 @@ const LABELS: Record<string, Labels> = {
     previous: "Previous",
     next: "Next",
     page: "Page",
-    detailsLoading: "Loading details...",
-    detailsError: "Could not load full movie details.",
-    addMovie: "Add movie",
-    noOverview: "Overview unavailable.",
-    runtime: "Runtime",
-    minutes: "min",
   },
 };
 
@@ -136,47 +105,7 @@ export function DiscoverStrip({ locale }: { locale: string }) {
   const [hasMore, setHasMore] = useState(false);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const [selectedMovie, setSelectedMovie] = useState<Movie | null>(null);
-  const [movieDetails, setMovieDetails] = useState<MovieDetails | null>(null);
-  const [detailsLoading, setDetailsLoading] = useState(false);
-  const [detailsError, setDetailsError] = useState(false);
-  const detailAbortRef = useRef<AbortController | null>(null);
   const activeRef = useRef(0);
-
-  function closeDetails() {
-    detailAbortRef.current?.abort();
-    detailAbortRef.current = null;
-    setSelectedMovie(null);
-    setMovieDetails(null);
-    setDetailsLoading(false);
-  }
-
-  async function openDetails(movie: Movie) {
-    detailAbortRef.current?.abort();
-    const controller = new AbortController();
-    detailAbortRef.current = controller;
-    setSelectedMovie(movie);
-    setMovieDetails(null);
-    setDetailsError(false);
-    setDetailsLoading(true);
-    try {
-      const lang = locale === "en" ? "en-US" : "pt-BR";
-      const response = await fetch(`/api/tmdb/movie?id=${movie.id}&lang=${lang}`, {
-        signal: controller.signal,
-        cache: "no-store",
-      });
-      const data = await response.json().catch(() => ({})) as { movie?: MovieDetails };
-      if (!response.ok || !data.movie) throw new Error("DETAILS_FAILED");
-      setMovieDetails(data.movie);
-    } catch (cause) {
-      if ((cause as Error).name !== "AbortError") setDetailsError(true);
-    } finally {
-      if (detailAbortRef.current === controller) {
-        detailAbortRef.current = null;
-        setDetailsLoading(false);
-      }
-    }
-  }
 
   useEffect(() => {
     const reqId = ++activeRef.current;
@@ -319,11 +248,9 @@ export function DiscoverStrip({ locale }: { locale: string }) {
                 : null;
 
             return (
-              <button
+              <Link
                 key={movie.id}
-                type="button"
-                onClick={() => void openDetails(movie)}
-                aria-haspopup="dialog"
+                href={`/movies/tmdb/${movie.id}`}
                 className="group block min-w-0 rounded-2xl text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]/45"
                 title={movie.title}
               >
@@ -370,7 +297,7 @@ export function DiscoverStrip({ locale }: { locale: string }) {
                     ) : null}
                   </div>
                 </div>
-              </button>
+              </Link>
             );
           })}
         </div>
@@ -415,78 +342,6 @@ export function DiscoverStrip({ locale }: { locale: string }) {
         </div>
       ) : null}
 
-      <Modal
-        open={Boolean(selectedMovie)}
-        onClose={closeDetails}
-        title={movieDetails?.title ?? selectedMovie?.title}
-        description={movieDetails?.originalTitle && movieDetails.originalTitle !== movieDetails.title ? movieDetails.originalTitle : undefined}
-        size="lg"
-      >
-        {selectedMovie ? (
-          <div className="space-y-5">
-            <div className="relative -mx-5 -mt-5 h-36 overflow-hidden sm:-mx-6 sm:-mt-5 sm:h-48">
-              {(movieDetails?.backdropUrl || tmdbBackdropUrl(selectedMovie.backdrop_path, "w1280")) ? (
-                <Image
-                  src={movieDetails?.backdropUrl || tmdbBackdropUrl(selectedMovie.backdrop_path, "w1280")!}
-                  alt=""
-                  fill
-                  sizes="(max-width: 640px) 100vw, 672px"
-                  className="object-cover object-[center_35%] opacity-50"
-                />
-              ) : null}
-              <div className="absolute inset-0 bg-gradient-to-t from-[#141210] via-[#141210]/25 to-black/10" />
-            </div>
-
-            <div className="relative -mt-20 flex flex-col gap-5 sm:-mt-24 sm:flex-row sm:items-end">
-              <div className="relative mx-auto aspect-[2/3] w-28 shrink-0 overflow-hidden rounded-xl border border-white/15 bg-[#0e0d0c] shadow-[0_14px_40px_rgba(0,0,0,.45)] sm:mx-0 sm:w-36">
-                {(movieDetails?.posterUrl || tmdbPosterUrl(selectedMovie.poster_path, "w500")) ? (
-                  <Image
-                    src={movieDetails?.posterUrl || tmdbPosterUrl(selectedMovie.poster_path, "w500")!}
-                    alt={movieDetails?.title ?? selectedMovie.title}
-                    fill
-                    sizes="144px"
-                    className="object-cover"
-                  />
-                ) : <Film className="absolute inset-0 m-auto h-8 w-8 text-white/30" aria-hidden="true" />}
-              </div>
-
-              <div className="min-w-0 flex-1 pb-1 text-center sm:text-left">
-                <div className="flex flex-wrap items-center justify-center gap-2 text-xs text-white/60 sm:justify-start">
-                  {selectedMovie.release_date?.slice(0, 4) ? <span>{selectedMovie.release_date.slice(0, 4)}</span> : null}
-                  {(movieDetails?.runtime ?? 0) > 0 ? <span>· {t.runtime}: {movieDetails!.runtime} {t.minutes}</span> : null}
-                  {(movieDetails?.voteAverage ?? selectedMovie.vote_average ?? 0) > 0 ? (
-                    <span className="inline-flex items-center gap-1 text-amber-200"><Star className="h-3.5 w-3.5 fill-current" />{(movieDetails?.voteAverage ?? selectedMovie.vote_average)!.toFixed(1)}</span>
-                  ) : null}
-                </div>
-                {movieDetails?.genres?.length ? (
-                  <div className="mt-3 flex flex-wrap justify-center gap-1.5 sm:justify-start">
-                    {movieDetails.genres.map((genre) => <span key={genre} className="rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-1 text-[10px] text-white/65">{genre}</span>)}
-                  </div>
-                ) : null}
-              </div>
-            </div>
-
-            <div className="min-h-14 rounded-xl border border-white/[0.07] bg-white/[0.025] p-4">
-              {detailsLoading ? (
-                <p className="inline-flex items-center gap-2 text-sm text-white/50"><Loader2 className="h-4 w-4 animate-spin" />{t.detailsLoading}</p>
-              ) : detailsError ? (
-                <p className="text-sm text-amber-100/75">{t.detailsError}</p>
-              ) : (
-                <p className="text-sm leading-relaxed text-white/75">{movieDetails?.overview || selectedMovie.overview || t.noOverview}</p>
-              )}
-            </div>
-
-            <div className="flex flex-col-reverse gap-2 border-t border-white/[0.07] pt-4 sm:flex-row sm:justify-end">
-              <button type="button" onClick={closeDetails} className="min-h-11 rounded-xl px-4 text-sm text-white/60 transition hover:bg-white/[0.05] hover:text-white">
-                {locale.startsWith("pt") ? "Fechar" : "Close"}
-              </button>
-              <Link href={`/add?tmdbId=${selectedMovie.id}`} className="btn-primary inline-flex min-h-11 items-center justify-center gap-2 px-5 text-sm font-semibold">
-                <Sparkles className="h-4 w-4" />{t.addMovie}
-              </Link>
-            </div>
-          </div>
-        ) : null}
-      </Modal>
     </section>
   );
 }
