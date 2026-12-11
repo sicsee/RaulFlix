@@ -108,16 +108,49 @@ async function clearChallenge() {
   store.delete(CHALLENGE_COOKIE);
 }
 
+function isIpAddress(host: string): boolean {
+  return /^(\d{1,3}\.){3}\d{1,3}$/.test(host) || host.includes(":");
+}
+
 async function getRpConfig() {
   const h = await headers();
-  const host = h.get("x-forwarded-host") ?? h.get("host") ?? "localhost:3000";
-  const originHeader = h.get("origin");
-  const proto =
-    h.get("x-forwarded-proto")?.split(",")[0]?.trim() ??
-    (originHeader?.startsWith("http://") ? "http" : originHeader?.startsWith("https://") ? "https" : null) ??
-    (host.includes("localhost") ? "http" : "https");
-  const rpID = host.split(":")[0];
-  const origin = `${proto}://${host}`;
+  const hostHeader = (h.get("x-forwarded-host") ?? h.get("host") ?? "localhost:3000").split(",")[0]!.trim();
+
+  // WebAuthn is bound to an origin + RP ID. Deriving them from the request Host
+  // breaks on mobile/LAN (IP addresses are not valid RP IDs) and behind proxies,
+  // so an explicit HTTPS origin is preferred.
+  const configured = process.env.WEBAUTHN_ORIGIN?.trim() || process.env.APP_URL?.trim();
+  let origin: string;
+  let rpID: string;
+
+  if (configured) {
+    let url: URL;
+    try {
+      url = new URL(configured);
+    } catch {
+      throw new Error("PASSKEY_ORIGIN_INVALID");
+    }
+    origin = url.origin;
+    rpID = process.env.WEBAUTHN_RP_ID?.trim() || url.hostname;
+
+    // Accessing by LAN IP while APP_URL points elsewhere (usually localhost)
+    // produces options the browser will reject with an opaque SecurityError.
+    if (isIpAddress(hostHeader.split(":")[0]!)) throw new Error("PASSKEY_REQUIRES_DOMAIN");
+  } else {
+    const originHeader = h.get("origin");
+    const proto =
+      h.get("x-forwarded-proto")?.split(",")[0]?.trim() ??
+      (originHeader?.startsWith("https://") ? "https" : originHeader?.startsWith("http://") ? "http" : null) ??
+      (hostHeader.includes("localhost") ? "http" : "https");
+    origin = `${proto}://${hostHeader}`;
+    rpID = hostHeader.split(":")[0]!;
+  }
+
+  if (isIpAddress(rpID)) throw new Error("PASSKEY_REQUIRES_DOMAIN");
+  if (origin.startsWith("http://") && !/^localhost(:\d+)?$/.test(new URL(origin).host)) {
+    throw new Error("PASSKEY_REQUIRES_HTTPS");
+  }
+
   return { rpID, rpName: "RaulFlix", origin };
 }
 
@@ -151,13 +184,16 @@ export async function createPasskeyRegistrationOptions() {
       transports: parseTransports(c.transports),
     })),
     authenticatorSelection: {
-      residentKey: "preferred",
+      // Discoverable credentials are required for cross-device (hybrid) passkeys.
+      residentKey: "required",
       userVerification: "preferred",
     },
   });
 
+  // Let mobile browsers offer this device or a nearby/synced passkey.
+  const withHints = { ...options, hints: ["client-device", "hybrid"] };
   await setChallenge({ challenge: options.challenge, type: "register", exp: Date.now() + CHALLENGE_TTL_MS });
-  return options;
+  return withHints;
 }
 
 export async function verifyPasskeyRegistration(response: RegistrationResponseJSON, label?: string | null) {
@@ -206,13 +242,17 @@ export async function createPasskeyLoginOptions() {
     rpID,
     allowCredentials: credentials.map((cred) => ({
       id: cred.id,
-      transports: parseTransports(cred.transports),
+      // Include hybrid so phones can use a passkey synced from another device
+      // (iCloud Keychain / Google Password Manager) via QR + Bluetooth.
+      transports: Array.from(
+        new Set<StoredTransport>(["internal", "hybrid", ...(parseTransports(cred.transports) ?? [])]),
+      ),
     })),
     userVerification: "preferred",
   });
 
   await setChallenge({ challenge: options.challenge, type: "login", exp: Date.now() + CHALLENGE_TTL_MS });
-  return options;
+  return { ...options, hints: ["client-device", "hybrid"] };
 }
 
 export async function verifyPasskeyLogin(response: AuthenticationResponseJSON) {
