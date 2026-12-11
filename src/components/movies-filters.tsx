@@ -54,6 +54,10 @@ export function MoviesFilters({ locale, basePath, genres, tags, initial }: Props
   function update(key: string, value: string) {
     if (searchTimeout.current) clearTimeout(searchTimeout.current);
     const next = new URLSearchParams(sp.toString());
+    if (key !== "q" && query !== initial.q) {
+      if (query.trim()) next.set("q", query.trim());
+      else next.delete("q");
+    }
     if (value) next.set(key, value);
     else next.delete(key);
     next.delete("page");
