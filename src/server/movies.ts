@@ -93,6 +93,7 @@ type ListOptions = {
   tag?: string | null;
   year?: number | null;
   watchedBy?: "nicolas" | "ester" | null;
+  watchedByBoth?: boolean;
   favoritedBy?: "nicolas" | "ester" | null;
   limit?: number;
   page?: number;
@@ -125,6 +126,11 @@ function buildWhere(opts: ListOptions): Prisma.MovieWhereInput {
         some: { profile: { slug: opts.watchedBy }, status: "WATCHED" },
       },
     });
+  }
+  if (opts.watchedByBoth) {
+    for (const slug of ["nicolas", "ester"] as const) {
+      and.push({ entries: { some: { profile: { slug }, status: "WATCHED" } } });
+    }
   }
 
   const status = opts.status ?? "ALL";

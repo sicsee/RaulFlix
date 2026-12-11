@@ -20,7 +20,7 @@ export default async function DashboardPage() {
     getDashboardStats(),
     listMovies({ status: "WATCHED", sort: "recent", limit: 10 }),
     listMovies({ status: "WATCHLIST", sort: "recent", limit: 10 }),
-    listMovies({ sort: "rating_desc", limit: 10 }),
+    listMovies({ watchedByBoth: true, status: "WATCHED", sort: "rating_desc", limit: 10 }),
   ]);
 
   const featured = recentResult.items[0] ?? topRatedResult.items[0] ?? null;
