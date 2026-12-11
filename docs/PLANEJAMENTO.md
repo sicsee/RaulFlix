@@ -87,7 +87,7 @@ Cada filme pode ter **reviews separados por perfil** (nota + texto opcional), no
   - lista dos filmes vistos por cada um + notas
 - Configurações:
   - idioma PT/EN
-  - personalização de perfil (nome de exibição, avatar, cor/tema do perfil, etc.)
+  - personalização de perfil (nome, bio, foto e banner; imagem local com ajuste de enquadramento ou URL)
   - gerenciamento de tags pré-definidas
 - Estatísticas.
 - Top 10 manual.
@@ -98,7 +98,7 @@ Cada filme pode ter **reviews separados por perfil** (nota + texto opcional), no
 - Importação/exportação de dados.
 - Login multiusuário com contas separadas (OAuth/email).
 - Comentários sociais / feed público.
-- Upload de arquivos de imagem para perfil; atualmente foto e banner aceitam URL pública ou caminho local.
+- Armazenamento/upload de mídia para filmes além dos pôsteres fornecidos pelo TMDB.
 
 > Recomendações automáticas já foram adicionadas ao sistema usando sinais dos filmes assistidos e preferências registradas.
 
@@ -259,6 +259,9 @@ Campos sugeridos:
 - `slug` (`nicolas` | `ester`) único
 - `displayName`
 - `avatarUrl` (nullable)
+- `avatarData` (nullable; imagem enviada e recortada)
+- `bannerUrl` (nullable)
+- `bannerData` (nullable; imagem enviada e recortada)
 - `bio` (nullable, curto)
 - `accentColor` (nullable)
 - `languagePreference` (opcional; ou global em settings)
@@ -434,7 +437,7 @@ Seção necessária no app.
 
 ### 12.2 Personalização de perfil (Nicolas / Ester)
 - Nome de exibição
-- Foto de perfil e banner (URL pública ou caminho local)
+- Foto de perfil e banner (arquivo local com zoom/reposicionamento ou URL pública/caminho local)
 - Cor/identidade do perfil (opcional)
 - Bio curta (editável)
 
@@ -575,7 +578,7 @@ docs/
 ### Para fechar o produto
 - [ ] Conferir as variáveis de ambiente no ambiente publicado: banco, senha/segredo de sessão e chave TMDB. Os valores não devem ser versionados.
 - [ ] Validar o deploy publicado e os fluxos principais em celular e desktop.
-- [ ] Definir se haverá upload de fotos/banner; atualmente os perfis aceitam URL pública ou caminho local.
+- [ ] Validar limite e qualidade das imagens de perfil com fotos reais de celular e desktop.
 - [ ] Definir a arte do mascote, caso ainda faça parte da identidade desejada.
 - [ ] Revisar a lista de tags padrão no uso real.
 
@@ -585,7 +588,7 @@ docs/
 - Logo fornecida em `public/logo.png` e utilizada na navegação.
 - Sugestões automáticas de filmes implementadas.
 - Sons da interface opcionais, configuráveis pelo usuário.
-- Perfil permite editar nome, bio, foto e banner por URL/caminho.
+- Perfil permite editar nome e bio, enviar foto/banner do dispositivo com recorte ajustável e também usar URL/caminho.
 
 ## 19. Critérios de aceite do MVP
 
@@ -601,7 +604,7 @@ docs/
 | Estatísticas e Top 10 manual por perfil | Implementado |
 | Recomendações automáticas e paginação | Implementado |
 | Sons opcionais da interface | Implementado; opção em Configurações |
-| Foto, banner, bio e nome editáveis no perfil | Implementado por URL/caminho |
+| Foto, banner, bio e nome editáveis no perfil | Implementado; upload local com zoom e reposicionamento |
 | UI responsiva e animações essenciais | Implementado; revisão final em dispositivos reais pendente |
 | Deploy pronto e validado na Vercel | Pendente de conferência no ambiente publicado |
 

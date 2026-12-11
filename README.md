@@ -19,6 +19,7 @@ Tracker pessoal de filmes para dois perfis (**Nicolas** e **Ester**), inspirado 
 - Marcação **"Vimos juntos"**
 - Watchlist por perfil
 - Top 10 manual por perfil
+- Edição de perfil com bio, foto e banner; imagens podem ser escolhidas no dispositivo e reenquadradas antes de salvar
 - Tags compartilhadas (ex.: Comfort Movie, Chorei, Cinema)
 - Dashboard, histórico, estatísticas e configurações
 - UI mobile-first com animações

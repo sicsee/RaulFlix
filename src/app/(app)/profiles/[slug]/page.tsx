@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Heart, Star, Trophy, Film, ArrowLeftRight, Clock } from "lucide-react";
-import { getProfileBySlug } from "@/server/profiles";
+import { getProfileAssetFlags, getProfileBySlug } from "@/server/profiles";
 import { getTop10BySlug } from "@/server/top10";
 import { listMovies } from "@/server/movies";
 import { getI18n } from "@/lib/locale";
@@ -10,7 +10,7 @@ import { MovieCard } from "@/components/movie-card";
 import { ProfileTop10 } from "@/components/profile-top10";
 import { tmdbPosterUrl } from "@/lib/tmdb-image";
 
-export const revalidate = 30;
+export const dynamic = "force-dynamic";
 
 function formatMinutes(total: number) {
   if (!total) return "—";
@@ -29,6 +29,7 @@ export default async function ProfilePage({
   const { slug } = await params;
   const profile = await getProfileBySlug(slug);
   if (!profile) notFound();
+  const imageFlags = (await getProfileAssetFlags(slug)).get(slug);
 
   const { locale, dict } = await getI18n();
   const p = dict.profile;
@@ -101,7 +102,9 @@ export default async function ProfilePage({
         bio={profile.bio}
         avatarColor={accent}
         avatarUrl={profile.avatarUrl}
+        avatarPreviewUrl={imageFlags?.hasAvatar ? `/api/profiles/${slug}/image?asset=avatar&v=${profile.updatedAt.getTime()}` : profile.avatarUrl}
         bannerUrl={profile.bannerUrl}
+        bannerPreviewUrl={imageFlags?.hasBanner ? `/api/profiles/${slug}/image?asset=banner&v=${profile.updatedAt.getTime()}` : profile.bannerUrl}
         locale={locale}
       />
 

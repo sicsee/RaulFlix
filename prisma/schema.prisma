@@ -18,7 +18,9 @@ model Profile {
   slug        String       @unique
   displayName String
   avatarUrl   String?
+  avatarData  Bytes?       @db.ByteA
   bannerUrl   String?
+  bannerData  Bytes?       @db.ByteA
   bio         String?
   themeColor  String       @default("#64748b")
   isOwner     Boolean      @default(false)
