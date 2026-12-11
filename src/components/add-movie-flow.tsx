@@ -210,7 +210,7 @@ function makeDefaultProfileDraft(status: EntryStatus = "WATCHED"): ProfileEntryD
 function makeDefaultDraft(status: EntryStatus = "WATCHED"): Draft {
   return {
     nicolas: makeDefaultProfileDraft(status),
-    ester: { ...makeDefaultProfileDraft(status), enabled: false },
+    ester: { ...makeDefaultProfileDraft(status), enabled: status === "WATCHLIST" },
     tags: [],
   };
 }
@@ -399,6 +399,7 @@ export function AddMovieFlow({
           isFavorite: e.status === "WATCHED" ? e.isFavorite : false,
         };
       });
+    const savedToWatchlist = entries.length > 0 && entries.every((entry) => entry.status === "WATCHLIST");
 
     try {
       const res = await fetch("/api/movies", {
@@ -419,10 +420,10 @@ export function AddMovieFlow({
       setSuccess(true);
       playUiSound("success");
       if (movieId) {
-        router.push(initialStatus === "WATCHLIST" ? "/watchlist" : `/movies/${movieId}`);
+        router.push(savedToWatchlist ? "/watchlist" : `/movies/${movieId}`);
         router.refresh();
       } else {
-        router.push(initialStatus === "WATCHLIST" ? "/watchlist" : "/movies");
+        router.push(savedToWatchlist ? "/watchlist" : "/movies");
         router.refresh();
       }
     } catch (err) {
