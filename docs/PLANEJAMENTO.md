@@ -1,7 +1,7 @@
 # RaulFlix — Documentação de Planejamento
 
 > Documento base para alinhamento e implementação do projeto.
-> Status: **planejamento aprovado para MVP**.
+> Status em 11/12/2026: **MVP implementado; checklist abaixo revisado com o estado atual do sistema**.
 
 ## 1. Visão geral
 
@@ -21,7 +21,7 @@ Cada filme pode ter **reviews separados por perfil** (nota + texto opcional), no
 - Permitir que Nicolas e Ester avaliem o mesmo filme de forma independente.
 - Facilitar uso no celular (mobile-first).
 - Permitir hospedagem na **Vercel** com dados persistentes online.
-- Ter experiência visual agradável, com tema azul e **animações essenciais**.
+- Ter experiência visual agradável, com tema escuro, detalhes dourados e **animações essenciais**.
 - Manter o projeto pessoal, mas com **proteção por senha** e implementação segura.
 
 ---
@@ -36,7 +36,7 @@ Cada filme pode ter **reviews separados por perfil** (nota + texto opcional), no
 | Plataforma | Hospedado na Vercel (acesso por vários dispositivos) |
 | Mobile-first | Sim, essencial |
 | Idioma | PT-BR + EN (toggle em Configurações) |
-| Tema/identidade | Azul como cor principal; mascote cachorro marrom (arte final será adicionada depois) |
+| Tema/identidade | Tema escuro com detalhes dourados; logo entregue e usada em `public/logo.png`; mascote opcional, aguardando arte |
 | Animações | Essenciais (transições, microinterações, carregamentos) |
 | Busca de filmes | Automática (TMDB) |
 | Persistência | Banco online (recomendado: Neon Postgres) |
@@ -53,7 +53,7 @@ Cada filme pode ter **reviews separados por perfil** (nota + texto opcional), no
 | Edição posterior | Um perfil pode completar o review depois |
 | Ordenação padrão | Mais recente |
 | Estatísticas | Sim (ver seção 10) |
-| Top 10 | Sim, **manual** |
+| Top 10 | Sim, **manual e separado por perfil** |
 | Importar/exportar | Não (MVP) |
 
 ---
@@ -98,8 +98,9 @@ Cada filme pode ter **reviews separados por perfil** (nota + texto opcional), no
 - Importação/exportação de dados.
 - Login multiusuário com contas separadas (OAuth/email).
 - Comentários sociais / feed público.
-- Upload de mídia além de avatar/capas básicas necessárias.
-- Recomendações automáticas por IA.
+- Upload de arquivos de imagem para perfil; atualmente foto e banner aceitam URL pública ou caminho local.
+
+> Recomendações automáticas já foram adicionadas ao sistema usando sinais dos filmes assistidos e preferências registradas.
 
 ---
 
@@ -428,14 +429,14 @@ Seção necessária no app.
 
 ### 12.1 Configurações gerais
 - Toggle de idioma: **PT-BR / EN**
-- Tema/visual (futuro; MVP mantém azul padrão)
+- Tema escuro com detalhes dourados
 - Gerenciamento de tags pré-definidas
 
 ### 12.2 Personalização de perfil (Nicolas / Ester)
 - Nome de exibição
-- Avatar (upload ou URL; definir implementação)
+- Foto de perfil e banner (URL pública ou caminho local)
 - Cor/identidade do perfil (opcional)
-- Frase/bio curta (opcional)
+- Bio curta (editável)
 
 ### 12.3 Segurança
 - Troca de senha do app (futuro) / definida por env no MVP
@@ -448,7 +449,7 @@ Seção necessária no app.
 ### 13.1 Diretrizes
 - Mobile-first de verdade (navegação confortável no celular)
 - Layout responsivo (celular → desktop)
-- Tema escuro com base azul
+- Tema escuro com detalhes dourados
 - Cards com pôster em destaque
 - Ações principais com poucos toques
 
@@ -461,10 +462,9 @@ Seção necessária no app.
 - Skeleton/loading states
 
 ### 13.3 Identidade visual
-- Cor principal: **azul**
-- Mascote: **cachorro marrom** (arte será fornecida depois)
-- Enquanto não houver logo final:
-  - usar placeholder simples (ícone/ilustração temporária)
+- Identidade atual: tema escuro com detalhes dourados.
+- Logo fornecida pelo usuário está em `public/logo.png` e aparece na navegação.
+- Mascote cachorro marrom é opcional e continua aguardando arte, caso ainda desejado.
 
 ---
 
@@ -486,9 +486,9 @@ Seção necessária no app.
 - Chamadas ao TMDB feitas no servidor (para não expor chave)
 - Cache local no banco para filmes já adicionados (evitar dependência total da API)
 
-### 14.3 Pendência
-- Usuário ainda não possui a key TMDB.
-- Projeto deve nascer preparado para funcionar assim que a key for adicionada.
+### 14.3 Estado atual
+- A integração TMDB e o proxy seguro no servidor estão implementados.
+- A chave precisa estar configurada em cada ambiente (`.env` local e hospedagem); o repositório não registra o estado das variáveis configuradas externamente.
 
 ---
 
@@ -558,71 +558,51 @@ docs/
 
 ---
 
-## 17. Roadmap de implementação (sugestão)
+## 17. Roadmap de implementação
 
-### Fase 1 — Base do projeto
-- Setup Next.js + TS + Tailwind
-- Estrutura de layout mobile-first
-- Tema azul e base de animações
-- Configuração i18n (PT/EN)
-
-### Fase 2 — Banco e autenticação
-- Prisma + Neon
-- Schema inicial + migrations
-- Seed de perfis fixos (Nicolas/Ester) e tags padrão
-- Login por senha + sessão segura + proteção de rotas
-
-### Fase 3 — Filmes (core)
-- Busca TMDB
-- Cadastro de filme (Ambos/Nicolas/Ester)
-- Reviews por perfil (nota decimal, texto, data, favorito)
-- Página de detalhes
-
-### Fase 4 — Watchlist, perfis e organização
-- Watchlist por perfil
-- Conversão watchlist -> assistido
-- Páginas Nicolas/Ester
-- Filtros e ordenação (mais recente padrão)
-
-### Fase 5 — Configurações, stats e Top 10
-- Configurações (idioma, personalização de perfil, tags)
-- Estatísticas
-- Top 10 manual por perfil
-
-### Fase 6 — Polimento e deploy
-- Ajustes de UX mobile
-- Animações finais
-- Estados vazios/erro/loading
-- Deploy na Vercel
+| Fase | Estado | Observação |
+|---|---|---|
+| Base, layout responsivo e PT/EN | Concluída | App Router, TypeScript, tema atual e animações |
+| Banco, perfis e autenticação | Concluída no código | Prisma/PostgreSQL, perfis fixos, sessão e passkeys |
+| Cadastro, reviews e detalhes | Concluída | Busca TMDB, registro por perfil e “Vimos juntos” |
+| Watchlist, filtros e perfis | Concluída | Watchlist por perfil, edição de perfil e filtros |
+| Configurações, estatísticas e Top 10 | Concluída no código | Inclui idioma, sons opcionais e ranking manual |
+| Polimento e publicação | Em revisão | Conferir telas em dispositivos reais e validar configuração/deploy |
 
 ---
+## 18. Pendências atuais
 
-## 18. Pendências em aberto (para próxima etapa)
+### Para fechar o produto
+- [ ] Conferir as variáveis de ambiente no ambiente publicado: banco, senha/segredo de sessão e chave TMDB. Os valores não devem ser versionados.
+- [ ] Validar o deploy publicado e os fluxos principais em celular e desktop.
+- [ ] Definir se haverá upload de fotos/banner; atualmente os perfis aceitam URL pública ou caminho local.
+- [ ] Definir a arte do mascote, caso ainda faça parte da identidade desejada.
+- [ ] Revisar a lista de tags padrão no uso real.
 
-- [ ] Definir provedor do banco: **Neon** (recomendado) ou Supabase
-- [ ] Criar chave do TMDB e configurar `TMDB_API_KEY`
-- [ ] Definir senha inicial do app (`APP_PASSWORD`) e `AUTH_SECRET`
-- [ ] Definir lista final de tags pré-definidas
-- [ ] Definir logo/mascote (cachorro marrom) quando a arte estiver pronta
-- [ ] Confirmar se o Top 10 será **por perfil** (recomendado) ou geral
-
----
+### Decisões já resolvidas no código
+- Banco PostgreSQL com Prisma; o README registra Neon como provedor adotado.
+- Top 10 manual por perfil.
+- Logo fornecida em `public/logo.png` e utilizada na navegação.
+- Sugestões automáticas de filmes implementadas.
+- Sons da interface opcionais, configuráveis pelo usuário.
+- Perfil permite editar nome, bio, foto e banner por URL/caminho.
 
 ## 19. Critérios de aceite do MVP
 
-O MVP será considerado pronto quando:
-- [ ] App roda localmente e está pronto para deploy na Vercel
-- [ ] Login por senha protege o acesso
-- [ ] É possível buscar filme via TMDB e cadastrar
-- [ ] É possível cadastrar para Ambos/Nicolas/Ester
-- [ ] Nicolas e Ester têm notas/textos separados no mesmo filme
-- [ ] Nota decimal 0–10 funciona
-- [ ] Data vem preenchida com hoje e é editável
-- [ ] Tags pré-definidas funcionam
-- [ ] Favorito por perfil funciona
-- [ ] Watchlist funciona e converte para assistido
-- [ ] Página de detalhes mostra os dois reviews
-- [ ] Páginas de perfil funcionam
-- [ ] Configurações com PT/EN e personalização existem
-- [ ] Estatísticas e Top 10 manual funcionam
-- [ ] Interface é mobile-first e possui animações essenciais
+| Critério | Estado no repositório |
+|---|---|
+| App Next.js com TypeScript e build de produção | Implementado |
+| Login e proteção das rotas | Implementado; conferir variáveis no deploy |
+| Busca TMDB e cadastro para Nicolas, Ester ou ambos | Implementado |
+| Reviews separados por perfil, nota, data e favorito | Implementado |
+| Watchlist por perfil e conversão para assistido | Implementado |
+| Páginas de filmes, watchlist e perfis | Implementado |
+| Configurações PT/EN e passkeys | Implementado |
+| Estatísticas e Top 10 manual por perfil | Implementado |
+| Recomendações automáticas e paginação | Implementado |
+| Sons opcionais da interface | Implementado; opção em Configurações |
+| Foto, banner, bio e nome editáveis no perfil | Implementado por URL/caminho |
+| UI responsiva e animações essenciais | Implementado; revisão final em dispositivos reais pendente |
+| Deploy pronto e validado na Vercel | Pendente de conferência no ambiente publicado |
+
+O estado “Implementado” descreve o código versionado. Não confirma configuração de segredos ou comportamento no deploy até que o ambiente publicado seja verificado.
