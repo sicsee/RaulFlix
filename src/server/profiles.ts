@@ -14,7 +14,7 @@ export async function listProfiles() {
 
 export async function updateProfile(
   slug: string,
-  data: { displayName?: string; bio?: string | null; avatarUrl?: string | null },
+  data: { displayName?: string; bio?: string | null; avatarUrl?: string | null; bannerUrl?: string | null },
 ) {
   await ensureDefaultProfiles();
   return prisma.profile.update({
@@ -23,6 +23,7 @@ export async function updateProfile(
       ...(data.displayName !== undefined ? { displayName: data.displayName.trim() || slug } : {}),
       ...(data.bio !== undefined ? { bio: data.bio?.trim() || null } : {}),
       ...(data.avatarUrl !== undefined ? { avatarUrl: data.avatarUrl?.trim() || null } : {}),
+      ...(data.bannerUrl !== undefined ? { bannerUrl: data.bannerUrl?.trim() || null } : {}),
     },
   });
 }

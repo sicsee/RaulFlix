@@ -1,12 +1,11 @@
 import Link from "next/link";
-import Image from "next/image";
 import { notFound } from "next/navigation";
-import { Heart, Star, Trophy, Film, ArrowLeftRight, Sparkles, Clock } from "lucide-react";
+import { Heart, Star, Trophy, Film, ArrowLeftRight, Clock } from "lucide-react";
 import { getProfileBySlug } from "@/server/profiles";
 import { getTop10BySlug } from "@/server/top10";
 import { listMovies } from "@/server/movies";
 import { getI18n } from "@/lib/locale";
-import { Button } from "@/components/ui/button";
+import { ProfileHeader } from "@/components/profile-header";
 import { MovieCard } from "@/components/movie-card";
 import { ProfileTop10 } from "@/components/profile-top10";
 import { tmdbPosterUrl } from "@/lib/tmdb-image";
@@ -20,15 +19,6 @@ function formatMinutes(total: number) {
   if (h <= 0) return `${m}min`;
   if (m === 0) return `${h}h`;
   return `${h}h ${m}m`;
-}
-
-function getInitials(name: string) {
-  return name
-    .split(" ")
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((p) => p[0]!.toUpperCase())
-    .join("");
 }
 
 export default async function ProfilePage({
@@ -104,80 +94,30 @@ export default async function ProfilePage({
 
   return (
     <div className="space-y-8 sm:space-y-10">
-      {/* Hero */}
-      <section className="relative overflow-hidden rounded-3xl border border-[var(--border)] bg-[var(--surface)]">
-        <div
-          className="pointer-events-none absolute -right-16 -top-16 h-72 w-72 rounded-full blur-3xl opacity-30"
-          style={{ backgroundColor: accent }}
-        />
-        <div
-          className="pointer-events-none absolute -bottom-10 left-1/4 h-48 w-48 rounded-full blur-3xl opacity-10"
-          style={{ backgroundColor: accent }}
-        />
+      {/* Profile header */}
+      <ProfileHeader
+        slug={profileSlug}
+        displayName={profile.displayName}
+        bio={profile.bio}
+        avatarColor={accent}
+        avatarUrl={profile.avatarUrl}
+        bannerUrl={profile.bannerUrl}
+        locale={locale}
+      />
 
-        <div className="relative flex flex-col gap-6 p-5 sm:p-8 md:flex-row md:items-center md:gap-8">
-          <div className="relative shrink-0">
-            <div
-              className="flex h-24 w-24 items-center justify-center rounded-full text-2xl font-bold text-white shadow-[0_8px_32px_rgba(0,0,0,0.4)] ring-4 ring-black/40 sm:h-28 sm:w-28 sm:text-3xl"
-              style={{ backgroundColor: accent, boxShadow: `0 8px 40px ${accent}40` }}
-            >
-              {getInitials(profile.displayName)}
+      {/* Profile stats */}
+      <section className="grid grid-cols-2 gap-3 md:grid-cols-4">
+        {stats.map((s) => (
+          <div key={s.label} className="panel p-4 sm:p-5">
+            <div className="flex items-center gap-2 text-white/45">
+              <s.icon className="h-4 w-4" style={{ color: accent }} aria-hidden="true" />
+              <span className="text-[10px] font-semibold uppercase tracking-[0.16em]">{s.label}</span>
             </div>
-            <span
-              className="absolute -bottom-1 -right-1 flex h-8 w-8 items-center justify-center rounded-full bg-[#121212] ring-2 ring-[#121212]"
-              aria-hidden="true"
-            >
-              <Sparkles className="h-4 w-4" style={{ color: accent }} />
-            </span>
+            <p className="font-display mt-3 text-2xl font-semibold text-[var(--foreground)] sm:text-3xl">{s.value}</p>
+            <p className="mt-1 text-[11px] text-white/40">{s.hint}</p>
           </div>
-
-          <div className="min-w-0 flex-1">
-            <p className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.24em]" style={{ color: accent }}>
-              <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: accent }} />
-              {isPt ? "Perfil" : "Profile"}
-            </p>
-            <h1 className="font-display mt-2 text-4xl font-semibold tracking-[-0.02em] text-[var(--foreground)] sm:text-5xl">
-              {profile.displayName}
-            </h1>
-            <p className="mt-2 text-sm text-white/45">@{profile.slug}</p>
-
-            <div className="mt-5 flex flex-wrap gap-2">
-              <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-xs text-white/70">
-                <Film className="h-3.5 w-3.5" style={{ color: accent }} />
-                {ratings.total} {isPt ? "avaliados" : "rated"}
-              </span>
-              {avgMine != null && (
-                <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-xs text-white/70">
-                  <Star className="h-3.5 w-3.5 fill-[var(--accent)] text-[var(--accent)]" />
-                  {avgMine.toFixed(1)} {isPt ? "de média" : "avg"}
-                </span>
-              )}
-            </div>
-          </div>
-
-          <div className="flex shrink-0 flex-col gap-2 sm:flex-row md:flex-col">
-            <Link href={`/movies?profile=${profile.slug}`}>
-              <Button className="w-full" style={{ backgroundColor: accent, color: "#0B0B0B" }}>
-                {p.watched}
-              </Button>
-            </Link>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-2 gap-px border-t border-[var(--border)] bg-[var(--border)] md:grid-cols-4">
-          {stats.map((s) => (
-            <div key={s.label} className="bg-[#121212] px-4 py-4 sm:px-6 sm:py-5">
-              <div className="flex items-center gap-2 text-white/35">
-                <s.icon className="h-3.5 w-3.5" style={{ color: accent }} aria-hidden="true" />
-                <span className="text-[10px] font-semibold uppercase tracking-[0.18em]">{s.label}</span>
-              </div>
-              <p className="font-display mt-2 text-2xl font-semibold text-[var(--foreground)] sm:text-3xl">{s.value}</p>
-              <p className="mt-1 text-[11px] text-white/35">{s.hint}</p>
-            </div>
-          ))}
-        </div>
+        ))}
       </section>
-
       {/* Top 10 */}
       <section className="space-y-5">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">

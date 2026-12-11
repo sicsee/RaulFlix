@@ -18,6 +18,7 @@ model Profile {
   slug        String       @unique
   displayName String
   avatarUrl   String?
+  bannerUrl   String?
   bio         String?
   themeColor  String       @default("#64748b")
   isOwner     Boolean      @default(false)
