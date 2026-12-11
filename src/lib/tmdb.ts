@@ -88,6 +88,36 @@ export async function searchMovies(
   );
 }
 
+export type TmdbDiscoverKind = "trending" | "popular" | "top_rated" | "recommendations";
+
+/** Filmes em alta, populares, bem avaliados ou recomendados a partir de um filme. */
+export async function getDiscoverMovies(
+  kind: TmdbDiscoverKind,
+  page = 1,
+  language = "pt-BR",
+  sourceId?: number,
+): Promise<TmdbSearchResponse> {
+  const safePage = Math.max(1, Math.min(Number(page) || 1, 20));
+  switch (kind) {
+    case "trending":
+      return tmdbFetch<TmdbSearchResponse>("/trending/movie/week", { page: safePage }, language);
+    case "popular":
+      return tmdbFetch<TmdbSearchResponse>("/movie/popular", { page: safePage }, language);
+    case "top_rated":
+      return tmdbFetch<TmdbSearchResponse>("/movie/top_rated", { page: safePage }, language);
+    case "recommendations": {
+      if (!sourceId || !Number.isFinite(sourceId)) {
+        return { page: 1, results: [], total_pages: 0, total_results: 0 };
+      }
+      return tmdbFetch<TmdbSearchResponse>(
+        `/movie/${sourceId}/recommendations`,
+        { page: safePage },
+        language,
+      );
+    }
+  }
+}
+
 export async function getMovieDetails(tmdbId: number, language = "pt-BR"): Promise<TmdbMovieDetailNormalized> {
   const detail = await tmdbFetch<TmdbMovieDetail>(
     `/movie/${tmdbId}`,
