@@ -4,7 +4,6 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import {
-  ArrowUpRight,
   Clapperboard,
   Film,
   Flame,
@@ -158,14 +157,6 @@ export function DiscoverStrip({ locale }: { locale: string }) {
           </p>
         </div>
 
-        <Link
-          href="/add"
-          className="btn-secondary btn-sm inline-flex w-fit shrink-0 items-center gap-1.5 self-start sm:self-auto"
-        >
-          <Plus className="h-4 w-4" aria-hidden="true" />
-          <span>{t.add}</span>
-          <ArrowUpRight className="h-3.5 w-3.5 opacity-70" aria-hidden="true" />
-        </Link>
       </div>
 
       <div

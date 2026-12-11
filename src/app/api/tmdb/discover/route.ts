@@ -31,12 +31,12 @@ export async function GET(request: NextRequest) {
       const signals = await getMovieRecommendationSignals();
       const data = await getPersonalizedDiscoverMovies(signals.genreIds, page, lang);
       const saved = new Set(signals.movieIds);
-      data.results = data.results.filter((movie) => !saved.has(movie.id));
-      return NextResponse.json(data, { headers: { "Cache-Control": "private, max-age=300" } });
+      const movies = data.results.filter((movie) => !saved.has(movie.id));
+      return NextResponse.json({ movies }, { headers: { "Cache-Control": "private, max-age=300" } });
     }
 
     const data = await getDiscoverMovies(kind, page, lang, id || undefined);
-    return NextResponse.json(data, { headers: { "Cache-Control": "public, max-age=1800" } });
+    return NextResponse.json({ movies: data.results }, { headers: { "Cache-Control": "public, max-age=1800" } });
   } catch (err) {
     const message = err instanceof Error ? err.message : "TMDB_ERROR";
     return NextResponse.json({ error: message }, { status: 500 });
