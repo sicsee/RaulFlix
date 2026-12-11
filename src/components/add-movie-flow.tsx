@@ -24,6 +24,7 @@ import { RatingStars } from "@/components/rating-stars";
 import { tmdbImage } from "@/lib/tmdb-image";
 import { cn } from "@/lib/utils";
 import { Modal } from "@/components/ui/modal";
+import { playUiSound } from "@/lib/ui-sounds";
 
 type ProfileSlug = "nicolas" | "ester";
 type EntryStatus = "WATCHED" | "WATCHLIST";
@@ -416,6 +417,7 @@ export function AddMovieFlow({
       }
       const movieId = data?.movie?.id as string | undefined;
       setSuccess(true);
+      playUiSound("success");
       if (movieId) {
         router.push(initialStatus === "WATCHLIST" ? "/watchlist" : `/movies/${movieId}`);
         router.refresh();
@@ -801,7 +803,10 @@ export function AddMovieFlow({
                           <input
                             type="checkbox"
                             checked={entry.isFavorite}
-                            onChange={(e) => updateProfile(slug, { isFavorite: e.target.checked })}
+                            onChange={(e) => {
+                              updateProfile(slug, { isFavorite: e.target.checked });
+                              playUiSound("favorite");
+                            }}
                             disabled={entry.status !== "WATCHED"}
                             className="peer sr-only"
                           />
