@@ -19,6 +19,7 @@ import {
   Clapperboard,
   Calendar,
   Clock,
+  Users,
 } from "lucide-react";
 import { RatingStars } from "@/components/rating-stars";
 import { tmdbImage } from "@/lib/tmdb-image";
@@ -108,6 +109,8 @@ type T = {
   back: string;
   preview: string;
   noOverview: string;
+  together: string;
+  togetherHint: string;
 };
 
 const pt: T = {
@@ -148,6 +151,8 @@ const pt: T = {
   back: "Voltar",
   preview: "Prévia",
   noOverview: "Sem sinopse disponível.",
+  together: "Vimos juntos",
+  togetherHint: "O mesmo registro como assistido será salvo para Nicolas e Ester.",
 };
 
 const en: T = {
@@ -188,6 +193,8 @@ const en: T = {
   back: "Back",
   preview: "Preview",
   noOverview: "No overview available.",
+  together: "Watched together",
+  togetherHint: "The same watched entry will be saved for Nicolas and Ester.",
 };
 
 function todayISO() {
@@ -241,6 +248,7 @@ export function AddMovieFlow({
   const [selected, setSelected] = useState<MovieDetails | null>(null);
   const [loadingDetails, setLoadingDetails] = useState<number | null>(null);
   const [modalOpen, setModalOpen] = useState(false);
+  const [watchedTogether, setWatchedTogether] = useState(false);
 
   const [draft, setDraft] = useState<Draft>(() => makeDefaultDraft(initialStatus));
   const [tagInput, setTagInput] = useState("");
@@ -325,6 +333,7 @@ export function AddMovieFlow({
       const m = data.movie as MovieDetails;
       setSelected(m);
       setModalOpen(true);
+      setWatchedTogether(false);
       // reset draft when selecting a new movie (keep tags? reset to clean)
       setDraft(makeDefaultDraft(initialStatus));
       setSuccess(false);
@@ -336,10 +345,31 @@ export function AddMovieFlow({
   }
 
   function updateProfile(slug: ProfileSlug, patch: Partial<ProfileEntryDraft>) {
-    setDraft((prev) => ({
-      ...prev,
-      [slug]: { ...prev[slug], ...patch },
-    }));
+    setDraft((prev) => {
+      if (!watchedTogether) {
+        return { ...prev, [slug]: { ...prev[slug], ...patch } };
+      }
+      const shared = { ...prev[slug], ...patch, enabled: true };
+      return { ...prev, nicolas: { ...shared }, ester: { ...shared } };
+    });
+  }
+
+  function toggleWatchedTogether() {
+    setWatchedTogether((current) => {
+      const next = !current;
+      if (next) {
+        setDraft((prev) => {
+          const shared = {
+            ...prev.nicolas,
+            enabled: true,
+            status: "WATCHED" as const,
+            watchedDate: prev.nicolas.watchedDate || todayISO(),
+          };
+          return { ...prev, nicolas: { ...shared }, ester: { ...shared } };
+        });
+      }
+      return next;
+    });
   }
 
   function addTag(name?: string) {
@@ -440,6 +470,7 @@ export function AddMovieFlow({
     // exclude already picked
     return filtered.filter((name) => !draft.tags.some((t) => t.toLowerCase() === name.toLowerCase())).slice(0, 8);
   }, [availableTags, tagInput, draft.tags]);
+  const profileSlugs: ProfileSlug[] = watchedTogether ? ["nicolas"] : ["nicolas", "ester"];
 
   return (
     <div className="space-y-6">
@@ -660,15 +691,50 @@ export function AddMovieFlow({
               <div>
                 <p className="section-label mb-1">{t.profiles}</p>
                 <h3 className="font-display text-lg font-semibold text-[#f5f1ea]">Nicolas & Ester</h3>
-                <p className="mt-1 text-xs text-[#8a857d]">{t.profilesHint}</p>
+                <p className="mt-1 text-xs text-[#8a857d]">{watchedTogether ? t.togetherHint : t.profilesHint}</p>
               </div>
               <SlidersHorizontal size={18} className="mt-1 text-[#7a7670]" />
             </div>
 
+            <button
+              type="button"
+              onClick={toggleWatchedTogether}
+              aria-pressed={watchedTogether}
+              className={cn(
+                "mb-4 flex min-h-14 w-full items-center gap-3 rounded-2xl border px-4 py-3 text-left transition-colors",
+                "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d4a256]/50",
+                watchedTogether
+                  ? "border-[#d4a256]/35 bg-[#d4a256]/[0.08]"
+                  : "border-white/[0.08] bg-white/[0.02] hover:bg-white/[0.045]"
+              )}
+            >
+              <span className={cn(
+                "flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border",
+                watchedTogether ? "border-[#d4a256]/30 bg-[#d4a256]/15 text-[#e8c776]" : "border-white/10 bg-white/[0.03] text-[#8a857d]"
+              )}>
+                <Users size={16} aria-hidden="true" />
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="block text-sm font-medium text-[#f5f1ea]">{t.together}</span>
+                {!watchedTogether ? <span className="block text-xs text-[#8a857d]">{t.togetherHint}</span> : null}
+              </span>
+              <span className={cn(
+                "relative inline-flex h-6 w-11 shrink-0 items-center rounded-full border transition-colors",
+                watchedTogether ? "border-[#d4a256]/40 bg-[#d4a256]/40" : "border-white/10 bg-white/10"
+              )} aria-hidden="true">
+                <span className={cn(
+                  "inline-block h-4 w-4 rounded-full bg-white shadow transition-transform",
+                  watchedTogether ? "translate-x-6" : "translate-x-1"
+                )} />
+              </span>
+            </button>
+
             <div className="space-y-4">
-              {(["nicolas", "ester"] as ProfileSlug[]).map((slug) => {
+              {profileSlugs.map((slug) => {
                 const entry = draft[slug];
-                const meta = slug === "nicolas"
+                const meta = watchedTogether
+                  ? { label: "Nicolas & Ester", accent: "#d4a256", soft: "rgba(212,162,86,0.12)", border: "rgba(212,162,86,0.28)" }
+                  : slug === "nicolas"
                   ? { label: "Nicolas", accent: "#7eb8da", soft: "rgba(126,184,218,0.12)", border: "rgba(126,184,218,0.28)" }
                   : { label: "Ester", accent: "#e6a3b8", soft: "rgba(230,163,184,0.10)", border: "rgba(230,163,184,0.28)" };
                 return (
@@ -690,10 +756,10 @@ export function AddMovieFlow({
                         </span>
                         <span>
                           <span className="block font-display text-base font-semibold text-[#f1ece3]">{meta.label}</span>
-                          <span className="block text-[11px] text-[#8a857d]">{t.enableProfile}</span>
+                          <span className="block text-[11px] text-[#8a857d]">{watchedTogether ? t.together : t.enableProfile}</span>
                         </span>
                       </label>
-                      <button
+                      {!watchedTogether ? <button
                         type="button"
                         role="switch"
                         aria-checked={entry.enabled}
@@ -711,6 +777,7 @@ export function AddMovieFlow({
                           )}
                         />
                       </button>
+                      : null}
                     </div>
 
                     {entry.enabled ? (
@@ -735,8 +802,10 @@ export function AddMovieFlow({
                               <button
                                 type="button"
                                 onClick={() => updateProfile(slug, { status: "WATCHLIST" })}
+                                disabled={watchedTogether}
                                 className={cn(
                                   "inline-flex items-center justify-center gap-2 rounded-xl border px-3 py-2.5 text-sm font-medium transition-colors",
+                                  watchedTogether && "cursor-not-allowed opacity-40",
                                   entry.status === "WATCHLIST"
                                     ? "border-[#7eb8da]/35 bg-[#7eb8da]/10 text-[#cfe6f5]"
                                     : "border-white/[0.08] bg-white/[0.02] text-[#b8b2a9] hover:bg-white/[0.05]"
