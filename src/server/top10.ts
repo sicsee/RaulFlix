@@ -41,36 +41,53 @@ export async function addToTop10(profileId: string, movieId: string) {
 }
 
 export async function removeFromTop10(profileId: string, movieId: string) {
-  const item = await prisma.top10Item.findUnique({
-    where: { profileId_movieId: { profileId, movieId } },
-  });
-  if (!item) return { ok: true };
-  await prisma.top10Item.delete({ where: { id: item.id } });
+  await prisma.$transaction(async (tx) => {
+    await tx.top10Item.deleteMany({ where: { profileId, movieId } });
+    const remaining = await tx.top10Item.findMany({
+      where: { profileId },
+      orderBy: { rank: "asc" },
+    });
 
-  // recompact ranks
-  const remaining = await prisma.top10Item.findMany({
-    where: { profileId },
-    orderBy: { rank: "asc" },
+    for (const [index, item] of remaining.entries()) {
+      await tx.top10Item.update({ where: { id: item.id }, data: { rank: -(index + 1) } });
+    }
+    for (const [index, item] of remaining.entries()) {
+      await tx.top10Item.update({ where: { id: item.id }, data: { rank: index + 1 } });
+    }
   });
-  await Promise.all(
-    remaining.map((it, idx) =>
-      prisma.top10Item.update({ where: { id: it.id }, data: { rank: idx + 1 } }),
-    ),
-  );
   return { ok: true };
 }
 
 export async function reorderTop10(profileId: string, orderedMovieIds: string[]) {
   const items = await prisma.top10Item.findMany({ where: { profileId } });
   const byMovie = new Map(items.map((i) => [i.movieId, i]));
-  const filtered = orderedMovieIds.filter((id) => byMovie.has(id));
-  await Promise.all(
-    filtered.map((movieId, idx) =>
-      prisma.top10Item.update({
+  const filtered = [...new Set(orderedMovieIds)].filter((id) => byMovie.has(id));
+  const completeOrder = [...filtered, ...items.map((item) => item.movieId).filter((id) => !filtered.includes(id))];
+
+  await prisma.$transaction(async (tx) => {
+    for (const [index, movieId] of completeOrder.entries()) {
+      await tx.top10Item.update({
         where: { profileId_movieId: { profileId, movieId } },
-        data: { rank: idx + 1 },
-      }),
-    ),
-  );
+        data: { rank: -(index + 1) },
+      });
+    }
+    for (const [index, movieId] of completeOrder.entries()) {
+      await tx.top10Item.update({
+        where: { profileId_movieId: { profileId, movieId } },
+        data: { rank: index + 1 },
+      });
+    }
+  });
+  return { ok: true };
+}
+
+export async function replaceTop10(profileId: string, orderedMovieIds: string[]) {
+  await prisma.$transaction(async (tx) => {
+    await tx.top10Item.deleteMany({ where: { profileId } });
+    if (orderedMovieIds.length === 0) return;
+    await tx.top10Item.createMany({
+      data: orderedMovieIds.map((movieId, index) => ({ profileId, movieId, rank: index + 1 })),
+    });
+  });
   return { ok: true };
 }

@@ -3,7 +3,7 @@ import { cookies } from "next/headers";
 import { isAuthenticatedCookieValue } from "@/lib/auth";
 import { SESSION_COOKIE } from "@/lib/constants";
 import { prisma } from "@/lib/db";
-import { getTop10, reorderTop10 } from "@/server/top10";
+import { getTop10, replaceTop10 } from "@/server/top10";
 
 type Ctx = { params: Promise<{ slug: string }> };
 
@@ -40,17 +40,7 @@ export async function PUT(request: NextRequest, context: Ctx) {
   }
 
   try {
-    await prisma.top10Item.deleteMany({
-      where: { profileId: profile.id, movieId: { notIn: ids.length ? ids : [""] } },
-    });
-    for (const movieId of ids) {
-      await prisma.top10Item.upsert({
-        where: { profileId_movieId: { profileId: profile.id, movieId } },
-        update: {},
-        create: { profileId: profile.id, movieId, rank: ids.indexOf(movieId) + 1 },
-      });
-    }
-    await reorderTop10(profile.id, ids);
+    await replaceTop10(profile.id, ids);
     return NextResponse.json({ ok: true, items: ids.map((id, index) => ({ id, rank: index + 1 })) });
   } catch (err) {
     const message = err instanceof Error ? err.message : "ERROR";

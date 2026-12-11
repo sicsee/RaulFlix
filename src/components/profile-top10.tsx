@@ -33,6 +33,38 @@ type Props = {
   };
 };
 
+const RANK_THEMES = [
+  {
+    row: "border-cyan-300/25 bg-cyan-200/[0.035]",
+    poster: "border-cyan-200/70 ring-1 ring-cyan-200/30 shadow-[0_0_16px_rgba(103,232,249,0.16)]",
+    badge: "bg-cyan-200 text-[#0a1820] shadow-[0_0_12px_rgba(103,232,249,0.22)]",
+  },
+  {
+    row: "border-amber-300/25 bg-amber-200/[0.035]",
+    poster: "border-amber-200/70 ring-1 ring-amber-200/25 shadow-[0_0_16px_rgba(251,191,36,0.14)]",
+    badge: "bg-amber-300 text-[#211606] shadow-[0_0_12px_rgba(251,191,36,0.2)]",
+  },
+  {
+    row: "border-slate-200/20 bg-slate-100/[0.025]",
+    poster: "border-slate-100/60 ring-1 ring-slate-100/20 shadow-[0_0_14px_rgba(226,232,240,0.12)]",
+    badge: "bg-slate-200 text-[#1a1c20]",
+  },
+  {
+    row: "border-orange-300/20 bg-orange-200/[0.025]",
+    poster: "border-orange-300/50 ring-1 ring-orange-200/15",
+    badge: "bg-orange-300/80 text-[#201309]",
+  },
+  {
+    row: "border-white/[0.07] bg-white/[0.025]",
+    poster: "border-white/[0.12]",
+    badge: "bg-white/[0.06] text-white/55 ring-1 ring-white/[0.06]",
+  },
+] as const;
+
+function rankTheme(index: number) {
+  return RANK_THEMES[Math.min(index, RANK_THEMES.length - 1)];
+}
+
 export function ProfileTop10({ slug, initial, candidates, labels }: Props) {
   const router = useRouter();
   const [items, setItems] = useState<MovieLite[]>(initial.slice(0, 10));
@@ -164,7 +196,8 @@ export function ProfileTop10({ slug, initial, candidates, labels }: Props) {
                 onDragOver={(e) => onDragOver(e, movie.id)}
                 onDragEnd={onDragEnd}
                 className={cn(
-                  "group flex items-center gap-3 rounded-xl border border-white/[0.07] bg-white/[0.025] p-2 pr-3 transition-colors",
+                  "group flex items-center gap-3 rounded-xl border p-2 pr-3 transition-colors",
+                  rankTheme(index).row,
                   draggingId === movie.id ? "opacity-50 ring-1 ring-[#D4A24C]/40" : "hover:bg-white/[0.045]",
                 )}
               >
@@ -179,15 +212,15 @@ export function ProfileTop10({ slug, initial, candidates, labels }: Props) {
 
                 <span className={cn(
                   "flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[11px] font-bold tabular-nums",
-                  index === 0 ? "bg-[#D4A24C] text-[#1a1408]" :
-                  index === 1 ? "bg-[#CFCFCF]/80 text-[#1a1a1a]" :
-                  index === 2 ? "bg-[#B8875A]/80 text-[#1a1208]" :
-                  "bg-white/[0.06] text-white/55 ring-1 ring-white/[0.06]"
+                  rankTheme(index).badge,
                 )}>
                   {index + 1}
                 </span>
 
-                <div className="relative h-[78px] w-[52px] shrink-0 overflow-hidden rounded-lg bg-white/[0.04] ring-1 ring-white/[0.06]">
+                <div className={cn(
+                  "relative h-[78px] w-[52px] shrink-0 overflow-hidden rounded-lg border-2 bg-white/[0.04] ring-white/[0.06]",
+                  rankTheme(index).poster,
+                )}>
                   {movie.posterUrl ? (
                     <Image
                       src={movie.posterUrl}
