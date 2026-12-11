@@ -1,149 +1,129 @@
-import { SESSION_COOKIE, SESSION_MAX_AGE_SECONDS } from "@/lib/constants";
+import "server-only";
 
-const encoder = new TextEncoder();
+import { createHash, timingSafeEqual } from "node:crypto";
+import { SESSION_COOKIE } from "@/lib/constants";
+import { prisma } from "@/lib/db";
+import { verifySessionToken } from "@/lib/session";
 
-type SessionPayload = {
-  sub: "raulflix";
-  iat: number;
-  exp: number;
-};
+export {
+  createSessionToken,
+  verifySessionToken,
+  sessionCookieOptions,
+  clearSessionCookieOptions,
+  isAuthenticatedCookieValue,
+} from "@/lib/session";
 
-function getSecret(): string {
-  const secret = process.env.AUTH_SECRET;
-  if (!secret) {
-    throw new Error("AUTH_SECRET não configurado.");
+function sha256(input: string): string {
+  return createHash("sha256").update(input).digest("hex");
+}
+
+function safeEqualHex(a: string, b: string): boolean {
+  if (a.length !== b.length) return false;
+  const aBuf = Buffer.from(a, "hex");
+  const bBuf = Buffer.from(b, "hex");
+  if (aBuf.length === 0 || bBuf.length === 0 || aBuf.length !== bBuf.length) return false;
+  return timingSafeEqual(aBuf, bBuf);
+}
+
+export function getConfiguredPasswordHash(): string | null {
+  const hash = process.env.APP_PASSWORD_SHA256?.trim().toLowerCase() || null;
+  if (hash && /^[a-f0-9]{64}$/.test(hash)) return hash;
+
+  const plain = process.env.APP_PASSWORD;
+  if (plain && plain.length > 0) {
+    return sha256(plain);
   }
-  return secret;
+  return null;
 }
 
-function toBase64Url(bytes: Uint8Array): string {
-  let binary = "";
-  for (let i = 0; i < bytes.length; i++) binary += String.fromCharCode(bytes[i]!);
-  const base64 = btoa(binary);
-  return base64.replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");
-}
-
-function fromBase64Url(value: string): Uint8Array {
-  const base64 = value.replace(/-/g, "+").replace(/_/g, "/").padEnd(Math.ceil(value.length / 4) * 4, "=");
-  const binary = atob(base64);
-  const bytes = new Uint8Array(binary.length);
-  for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
-  return bytes;
-}
-
-async function hmacKey(secret: string): Promise<CryptoKey> {
-  return crypto.subtle.importKey(
-    "raw",
-    encoder.encode(secret),
-    { name: "HMAC", hash: "SHA-256" },
-    false,
-    ["sign", "verify"],
-  );
-}
-
-function timingSafeEqual(a: string, b: string): boolean {
-  const aBytes = encoder.encode(a);
-  const bBytes = encoder.encode(b);
-  if (aBytes.length !== bBytes.length) {
-    // still do a dummy compare to reduce timing leak on length? not critical here,
-    // but keep it simple and safe enough for a personal app.
-    let diff = aBytes.length ^ bBytes.length;
-    const max = Math.max(aBytes.length, bBytes.length);
-    for (let i = 0; i < max; i++) {
-      const aa = aBytes[i] ?? 0;
-      const bb = bBytes[i] ?? 0;
-      diff |= aa ^ bb;
-    }
-    return false && diff === 0;
+export function verifyPassword(password: string): boolean {
+  const configured = getConfiguredPasswordHash();
+  if (!configured) {
+    throw new Error("APP_PASSWORD_NOT_CONFIGURED");
   }
-  let diff = 0;
-  for (let i = 0; i < aBytes.length; i++) {
-    diff |= (aBytes[i] ?? 0) ^ (bBytes[i] ?? 0);
+  const candidate = sha256(password);
+  return safeEqualHex(candidate, configured);
+}
+
+export function isHttpsRequest(request: { headers: Headers; nextUrl: { protocol: string } }): boolean {
+  // Prefer explicit proxy headers when present. For local/LAN plain HTTP access
+  // there is usually no forwarded proto and nextUrl.protocol is "http:", which
+  // correctly keeps secure cookies disabled (required for mobile browsers on LAN).
+  const forwardedProto = request.headers.get("x-forwarded-proto");
+  if (forwardedProto) {
+    const first = forwardedProto.split(",")[0]?.trim().toLowerCase();
+    if (first === "https") return true;
+    if (first === "http") return false;
+    // Unexpected value: fall through to other signals.
   }
-  return diff === 0;
-}
 
-export function verifyPassword(input: string): boolean {
-  const expected = process.env.APP_PASSWORD;
-  if (!expected) {
-    throw new Error("APP_PASSWORD não configurado.");
+  const forwardedSsl = request.headers.get("x-forwarded-ssl");
+  if (forwardedSsl) {
+    return forwardedSsl.trim().toLowerCase() === "on";
   }
-  return timingSafeEqual(input, expected);
+
+  return request.nextUrl.protocol === "https:";
 }
 
-export async function createSessionToken(): Promise<string> {
-  const now = Math.floor(Date.now() / 1000);
-  const payload: SessionPayload = {
-    sub: "raulflix",
-    iat: now,
-    exp: now + SESSION_MAX_AGE_SECONDS,
-  };
-  const payloadBytes = encoder.encode(JSON.stringify(payload));
-  const payloadB64 = toBase64Url(payloadBytes);
-  const key = await hmacKey(getSecret());
-  const sig = await crypto.subtle.sign("HMAC", key, encoder.encode(payloadB64));
-  const sigB64 = toBase64Url(new Uint8Array(sig));
-  return `${payloadB64}.${sigB64}`;
+export async function getDefaultProfile() {
+  const profile = await prisma.profile.findFirst({
+    where: { isOwner: true },
+    orderBy: { createdAt: "asc" },
+  });
+  if (profile) return profile;
+  return prisma.profile.findFirst({ orderBy: { createdAt: "asc" } });
 }
 
-export async function verifySessionToken(token: string | undefined | null): Promise<SessionPayload | null> {
-  if (!token) return null;
-  const parts = token.split(".");
-  if (parts.length !== 2) return null;
-  const [payloadB64, sigB64] = parts;
-  if (!payloadB64 || !sigB64) return null;
+export async function getOwnerProfile() {
+  return prisma.profile.findFirst({
+    where: { isOwner: true },
+    orderBy: { createdAt: "asc" },
+  });
+}
 
-  try {
-    const key = await hmacKey(getSecret());
-    const sigBytes = fromBase64Url(sigB64);
-    const valid = await crypto.subtle.verify(
-      "HMAC",
-      key,
-      sigBytes as unknown as BufferSource,
-      encoder.encode(payloadB64),
-    );
-    if (!valid) return null;
+export async function getAllProfiles() {
+  return prisma.profile.findMany({
+    orderBy: [{ isOwner: "desc" }, { createdAt: "asc" }],
+  });
+}
 
-    const payloadJson = new TextDecoder().decode(fromBase64Url(payloadB64));
-    const payload = JSON.parse(payloadJson) as Partial<SessionPayload>;
-    if (payload.sub !== "raulflix") return null;
-    if (typeof payload.exp !== "number" || typeof payload.iat !== "number") return null;
-    const now = Math.floor(Date.now() / 1000);
-    if (payload.exp < now) return null;
-    return payload as SessionPayload;
-  } catch {
-    return null;
+export async function getProfileBySlug(slug: string) {
+  return prisma.profile.findUnique({ where: { slug } });
+}
+
+export async function ensureDefaultProfile() {
+  const existing = await getDefaultProfile();
+  if (existing) return existing;
+  return prisma.profile.create({
+    data: {
+      slug: "raul",
+      displayName: "Raul",
+      themeColor: "#e50914",
+      isOwner: true,
+    },
+  });
+}
+
+export async function ensureDefaultProfiles() {
+  const existing = await prisma.profile.findMany();
+  if (existing.length > 0) return existing;
+
+  const defaults = [
+    { slug: "raul", displayName: "Raul", themeColor: "#e50914", isOwner: true },
+    { slug: "polly", displayName: "Polly", themeColor: "#ec4899", isOwner: false },
+  ];
+
+  const results = [];
+  for (const d of defaults) {
+    const profile = await prisma.profile.create({
+      data: {
+        slug: d.slug,
+        displayName: d.displayName,
+        themeColor: d.themeColor,
+        isOwner: d.isOwner,
+      },
+    });
+    results.push(profile);
   }
-}
-
-export function sessionCookieName() {
-  return SESSION_COOKIE;
-}
-
-export function sessionCookieOptions() {
-  const secure = process.env.NODE_ENV === "production";
-  return {
-    name: SESSION_COOKIE,
-    httpOnly: true,
-    sameSite: "lax" as const,
-    secure,
-    path: "/",
-    maxAge: SESSION_MAX_AGE_SECONDS,
-  };
-}
-
-export function clearSessionCookieOptions() {
-  const secure = process.env.NODE_ENV === "production";
-  return {
-    name: SESSION_COOKIE,
-    httpOnly: true,
-    sameSite: "lax" as const,
-    secure,
-    path: "/",
-    maxAge: 0,
-  };
-}
-
-export function isAuthenticatedCookieValue(token: string | undefined | null): Promise<SessionPayload | null> {
-  return verifySessionToken(token);
+  return results;
 }
