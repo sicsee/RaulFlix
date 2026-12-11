@@ -1,0 +1,346 @@
+"use client";
+
+import { useMemo, useState, useTransition } from "react";
+import { useRouter } from "next/navigation";
+import Image from "next/image";
+import { GripVertical, Plus, Trash2, Save, Search, X, Trophy, Film } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
+
+type MovieLite = {
+  id: string;
+  title: string;
+  originalTitle?: string | null;
+  posterUrl?: string | null;
+  releaseYear?: number | null;
+};
+
+type Props = {
+  slug: string;
+  initial: MovieLite[];
+  candidates: MovieLite[]; // movies this profile has watched / can pick from
+  labels: {
+    title: string;
+    empty: string;
+    add: string;
+    save: string;
+    saving: string;
+    searchPlaceholder: string;
+    noResults: string;
+    remove: string;
+    dragHint: string;
+    limitReached: string;
+  };
+};
+
+export function ProfileTop10({ slug, initial, candidates, labels }: Props) {
+  const router = useRouter();
+  const [items, setItems] = useState<MovieLite[]>(initial.slice(0, 10));
+  const [query, setQuery] = useState("");
+  const [pickerOpen, setPickerOpen] = useState(false);
+  const [isPending, startTransition] = useTransition();
+  const [message, setMessage] = useState<string | null>(null);
+  const [draggingId, setDraggingId] = useState<string | null>(null);
+
+  const available = useMemo(() => {
+    const selected = new Set(items.map((i) => i.id));
+    const q = query.trim().toLowerCase();
+    return candidates
+      .filter((m) => !selected.has(m.id))
+      .filter((m) => {
+        if (!q) return true;
+        return (
+          m.title.toLowerCase().includes(q) ||
+          (m.originalTitle ?? "").toLowerCase().includes(q)
+        );
+      })
+      .slice(0, 24);
+  }, [candidates, items, query]);
+
+  function add(movie: MovieLite) {
+    if (items.length >= 10) return;
+    if (items.some((i) => i.id === movie.id)) return;
+    setItems((prev) => [...prev, movie]);
+    setQuery("");
+    setMessage(null);
+  }
+
+  function remove(id: string) {
+    setItems((prev) => prev.filter((i) => i.id !== id));
+    setMessage(null);
+  }
+
+  function move(from: number, to: number) {
+    setItems((prev) => {
+      if (to < 0 || to >= prev.length) return prev;
+      const next = [...prev];
+      const [moved] = next.splice(from, 1);
+      next.splice(to, 0, moved);
+      return next;
+    });
+  }
+
+  function onDragStart(id: string) {
+    setDraggingId(id);
+  }
+  function onDragOver(e: React.DragEvent, overId: string) {
+    e.preventDefault();
+    if (!draggingId || draggingId === overId) return;
+    const from = items.findIndex((i) => i.id === draggingId);
+    const to = items.findIndex((i) => i.id === overId);
+    if (from < 0 || to < 0 || from === to) return;
+    move(from, to);
+  }
+  function onDragEnd() {
+    setDraggingId(null);
+  }
+
+  function save() {
+    setMessage(null);
+    startTransition(async () => {
+      try {
+        const res = await fetch(`/api/profiles/${slug}/top10`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ movieIds: items.map((i) => i.id) }),
+        });
+        if (!res.ok) {
+          const data = await res.json().catch(() => ({}));
+          throw new Error((data as { error?: string })?.error || "SAVE_FAILED");
+        }
+        setMessage("ok");
+        router.refresh();
+      } catch (err) {
+        setMessage(err instanceof Error ? err.message : "SAVE_FAILED");
+      }
+    });
+  }
+
+  return (
+    <div className="space-y-5 rounded-2xl border border-white/[0.07] bg-[#161618]/70 p-4 sm:p-6 backdrop-blur-sm">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+        <div className="min-w-0">
+          <div className="flex items-center gap-2">
+            <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#D4A24C]/12 text-[#D4A24C] ring-1 ring-[#D4A24C]/20">
+              <Trophy className="h-4 w-4" />
+            </span>
+            <h2 className="text-xl font-semibold tracking-[-0.02em] text-[#F5F1EB]" style={{ fontFamily: "var(--font-display)" }}>
+              {labels.title}
+            </h2>
+            <span className="ml-1 rounded-full bg-white/[0.05] px-2 py-0.5 text-[11px] font-medium tabular-nums text-white/45 ring-1 ring-white/[0.06]">
+              {items.length}/10
+            </span>
+          </div>
+          <p className="mt-2 text-sm text-[#A1A1AA]">{labels.dragHint}</p>
+        </div>
+
+        <Button
+          type="button"
+          onClick={save}
+          disabled={isPending}
+          className="h-10 shrink-0 rounded-xl bg-[#B56B6B] px-5 text-sm font-semibold text-white hover:bg-[#C27A7A]"
+        >
+          <Save className="mr-2 h-4 w-4" />
+          {isPending ? labels.saving : labels.save}
+        </Button>
+      </div>
+
+      {/* Current top 10 list */}
+      <div className="space-y-2">
+        {items.length === 0 ? (
+          <div className="flex flex-col items-center justify-center gap-3 rounded-xl border border-dashed border-white/[0.1] bg-white/[0.015] px-6 py-10 text-center">
+            <div className="flex h-11 w-11 items-center justify-center rounded-full bg-white/[0.04] text-white/35 ring-1 ring-white/[0.06]">
+              <Film className="h-5 w-5" />
+            </div>
+            <p className="max-w-sm text-sm leading-relaxed text-[#A1A1AA]">{labels.empty}</p>
+          </div>
+        ) : (
+          <ul className="space-y-2">
+            {items.map((movie, index) => (
+              <li
+                key={movie.id}
+                draggable
+                onDragStart={() => onDragStart(movie.id)}
+                onDragOver={(e) => onDragOver(e, movie.id)}
+                onDragEnd={onDragEnd}
+                className={cn(
+                  "group flex items-center gap-3 rounded-xl border border-white/[0.07] bg-white/[0.025] p-2 pr-3 transition-colors",
+                  draggingId === movie.id ? "opacity-50 ring-1 ring-[#D4A24C]/40" : "hover:bg-white/[0.045]",
+                )}
+              >
+                <button
+                  type="button"
+                  className="inline-flex h-9 w-9 shrink-0 cursor-grab items-center justify-center rounded-xl text-white/30 hover:bg-white/[0.05] hover:text-white/60 active:cursor-grabbing"
+                  aria-label="Drag"
+                  tabIndex={-1}
+                >
+                  <GripVertical className="h-4 w-4" />
+                </button>
+
+                <span className={cn(
+                  "flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[11px] font-bold tabular-nums",
+                  index === 0 ? "bg-[#D4A24C] text-[#1a1408]" :
+                  index === 1 ? "bg-[#CFCFCF]/80 text-[#1a1a1a]" :
+                  index === 2 ? "bg-[#B8875A]/80 text-[#1a1208]" :
+                  "bg-white/[0.06] text-white/55 ring-1 ring-white/[0.06]"
+                )}>
+                  {index + 1}
+                </span>
+
+                <div className="relative h-[78px] w-[52px] shrink-0 overflow-hidden rounded-lg bg-white/[0.04] ring-1 ring-white/[0.06]">
+                  {movie.posterUrl ? (
+                    <Image
+                      src={movie.posterUrl}
+                      alt={movie.title}
+                      fill
+                      sizes="52px"
+                      className="object-cover"
+                    />
+                  ) : (
+                    <div className="flex h-full w-full items-center justify-center text-white/20">
+                      <Film className="h-3.5 w-3.5" />
+                    </div>
+                  )}
+                </div>
+
+                <div className="min-w-0 flex-1">
+                  <p className="truncate text-sm font-medium text-[#F5F1EB]">{movie.title}</p>
+                  <p className="truncate text-[11px] text-white/35">
+                    {movie.releaseYear ?? "—"}{movie.originalTitle && movie.originalTitle !== movie.title ? ` · ${movie.originalTitle}` : ""}
+                  </p>
+                </div>
+
+                <div className="flex shrink-0 items-center gap-1">
+                  <button
+                    type="button"
+                    onClick={() => move(index, index - 1)}
+                    disabled={index === 0}
+                    className="inline-flex h-8 w-8 items-center justify-center rounded-xl text-white/30 transition hover:bg-white/[0.06] hover:text-white/70 disabled:opacity-30 disabled:hover:bg-transparent"
+                    aria-label="Move up"
+                  >
+                    <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="m6 14 6-6 6 6"/></svg>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => move(index, index + 1)}
+                    disabled={index === items.length - 1}
+                    className="inline-flex h-8 w-8 items-center justify-center rounded-xl text-white/30 transition hover:bg-white/[0.06] hover:text-white/70 disabled:opacity-30 disabled:hover:bg-transparent"
+                    aria-label="Move down"
+                  >
+                    <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="m6 10 6 6 6-6"/></svg>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => remove(movie.id)}
+                    className="ml-1 inline-flex h-8 w-8 items-center justify-center rounded-xl text-white/30 transition hover:bg-red-500/10 hover:text-red-300"
+                    aria-label={labels.remove}
+                    title={labels.remove}
+                  >
+                    <Trash2 className="h-4 w-4" />
+                  </button>
+                </div>
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+
+      {/* Picker */}
+      <div className="border-t border-white/[0.06] pt-4">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <button
+            type="button"
+            onClick={() => setPickerOpen((v) => !v)}
+            disabled={items.length >= 10}
+            className={cn(
+              "inline-flex h-10 items-center justify-center gap-2 self-start rounded-xl border px-4 text-sm font-medium transition",
+              items.length >= 10
+                ? "cursor-not-allowed border-white/[0.06] bg-white/[0.02] text-white/30"
+                : "border-white/[0.1] bg-white/[0.03] text-[#F5F1EB] hover:bg-white/[0.06]",
+            )}
+          >
+            <Plus className="h-4 w-4 text-[#D4A24C]" />
+            {items.length >= 10 ? labels.limitReached : labels.add}
+          </button>
+
+          {message === "ok" ? (
+            <span className="inline-flex items-center gap-1.5 text-sm text-emerald-300/90">
+              <span className="inline-block h-1.5 w-1.5 rounded-full bg-emerald-300" />
+              Salvo
+            </span>
+          ) : message ? (
+            <span className="text-sm text-[#F2C6C2]">{message}</span>
+          ) : null}
+        </div>
+
+        {pickerOpen && items.length < 10 && (
+          <div className="mt-4 space-y-3">
+            <div className="relative">
+              <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-white/30" />
+              <input
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder={labels.searchPlaceholder}
+                className="h-11 w-full rounded-xl border border-white/[0.08] bg-[#111113] py-2 pl-10 pr-10 text-sm text-[#F5F1EB] placeholder:text-white/30 outline-none transition focus:border-[#D4A24C]/40 focus:ring-2 focus:ring-[#D4A24C]/15"
+                autoFocus
+              />
+              {query ? (
+                <button
+                  type="button"
+                  onClick={() => setQuery("")}
+                  className="absolute right-2 top-1/2 inline-flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-md text-white/35 hover:bg-white/[0.06] hover:text-white/70"
+                  aria-label="Limpar"
+                >
+                  <X className="h-3.5 w-3.5" />
+                </button>
+              ) : null}
+            </div>
+
+            {available.length === 0 ? (
+              <p className="rounded-xl border border-white/[0.05] bg-white/[0.015] px-4 py-6 text-center text-sm text-[#A1A1AA]">
+                {labels.noResults}
+              </p>
+            ) : (
+              <ul className="grid max-h-[340px] grid-cols-1 gap-2 overflow-y-auto pr-1 sm:grid-cols-2">
+                {available.map((movie) => (
+                  <li key={movie.id}>
+                    <button
+                      type="button"
+                      onClick={() => add(movie)}
+                      className="group flex w-full items-center gap-3 rounded-xl border border-white/[0.06] bg-white/[0.02] p-2 text-left transition hover:border-[#D4A24C]/25 hover:bg-[#D4A24C]/[0.05]"
+                    >
+                      <div className="relative h-14 w-10 shrink-0 overflow-hidden rounded-md bg-white/[0.04] ring-1 ring-white/[0.06]">
+                        {movie.posterUrl ? (
+                          <Image
+                            src={movie.posterUrl}
+                            alt={movie.title}
+                            fill
+                            sizes="40px"
+                            className="object-cover"
+                          />
+                        ) : (
+                          <div className="flex h-full w-full items-center justify-center text-white/20">
+                            <Film className="h-4 w-4" />
+                          </div>
+                        )}
+                      </div>
+                      <div className="min-w-0 flex-1">
+                        <p className="truncate text-sm font-medium text-[#F5F1EB] group-hover:text-white">{movie.title}</p>
+                        <p className="truncate text-[11px] text-white/35">
+                          {movie.releaseYear ?? "—"}
+                        </p>
+                      </div>
+                      <span className="mr-1 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white/[0.04] text-white/35 ring-1 ring-white/[0.06] transition group-hover:bg-[#D4A24C]/15 group-hover:text-[#D4A24C]">
+                        <Plus className="h-3.5 w-3.5" />
+                      </span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}

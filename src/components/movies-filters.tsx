@@ -1,0 +1,128 @@
+"use client";
+
+import { useRouter, useSearchParams } from "next/navigation";
+import { useTransition } from "react";
+import { Search, SlidersHorizontal, X } from "lucide-react";
+
+type Tag = { id: string; name: string; color: string | null };
+
+type Props = {
+  locale: string;
+  basePath: string;
+  genres: string[];
+  tags: Tag[];
+  initial: {
+    q: string;
+    genre: string;
+    year: string;
+    sort: string;
+    tag: string;
+  };
+};
+
+export function MoviesFilters({ locale, basePath, genres, tags, initial }: Props) {
+  const router = useRouter();
+  const sp = useSearchParams();
+  const [pending, startTransition] = useTransition();
+  const isPt = locale === "pt" || locale.startsWith("pt-");
+
+  const labels = {
+    search: isPt ? "Buscar por título..." : "Search by title...",
+    allGenres: isPt ? "Todos os gêneros" : "All genres",
+    allYears: isPt ? "Todos os anos" : "All years",
+    allTags: isPt ? "Todas as tags" : "All tags",
+    sort: isPt ? "Ordenar" : "Sort",
+    sortAdded: isPt ? "Adicionados recentemente" : "Recently added",
+    sortTitle: isPt ? "Título (A–Z)" : "Title (A–Z)",
+    sortYear: isPt ? "Ano" : "Year",
+    sortRating: isPt ? "Maior nota" : "Top rated",
+    sortWatched: isPt ? "Assistidos recentemente" : "Recently watched",
+    clear: isPt ? "Limpar filtros" : "Clear filters",
+    filters: isPt ? "Filtros" : "Filters",
+  };
+
+  function update(key: string, value: string) {
+    const next = new URLSearchParams(sp.toString());
+    if (value) next.set(key, value);
+    else next.delete(key);
+    next.delete("page");
+    startTransition(() => router.push(`${basePath}?${next.toString()}`));
+  }
+
+  function clearAll() {
+    startTransition(() => router.push(basePath));
+  }
+
+  const currentYear = new Date().getFullYear();
+  const years: number[] = [];
+  for (let year = currentYear + 1; year >= 1950; year--) years.push(year);
+
+  const hasFilters = !!(
+    initial.q || initial.genre || initial.year || initial.tag || (initial.sort && initial.sort !== "recent")
+  );
+
+  return (
+    <div className="panel p-4 sm:p-5">
+      <div className="mb-4 flex items-center justify-between gap-3">
+        <div className="flex items-center gap-2 text-sm font-medium text-white/70">
+          <SlidersHorizontal size={15} className="text-[#d7a85b]" />
+          <span>{labels.filters}</span>
+          {pending && <span className="ml-1 h-1.5 w-1.5 animate-pulse rounded-full bg-[#d7a85b]" />}
+        </div>
+        {hasFilters && (
+          <button
+            type="button"
+            onClick={clearAll}
+            className="inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs text-white/45 transition hover:bg-white/[0.05] hover:text-white"
+          >
+            <X size={13} />
+            {labels.clear}
+          </button>
+        )}
+      </div>
+
+      <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-[minmax(0,1.5fr)_repeat(4,minmax(0,1fr))]">
+        <label className="relative block">
+          <Search size={16} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-white/30" />
+          <input
+            type="text"
+            defaultValue={initial.q}
+            placeholder={labels.search}
+            onChange={(event) => {
+              const value = event.target.value;
+              const timeout = setTimeout(() => update("q", value), 350);
+              return () => clearTimeout(timeout);
+            }}
+            onKeyDown={(event) => {
+              if (event.key === "Enter") update("q", (event.target as HTMLInputElement).value);
+            }}
+            className="input-base !pl-10"
+          />
+        </label>
+
+        <select defaultValue={initial.genre} onChange={(event) => update("genre", event.target.value)} className="input-base select-base">
+          <option value="">{labels.allGenres}</option>
+          {genres.map((genre) => <option key={genre} value={genre}>{genre}</option>)}
+        </select>
+
+        <select defaultValue={initial.year} onChange={(event) => update("year", event.target.value)} className="input-base select-base">
+          <option value="">{labels.allYears}</option>
+          {years.map((year) => <option key={year} value={String(year)}>{year}</option>)}
+        </select>
+
+        <select defaultValue={initial.tag} onChange={(event) => update("tag", event.target.value)} className="input-base select-base">
+          <option value="">{labels.allTags}</option>
+          {tags.map((tag) => <option key={tag.id} value={tag.name}>{tag.name}</option>)}
+        </select>
+
+        <select defaultValue={initial.sort} onChange={(event) => update("sort", event.target.value)} className="input-base select-base" aria-label={labels.sort}>
+          <option value="recent">{labels.sortAdded}</option>
+          <option value="title_asc">{labels.sortTitle}</option>
+          <option value="release_desc">{labels.sortYear}</option>
+          <option value="rating_desc">{labels.sortRating}</option>
+          <option value="watched_desc">{labels.sortWatched}</option>
+        </select>
+      </div>
+    </div>
+  );
+}

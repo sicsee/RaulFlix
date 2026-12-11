@@ -1,0 +1,143 @@
+import Link from "next/link";
+import { Bookmark, Plus } from "lucide-react";
+import { getI18n } from "@/lib/locale";
+import { listMovies, listDistinctGenres } from "@/server/movies";
+import { listTags } from "@/server/tags";
+import { MoviesFilters } from "@/components/movies-filters";
+import { Pagination } from "@/components/pagination";
+import { EmptyState } from "@/components/empty-state";
+import { MovieCard } from "@/components/movie-card";
+import { WatchlistRemoveButton } from "@/components/watchlist-remove-button";
+import type { MovieSort } from "@/lib/types";
+
+export const dynamic = "force-dynamic";
+
+type Props = {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+};
+
+function spStr(v: string | string[] | undefined): string | undefined {
+  if (Array.isArray(v)) return v[0];
+  return v || undefined;
+}
+
+export default async function WatchlistPage({ searchParams }: Props) {
+  const sp = await searchParams;
+  const { locale, dict } = await getI18n();
+  const sort = (spStr(sp.sort) as MovieSort) || "recent";
+
+  const [data, genres, tags] = await Promise.all([
+    listMovies({
+      q: spStr(sp.q),
+      sort,
+      genre: spStr(sp.genre),
+      tag: spStr(sp.tag),
+      year: Number(spStr(sp.year)) || undefined,
+      status: "WATCHLIST",
+      page: Number(spStr(sp.page) || "1"),
+      pageSize: 24,
+    }),
+    listDistinctGenres(),
+    listTags(),
+  ]);
+
+  const movies = data.items;
+  const totalPages = data.totalPages;
+  const page = data.page;
+  const totalLabel =
+    locale === "pt"
+      ? `${data.total} ${data.total === 1 ? "filme" : "filmes"}`
+      : `${data.total} ${data.total === 1 ? "movie" : "movies"}`;
+
+  return (
+    <div className="mx-auto max-w-6xl space-y-8 px-4 py-8 sm:px-6 sm:py-10">
+      <header className="fade-rise flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+        <div className="min-w-0 space-y-2">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[var(--text-muted)]">
+            {dict.nav.watchlist}
+          </p>
+          <div className="flex items-start gap-3 sm:items-center">
+            <span className="mt-0.5 flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl bg-[var(--accent-soft)] text-[var(--accent)] ring-1 ring-[rgba(229,9,20,0.18)] sm:mt-0">
+              <Bookmark size={20} />
+            </span>
+            <div className="min-w-0">
+              <h1 className="font-display truncate text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl">
+                {dict.watchlist_page.title}
+              </h1>
+              <p className="mt-1 max-w-xl text-sm leading-relaxed text-[var(--text-secondary)] sm:text-[15px]">
+                {dict.watchlist_page.subtitle}
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-shrink-0 sm:items-end">
+          {movies.length > 0 ? (
+            <p className="text-xs font-medium tracking-wide text-[var(--text-muted)]">
+              {totalLabel}
+            </p>
+          ) : null}
+          <Link
+            href="/add"
+            className="btn-primary inline-flex min-h-11 w-full items-center justify-center gap-2 px-4 py-2.5 text-sm sm:w-auto"
+          >
+            <Plus size={16} />
+            <span>{dict.nav.addMovie}</span>
+          </Link>
+        </div>
+      </header>
+
+      <MoviesFilters
+        locale={locale}
+        genres={genres}
+        tags={tags.map((tag) => ({ id: tag.id, name: tag.name, color: tag.color }))}
+        basePath="/watchlist"
+        initial={{
+          q: spStr(sp.q) || "",
+          genre: spStr(sp.genre) || "",
+          year: spStr(sp.year) || "",
+          sort,
+          tag: spStr(sp.tag) || "",
+        }}
+      />
+
+      {movies.length === 0 ? (
+        <EmptyState
+          icon="bookmark"
+          title={dict.watchlist_page.emptyTitle}
+          description={dict.watchlist_page.emptyBody}
+          actionLabel={dict.watchlist_page.emptyCta}
+          actionHref="/movies"
+          secondaryLabel={dict.nav.addMovie}
+          secondaryHref="/add"
+        />
+      ) : (
+        <>
+          <div className="stagger-grid grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
+            {movies.map((movie) => (
+              <div key={movie.id} className="relative">
+                <MovieCard movie={movie} locale={locale} />
+                <WatchlistRemoveButton
+                  movieId={movie.id}
+                  profileSlugs={movie.entries
+                    .filter((entry) => entry.status === "WATCHLIST")
+                    .map((entry) => entry.profileSlug)}
+                  label={dict.watchlist_page.remove}
+                />
+              </div>
+            ))}
+          </div>
+
+          <Pagination
+            basePath="/watchlist"
+            page={page}
+            totalPages={totalPages}
+            searchParams={sp as Record<string, string | undefined>}
+            previousLabel={locale === "pt" ? "Anterior" : "Previous"}
+            nextLabel={locale === "pt" ? "Próxima" : "Next"}
+          />
+        </>
+      )}
+    </div>
+  );
+}
