@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import Image from "next/image";
+import { useEffect, useState } from "react";
 import { startAuthentication } from "@simplewebauthn/browser";
 import { ArrowRight, KeyRound, Loader2, Lock } from "lucide-react";
 
@@ -14,6 +15,7 @@ type Dictionary = {
   invalidPassword: string;
   genericError: string;
   httpsRequired: string;
+  domainRequired?: string;
 };
 
 function passkeyErrorMessage(err: unknown, fallback: string): string {
@@ -29,10 +31,10 @@ function passkeyErrorMessage(err: unknown, fallback: string): string {
 }
 
 function safeRedirect(target: string): string {
-  if (!target) return "/dashboard";
+  if (!target) return "/";
   // Only allow same-origin relative paths
   if (target.startsWith("/") && !target.startsWith("//")) return target;
-  return "/dashboard";
+  return "/";
 }
 
 export function LoginForm({
@@ -46,12 +48,16 @@ export function LoginForm({
   const [loading, setLoading] = useState(false);
   const [pkLoading, setPkLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [secure, setSecure] = useState<boolean | null>(null);
+  const [passkeyReady, setPasskeyReady] = useState<boolean | null>(null);
 
-  // detect secure context for passkey UX (client-only)
-  if (typeof window !== "undefined" && secure === null) {
-    setSecure(window.isSecureContext);
-  }
+  // WebAuthn is only available in a secure context with PublicKeyCredential.
+  useEffect(() => {
+    setPasskeyReady(
+      typeof window !== "undefined" &&
+        window.isSecureContext &&
+        typeof window.PublicKeyCredential !== "undefined",
+    );
+  }, []);
 
   async function onPasswordSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -106,16 +112,42 @@ export function LoginForm({
       window.location.assign(target);
       return;
     } catch (err) {
-      setError(passkeyErrorMessage(err, dict.genericError));
+      const detail = err instanceof Error ? err.message : String(err ?? "");
+      if (detail.includes("PASSKEY_REQUIRES_DOMAIN")) {
+        setError(dict.domainRequired ?? dict.httpsRequired);
+      } else if (detail.includes("PASSKEY_REQUIRES_HTTPS") || detail.includes("PASSKEY_ORIGIN_INVALID")) {
+        setError(dict.httpsRequired);
+      } else {
+        setError(passkeyErrorMessage(err, dict.genericError));
+      }
     } finally {
       setPkLoading(false);
     }
   }
 
-  const passkeyBlocked = secure === false;
+  const passkeyBlocked = passkeyReady !== true;
 
   return (
     <div className="space-y-6">
+      <div className="flex items-center gap-3 lg:hidden">
+        <Image
+          src="/logo.png"
+          alt="RaulFlix"
+          width={64}
+          height={64}
+          className="h-16 w-16 object-contain"
+          priority
+        />
+        <div className="min-w-0">
+          <p className="font-display text-[22px] leading-none tracking-tight text-[#f3f1ec]">
+            Raul<span className="text-[#e2b45a]">Flix</span>
+          </p>
+          <p className="mt-1 text-[10px] font-semibold tracking-[0.2em] uppercase text-[#8a857d]">
+            Cinema log
+          </p>
+        </div>
+      </div>
+
       <form onSubmit={onPasswordSubmit} className="space-y-4">
         <div className="space-y-2">
           <label htmlFor="password" className="text-[13px] font-medium text-[#cfcac2]">

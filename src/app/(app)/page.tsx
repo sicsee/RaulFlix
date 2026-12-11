@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, Film, Clock, Star, Heart, Plus, Sparkles, Play } from "lucide-react";
+import { ArrowRight, Film, Clock, Star, Heart, Plus, Sparkles } from "lucide-react";
 import { getI18n } from "@/lib/locale";
 import { getDashboardStats } from "@/server/stats";
 import { listMovies } from "@/server/movies";
@@ -9,332 +9,308 @@ import { DiscoverStrip } from "@/components/discover-strip";
 import { tmdbBackdropUrl, tmdbPosterUrl } from "@/lib/tmdb-image";
 import { formatRating } from "@/lib/utils";
 
+export const metadata = { title: "Home" };
 export const dynamic = "force-dynamic";
 
-function formatMinutes(min: number) {
-  if (!min || min <= 0) return "0h";
-  const h = Math.floor(min / 60);
-  const m = min % 60;
-  if (h <= 0) return `${m}m`;
-  if (m === 0) return `${h}h`;
-  return `${h}h ${m}m`;
+export default async function DashboardPage() {
+  const { locale, dict: d } = await getI18n();
+  const isPt = locale === "pt";
+
+  const [stats, recentResult, watchlistResult, topRatedResult] = await Promise.all([
+    getDashboardStats(),
+    listMovies({ sort: "recent", limit: 10 }),
+    listMovies({ status: "WATCHLIST", sort: "recent", limit: 10 }),
+    listMovies({ sort: "rating_desc", limit: 10 }),
+  ]);
+
+  const featured = recentResult.items[0] ?? topRatedResult.items[0] ?? null;
+  const recent = recentResult.items.filter((m) => m.id !== featured?.id).slice(0, 8);
+  const watchlist = watchlistResult.items.slice(0, 8);
+  const topRated = topRatedResult.items.filter((m) => m.id !== featured?.id).slice(0, 8);
+
+  const nicolasAvg = stats.nicolas?.avgRating != null ? formatRating(stats.nicolas.avgRating) : "-";
+  const esterAvg = stats.ester?.avgRating != null ? formatRating(stats.ester.avgRating) : "-";
+  const nicolasWatched = stats.nicolas?.watchedCount ?? 0;
+  const esterWatched = stats.ester?.watchedCount ?? 0;
+
+  const greeting = d.dashboard.greeting;
+  const subtitle = d.dashboard.greetingSub;
+  const heroTitle = featured?.title ?? (isPt ? "Nossa história em filmes" : "Our story in movies");
+  const heroBackdrop =
+    tmdbBackdropUrl(featured?.backdropPath ?? null, "w1280") ??
+    tmdbPosterUrl(featured?.posterPath ?? null, "w780") ??
+    "/placeholder-backdrop.svg";
+
+  return (
+    <div className="space-y-10 pb-8 md:space-y-12">
+      {/* HERO */}
+      <section className="relative overflow-hidden rounded-2xl border border-white/[0.06] bg-[#100F0D]">
+        <div className="absolute inset-0">
+          {featured ? (
+            <Image
+              src={heroBackdrop}
+              alt={featured.title}
+              fill
+              priority
+              className="object-cover object-center opacity-45"
+              sizes="100vw"
+            />
+          ) : (
+            <div className="h-full w-full bg-[radial-gradient(ellipse_at_top,_rgba(232,184,75,0.18),_transparent_55%),linear-gradient(180deg,#1a1612_0%,#100F0D_100%)]" />
+          )}
+          <div className="absolute inset-0 bg-gradient-to-r from-[#0C0B0A] via-[#0C0B0A]/78 to-[#0C0B0A]/20" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#0C0B0A] via-[#0C0B0A]/20 to-transparent" />
+        </div>
+
+        <div className="relative flex min-h-[440px] flex-col justify-end p-6 sm:min-h-[500px] sm:p-8 md:min-h-[560px] md:p-12">
+          <div className="max-w-2xl">
+            <p className="eyebrow mb-4 inline-flex items-center gap-2 rounded-full border border-[#e8b84b]/20 bg-[#e8b84b]/[0.06] px-3 py-1.5 text-[#e8b84b]">
+              <Sparkles size={12} className="shrink-0" />
+              <span className="truncate">{greeting}</span>
+            </p>
+
+            <h1 className="max-w-3xl font-display text-4xl font-semibold leading-[0.96] tracking-[-0.03em] text-[#F5F1EB] sm:text-5xl md:text-6xl lg:text-7xl">
+              {heroTitle}
+            </h1>
+
+            <p className="mt-4 max-w-xl text-base leading-relaxed text-white/72 sm:text-lg">{subtitle}</p>
+
+            <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+              <Link
+                href="/add"
+                className="btn-primary inline-flex w-full items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold sm:w-auto"
+              >
+                <Plus size={16} />
+                {d.nav.addMovie}
+              </Link>
+              <Link
+                href="/movies"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/[0.04] px-5 py-3 text-sm font-semibold text-white/90 backdrop-blur-sm transition hover:bg-white/[0.09] sm:w-auto"
+              >
+                {d.movies_page.title}
+                <ArrowRight size={16} />
+              </Link>
+            </div>
+
+            {featured && (
+              <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-white/65">
+                <span className="inline-flex items-center gap-1.5 text-[#f3d48b]">
+                  <Star size={14} fill="currentColor" />
+                  <span className="font-medium text-white/90">
+                    {featured.coupleRating != null ? formatRating(featured.coupleRating) : "-"}
+                  </span>
+                </span>
+                {featured.releaseYear && <span>{featured.releaseYear}</span>}
+                {featured.runtime ? (
+                  <span className="inline-flex items-center gap-1.5">
+                    <Clock size={14} />
+                    {featured.runtime} min
+                  </span>
+                ) : null}
+                {featured.genres?.[0]?.name ? <span className="text-white/55">{featured.genres[0].name}</span> : null}
+              </div>
+            )}
+          </div>
+        </div>
+      </section>
+
+      {/* STATS */}
+      <section className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
+        <StatCard icon={<Film size={18} />} value={stats.totalMovies} label={d.dashboard.totalMovies} accent="#e8b84b" />
+        <StatCard icon={<Clock size={18} />} value={stats.watchlistCount} label={d.dashboard.watchlistCount} accent="#9AA3B2" />
+        <StatCard
+          icon={<Star size={18} />}
+          value={nicolasAvg}
+          label={isPt ? "Nota média (Nicolas)" : "Avg rating (Nicolas)"}
+          accent="#e6b15c"
+        />
+        <StatCard
+          icon={<Heart size={18} />}
+          value={esterAvg}
+          label={isPt ? "Nota média (Ester)" : "Avg rating (Ester)"}
+          accent="#f2a6c4"
+        />
+      </section>
+
+      {/* RECENT */}
+      <section className="space-y-5">
+        <SectionHeader
+          eyebrow={isPt ? "Últimos registros" : "Latest entries"}
+          title={isPt ? "Adicionados recentemente" : "Recently added"}
+          href="/movies?sort=added_desc"
+          linkLabel={d.common.seeAll}
+        />
+        {recent.length > 0 ? (
+          <div className="-mx-1 flex gap-4 overflow-x-auto px-1 pb-2 pt-1 [scrollbar-width:thin] snap-x snap-mandatory md:mx-0 md:grid md:grid-cols-4 md:gap-5 md:overflow-visible md:px-0 md:pb-0 xl:grid-cols-5">
+            {recent.map((movie, index) => (
+              <div key={movie.id} className="w-[42vw] min-w-[150px] max-w-[220px] shrink-0 snap-start sm:w-[30vw] md:w-auto md:min-w-0 md:max-w-none">
+                <MovieCard movie={movie} locale={locale} priority={index < 2} />
+              </div>
+            ))}
+          </div>
+        ) : (
+          <EmptyInline
+            icon={<Film size={22} />}
+            title={isPt ? "Nenhum filme por aqui" : "No movies yet"}
+            description={
+              isPt
+                ? "Comece adicionando o primeiro filme que vocês assistiram juntos."
+                : "Start by adding the first movie you watched together."
+            }
+            action={
+              <Link href="/add" className="btn-primary inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold">
+                <Plus size={15} />
+                {d.nav.addMovie}
+              </Link>
+            }
+          />
+        )}
+      </section>
+
+      {/* DISCOVER / SUGGESTIONS (TMDB) - client component, no function props */}
+      <DiscoverStrip locale={locale} sourceTmdbId={featured?.tmdbId ?? null} />
+
+      {/* WATCHLIST */}
+      <section className="space-y-5">
+        <SectionHeader
+          eyebrow={isPt ? "Para ver juntos" : "To watch together"}
+          title={d.dashboard.watchlistCount}
+          href="/watchlist"
+          linkLabel={d.common.seeAll}
+        />
+        {watchlist.length > 0 ? (
+          <div className="-mx-1 flex gap-4 overflow-x-auto px-1 pb-2 pt-1 [scrollbar-width:thin] snap-x snap-mandatory md:mx-0 md:grid md:grid-cols-4 md:gap-5 md:overflow-visible md:px-0 md:pb-0 xl:grid-cols-5">
+            {watchlist.map((movie) => (
+              <div key={movie.id} className="w-[42vw] min-w-[150px] max-w-[220px] shrink-0 snap-start sm:w-[30vw] md:w-auto md:min-w-0 md:max-w-none">
+                <MovieCard movie={movie} locale={locale} />
+              </div>
+            ))}
+          </div>
+        ) : (
+          <EmptyInline
+            icon={<Clock size={22} />}
+            title={isPt ? "A watchlist está vazia" : "Your watchlist is empty"}
+            description={
+              isPt
+                ? "Quando bater vontade de ver algo, salve aqui para não esquecer."
+                : "When you find something to watch, save it here so you don't forget."
+            }
+            action={
+              <Link href="/add" className="btn-secondary inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold">
+                <Plus size={15} />
+                {isPt ? "Adicionar à watchlist" : "Add to watchlist"}
+              </Link>
+            }
+          />
+        )}
+      </section>
+
+      {/* TOP RATED */}
+      {topRated.length > 0 && (
+        <section className="space-y-5">
+          <SectionHeader
+            eyebrow={isPt ? "Favoritos do casal" : "Couple favorites"}
+            title={isPt ? "Melhores notas" : "Top rated"}
+            href="/movies?sort=rating_desc"
+            linkLabel={d.common.seeAll}
+          />
+          <div className="-mx-1 flex gap-4 overflow-x-auto px-1 pb-2 pt-1 [scrollbar-width:thin] snap-x snap-mandatory md:mx-0 md:grid md:grid-cols-4 md:gap-5 md:overflow-visible md:px-0 md:pb-0 xl:grid-cols-5">
+            {topRated.map((movie) => (
+              <div key={movie.id} className="w-[42vw] min-w-[150px] max-w-[220px] shrink-0 snap-start sm:w-[30vw] md:w-auto md:min-w-0 md:max-w-none">
+                <MovieCard movie={movie} locale={locale} />
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* PROFILES */}
+      <section className="space-y-5">
+        <SectionHeader
+          eyebrow={isPt ? "Nossos perfis" : "Our profiles"}
+          title={isPt ? "Nicolas & Ester" : "Nicolas & Ester"}
+          href="/profiles/nicolas"
+          linkLabel={isPt ? "Ver perfis" : "View profiles"}
+        />
+        <div className="grid gap-4 md:grid-cols-2">
+          <ProfileMiniCard
+            name="Nicolas"
+            color="#e6b15c"
+            avg={nicolasAvg}
+            watched={nicolasWatched}
+            watchedLabel={isPt ? "assistidos" : "watched"}
+            avgLabel={isPt ? "média" : "avg"}
+            href="/profiles/nicolas"
+          />
+          <ProfileMiniCard
+            name="Ester"
+            color="#f2a6c4"
+            avg={esterAvg}
+            watched={esterWatched}
+            watchedLabel={isPt ? "assistidos" : "watched"}
+            avgLabel={isPt ? "média" : "avg"}
+            href="/profiles/ester"
+          />
+        </div>
+      </section>
+    </div>
+  );
 }
 
 function StatCard({
   icon,
-  label,
   value,
-  hint,
-  accent = "rgba(230,177,92,0.22)",
+  label,
+  accent,
 }: {
   icon: React.ReactNode;
-  label: string;
   value: string | number;
-  hint?: string;
-  accent?: string;
+  label: string;
+  accent: string;
 }) {
   return (
-    <div className="card relative overflow-hidden p-5">
+    <div className="panel flex items-center gap-4 p-4 sm:p-5">
       <div
-        className="pointer-events-none absolute -right-6 -top-6 h-24 w-24 rounded-full blur-2xl"
-        style={{ background: accent }}
-      />
-      <div className="relative flex items-start justify-between gap-3">
-        <div>
-          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-white/45">{label}</p>
-          <p className="mt-2 font-display text-3xl font-semibold tracking-tight text-white">{value}</p>
-          {hint ? <p className="mt-1 text-xs text-white/45">{hint}</p> : null}
-        </div>
-        <div
-          className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 text-[#f3d6a5]"
-          style={{ background: "rgba(255,255,255,0.04)" }}
-        >
-          {icon}
-        </div>
+        className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl"
+        style={{ backgroundColor: `${accent}14`, color: accent, boxShadow: `inset 0 0 0 1px ${accent}22` }}
+      >
+        {icon}
+      </div>
+      <div className="min-w-0">
+        <p className="font-display text-2xl font-semibold tracking-tight text-[#F5F1EB]">{value}</p>
+        <p className="truncate text-[11px] font-medium uppercase tracking-[0.14em] text-[#8A827A]">{label}</p>
       </div>
     </div>
   );
 }
 
-export default async function DashboardPage() {
-  const [{ t, locale }, s, watchlist, recent, favN, favE] = await Promise.all([
-    getI18n(),
-    getDashboardStats(),
-    listMovies({ status: "WATCHLIST", sort: "recent", limit: 6, pageSize: 6 }),
-    listMovies({ status: "WATCHED", sort: "recent", limit: 20, pageSize: 20 }),
-    listMovies({ favoritedBy: "nicolas", sort: "rating_desc", limit: 12, pageSize: 12 }),
-    listMovies({ favoritedBy: "ester", sort: "rating_desc", limit: 12, pageSize: 12 }),
-  ]);
-
-  const d = t;
-  const isPt = locale === "pt";
-
-  // Merge favorites from both profiles, dedupe by id, preserve order
-  const favMap = new Map<string, (typeof favN.items)[number]>();
-  for (const m of [...favN.items, ...favE.items]) favMap.set(m.id, m);
-  const favorites = { items: Array.from(favMap.values()).slice(0, 12) };
-
-  const spotlight = recent.items[0] ?? watchlist.items[0] ?? favorites.items[0] ?? null;
-
-  const heroBackdrop = tmdbBackdropUrl(spotlight?.backdropPath, "w1280");
-  const spotlightPoster = tmdbPosterUrl(spotlight?.posterPath, "w500");
-
-  const nicolasAvg = s.nicolas?.avgRating != null ? Number(s.nicolas.avgRating) : null;
-  const esterAvg = s.ester?.avgRating != null ? Number(s.ester.avgRating) : null;
-  const nicolasWatched = s.nicolas?.watchedCount ?? 0;
-  const esterWatched = s.ester?.watchedCount ?? 0;
-  const coupleAvg = s.avgRatingAll;
-  const totalHours = Math.floor((s.totalWatchMin ?? 0) / 60);
-
-  const greeting = d.dashboard.greeting;
-  const subtitle = d.dashboard.subtitle;
-
+function SectionHeader({
+  eyebrow,
+  title,
+  href,
+  linkLabel,
+}: {
+  eyebrow: string;
+  title: string;
+  href: string;
+  linkLabel: string;
+}) {
   return (
-    <div className="space-y-10 pb-6">
-      {/* Hero */}
-      <section className="relative overflow-hidden rounded-[28px] border border-white/10 bg-[#120d10]">
-        <div className="absolute inset-0">
-          {heroBackdrop ? (
-            <Image
-              src={heroBackdrop}
-              alt={spotlight?.title ?? "Backdrop"}
-              fill
-              priority
-              className="object-cover opacity-35"
-              sizes="100vw"
-            />
-          ) : (
-            <div className="h-full w-full bg-[radial-gradient(ellipse_at_top,_rgba(230,177,92,0.28),_transparent_55%),radial-gradient(ellipse_at_80%_20%,_rgba(242,166,196,0.18),_transparent_45%),linear-gradient(180deg,#1a1216,#0f0b0d)]" />
-          )}
-          <div className="absolute inset-0 bg-gradient-to-r from-[#0f0b0d] via-[#0f0b0d]/78 to-[#0f0b0d]/20" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0f0b0d] via-transparent to-[#0f0b0d]/30" />
-        </div>
-
-        <div className="relative grid gap-8 p-6 sm:p-8 lg:grid-cols-[1.3fr_0.7fr] lg:items-end lg:p-10">
-          <div className="max-w-2xl">
-            <p className="inline-flex items-center gap-2 rounded-full border border-[#e6b15c]/25 bg-[#e6b15c]/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#f3d6a5]">
-              <Sparkles size={12} />
-              RaulFlix
-            </p>
-            <h1 className="mt-4 font-display text-4xl font-semibold leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-6xl">
-              {greeting}
-            </h1>
-            <p className="mt-4 max-w-xl text-base leading-relaxed text-white/70 sm:text-lg">{subtitle}</p>
-
-            <div className="mt-7 flex flex-wrap items-center gap-3">
-              <Link
-                href="/movies/add"
-                className="btn-primary inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-semibold"
-              >
-                <Plus size={16} />
-                {d.nav.add}
-              </Link>
-              <Link
-                href="/movies"
-                className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-5 py-3 text-sm font-semibold text-white/90 backdrop-blur transition hover:bg-white/10"
-              >
-                {d.dashboard.seeAll}
-                <ArrowRight size={16} />
-              </Link>
-            </div>
-
-            <div className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/65">
-              <span className="inline-flex items-center gap-2">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#e6b15c]" />
-                <span className="font-semibold text-white/90">{s.totalMovies}</span>{" "}
-                {isPt ? "filmes no catálogo" : "movies in catalog"}
-              </span>
-              <span className="inline-flex items-center gap-2">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#f2a6c4]" />
-                <span className="font-semibold text-white/90">{s.watchlistCount}</span>{" "}
-                {isPt ? "na watchlist" : "on watchlist"}
-              </span>
-              <span className="inline-flex items-center gap-2">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#a7f3d0]" />
-                <span className="font-semibold text-white/90">{formatMinutes(s.totalWatchMin ?? 0)}</span>{" "}
-                {isPt ? "assistidos juntos" : "watched together"}
-              </span>
-            </div>
-          </div>
-
-          <div className="hidden lg:block">
-            {spotlight ? (
-              <Link
-                href={`/movies/${spotlight.id}`}
-                className="group ml-auto block w-full max-w-[280px] overflow-hidden rounded-2xl border border-white/10 bg-black/30 shadow-2xl shadow-black/40 backdrop-blur"
-              >
-                <div className="relative aspect-[2/3] w-full">
-                  {spotlightPoster ? (
-                    <Image
-                      src={spotlightPoster}
-                      alt={spotlight.title}
-                      fill
-                      className="object-cover transition duration-500 group-hover:scale-[1.03]"
-                      sizes="280px"
-                      priority
-                    />
-                  ) : (
-                    <div className="flex h-full w-full items-center justify-center bg-white/5 text-white/30">
-                      <Film size={40} />
-                    </div>
-                  )}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent" />
-                  <div className="absolute bottom-0 left-0 right-0 p-4">
-                    <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#f3d6a5]/90">
-                      {isPt ? "Em destaque" : "Spotlight"}
-                    </p>
-                    <p className="mt-1 font-display text-xl font-semibold leading-tight text-white line-clamp-2">
-                      {spotlight.title}
-                    </p>
-                    <span className="mt-2 inline-flex items-center gap-1 text-[11px] text-white/55 transition group-hover:text-[#e6b15c]">
-                      <Play size={10} className="fill-current" />
-                      {isPt ? "Ver detalhes" : "View details"}
-                    </span>
-                  </div>
-                </div>
-              </Link>
-            ) : null}
-          </div>
-        </div>
-      </section>
-
-      {/* Stats */}
-      <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <StatCard
-          icon={<Film size={18} />}
-          label={isPt ? "Filmes" : "Movies"}
-          value={s.totalMovies}
-          hint={isPt ? "no catálogo" : "in the catalog"}
-          accent="rgba(230,177,92,0.22)"
-        />
-        <StatCard
-          icon={<Clock size={18} />}
-          label={isPt ? "Horas juntos" : "Hours together"}
-          value={`${totalHours}h`}
-          hint={formatMinutes(s.totalWatchMin ?? 0)}
-          accent="rgba(242,166,196,0.18)"
-        />
-        <StatCard
-          icon={<Star size={18} />}
-          label={isPt ? "Média do casal" : "Couple average"}
-          value={coupleAvg != null ? formatRating(Number(coupleAvg)) : "—"}
-          hint={isPt ? "nota média geral" : "overall average rating"}
-          accent="rgba(167,243,208,0.14)"
-        />
-        <StatCard
-          icon={<Heart size={18} />}
-          label={isPt ? "Favoritos" : "Favorites"}
-          value={s.favoritesCount}
-          hint={isPt ? "marcados com carinho" : "marked with love"}
-          accent="rgba(251,113,133,0.18)"
-        />
-      </section>
-
-      {/* Per-profile summary */}
-      <section className="grid gap-4 md:grid-cols-2">
-        <ProfileMiniCard
-          name="Nicolas"
-          color="#e6b15c"
-          avg={nicolasAvg}
-          watched={nicolasWatched}
-          watchedLabel={isPt ? "assistidos" : "watched"}
-          avgLabel={isPt ? "média" : "avg"}
-          href="/movies?profile=nicolas"
-        />
-        <ProfileMiniCard
-          name="Ester"
-          color="#f2a6c4"
-          avg={esterAvg}
-          watched={esterWatched}
-          watchedLabel={isPt ? "assistidos" : "watched"}
-          avgLabel={isPt ? "média" : "avg"}
-          href="/movies?profile=ester"
-        />
-      </section>
-
-      {/* Discover */}
-      <DiscoverStrip locale={locale} sourceTmdbId={spotlight?.tmdbId} />
-
-      {/* Watchlist */}
-      <Section
-        title={d.nav.watchlist}
-        subtitle={isPt ? "O que a gente quer ver em seguida." : "What we want to watch next."}
-        href="/movies?status=WATCHLIST"
-        actionLabel={d.dashboard.seeAll}
+    <div className="flex items-end justify-between gap-4">
+      <div>
+        <p className="eyebrow text-[#8A827A]">{eyebrow}</p>
+        <h2 className="mt-2 font-display text-2xl font-semibold tracking-tight text-[#F5F1EB] sm:text-3xl">
+          {title}
+        </h2>
+      </div>
+      <Link
+        href={href}
+        className="group inline-flex shrink-0 items-center gap-1.5 text-sm font-medium text-[#A8A096] transition hover:text-[#F5F1EB]"
       >
-        {watchlist.items.length === 0 ? (
-          <EmptyState
-            title={d.dashboard.emptyWatchlistTitle}
-            description={d.dashboard.emptyWatchlistDesc}
-            action={
-              <Link href="/movies/add" className="btn-primary inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold">
-                <Plus size={14} />
-                {d.nav.add}
-              </Link>
-            }
-          />
-        ) : (
-          <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
-            {watchlist.items.map((m) => (
-              <MovieCard key={m.id} movie={m} locale={locale} />
-            ))}
-          </div>
-        )}
-      </Section>
-
-      {/* Recent watched */}
-      <Section
-        title={d.dashboard.recentlyWatched}
-        subtitle={isPt ? "Últimos filmes que vocês registraram." : "The latest movies you logged."}
-        href="/movies?status=WATCHED&sort=recent"
-        actionLabel={d.dashboard.seeAll}
-      >
-        {recent.items.length === 0 ? (
-          <EmptyState
-            title={isPt ? "Nenhum filme assistido ainda" : "No watched movies yet"}
-            description={d.dashboard.noMoviesDesc}
-            action={
-              <Link href="/movies/add" className="btn-primary inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold">
-                <Plus size={14} />
-                {d.nav.add}
-              </Link>
-            }
-          />
-        ) : (
-          <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
-            {recent.items.slice(0, 6).map((m) => (
-              <MovieCard key={m.id} movie={m} locale={locale} />
-            ))}
-          </div>
-        )}
-      </Section>
-
-      {/* Favorites */}
-      <Section
-        title={isPt ? "Favoritos" : "Favorites"}
-        subtitle={isPt ? "Aqueles que moram no coração." : "The ones that live in your hearts."}
-        href="/movies?sort=rating_desc"
-        actionLabel={d.dashboard.seeAll}
-      >
-        {favorites.items.length === 0 ? (
-          <EmptyState
-            title={isPt ? "Nenhum favorito por enquanto" : "No favorites yet"}
-            description={isPt ? "Marque filmes como favorito no perfil de cada um." : "Mark movies as favorites from each profile."}
-            action={
-              <Link href="/movies" className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-sm font-semibold text-white/90 hover:bg-white/10">
-                {d.dashboard.seeAll}
-                <ArrowRight size={14} />
-              </Link>
-            }
-          />
-        ) : (
-          <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
-            {favorites.items.map((m) => (
-              <MovieCard key={m.id} movie={m} locale={locale} />
-            ))}
-          </div>
-        )}
-      </Section>
+        <span className="hidden sm:inline">{linkLabel}</span>
+        <span className="sm:hidden">{linkLabel}</span>
+        <ArrowRight size={15} className="transition-transform group-hover:translate-x-0.5" />
+      </Link>
     </div>
   );
 }
@@ -350,7 +326,7 @@ function ProfileMiniCard({
 }: {
   name: string;
   color: string;
-  avg: number | null;
+  avg: string;
   watched: number;
   watchedLabel: string;
   avgLabel: string;
@@ -359,81 +335,44 @@ function ProfileMiniCard({
   return (
     <Link
       href={href}
-      className="card group relative flex items-center gap-4 overflow-hidden p-5 transition hover:border-white/15"
+      className="panel group flex items-center gap-4 p-5 transition hover:bg-white/[0.04]"
     >
       <div
-        className="pointer-events-none absolute -left-6 -top-10 h-28 w-28 rounded-full blur-2xl transition group-hover:scale-110"
-        style={{ background: `${color}33` }}
-      />
-      <div
-        className="relative flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full font-display text-lg font-semibold text-[#0f0b0d]"
-        style={{ background: `linear-gradient(135deg, ${color}, ${color}cc)` }}
+        className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full font-display text-xl font-semibold"
+        style={{ backgroundColor: `${color}18`, color, boxShadow: `inset 0 0 0 1px ${color}30` }}
       >
-        {name.charAt(0)}
+        {name[0]}
       </div>
-      <div className="relative min-w-0 flex-1">
-        <p className="font-display text-xl font-semibold text-white">{name}</p>
-        <p className="mt-0.5 text-sm text-white/55">
-          <span className="text-white/80">{watched}</span> {watchedLabel}
-          <span className="mx-2 text-white/25">·</span>
-          <span className="text-white/80">{avg != null ? formatRating(avg) : "—"}</span> {avgLabel}
+      <div className="min-w-0 flex-1">
+        <p className="font-display text-xl font-semibold text-[#F5F1EB]">{name}</p>
+        <p className="mt-1 text-sm text-[#8A827A]">
+          <span style={{ color }}>{avg}</span> {avgLabel} <span className="mx-1.5 text-white/20">·</span> {watched} {watchedLabel}
         </p>
       </div>
-      <ArrowRight size={16} className="relative text-white/25 transition group-hover:translate-x-0.5 group-hover:text-white/60" />
+      <ArrowRight size={18} className="shrink-0 text-[#6E6760] transition-transform group-hover:translate-x-1 group-hover:text-[#C9A84C]" />
     </Link>
   );
 }
 
-function Section({
-  title,
-  subtitle,
-  href,
-  actionLabel,
-  children,
-}: {
-  title: string;
-  subtitle: string;
-  href: string;
-  actionLabel: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <section className="space-y-5">
-      <div className="flex items-end justify-between gap-4">
-        <div>
-          <h2 className="font-display text-2xl font-semibold tracking-tight text-white sm:text-3xl">{title}</h2>
-          <p className="mt-1 text-sm text-white/50">{subtitle}</p>
-        </div>
-        <Link
-          href={href}
-          className="group inline-flex flex-shrink-0 items-center gap-1.5 text-sm font-medium text-[#e6b15c] transition hover:text-[#f3d6a5]"
-        >
-          {actionLabel}
-          <ArrowRight size={14} className="transition group-hover:translate-x-0.5" />
-        </Link>
-      </div>
-      {children}
-    </section>
-  );
-}
-
-function EmptyState({
+function EmptyInline({
+  icon,
   title,
   description,
   action,
 }: {
+  icon: React.ReactNode;
   title: string;
   description: string;
   action: React.ReactNode;
 }) {
   return (
-    <div className="card flex flex-col items-center justify-center px-6 py-12 text-center">
-      <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl border border-white/10 bg-white/[0.03] text-white/40">
-        <Film size={26} />
+    <div className="panel flex flex-col items-start gap-2 p-6 sm:p-8">
+      <div className="mb-2 flex h-11 w-11 items-center justify-center rounded-xl bg-white/[0.04] text-[#8A827A]">
+        {icon}
       </div>
-      <p className="font-display text-xl font-semibold text-white/90">{title}</p>
-      <p className="mt-2 max-w-sm text-sm leading-relaxed text-white/50">{description}</p>
-      <div className="mt-5">{action}</div>
+      <p className="font-display text-xl font-semibold text-[#F5F1EB]">{title}</p>
+      <p className="max-w-md text-sm leading-relaxed text-[#A8A096]">{description}</p>
+      <div className="mt-3">{action}</div>
     </div>
   );
 }

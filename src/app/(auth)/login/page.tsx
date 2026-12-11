@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { redirect } from "next/navigation";
 import { cookies } from "next/headers";
 import { getI18n } from "@/lib/locale";
@@ -14,7 +15,6 @@ export default async function LoginPage() {
   if (session) redirect("/");
 
   const { dict } = await getI18n();
-  const t = dict.login;
 
   return (
     <main className="min-h-screen bg-[#0a0d12] text-[#f3f1ec] flex flex-col lg:flex-row">
@@ -23,9 +23,23 @@ export default async function LoginPage() {
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_70%_60%_at_30%_30%,rgba(232,180,74,0.16),transparent_60%),radial-gradient(ellipse_50%_50%_at_75%_70%,rgba(180,120,50,0.10),transparent_60%),linear-gradient(180deg,#14110d_0%,#0a0d12_100%)]" />
         {/* Decorative film frames */}
         <div className="absolute inset-0 p-10 xl:p-14 flex flex-col justify-between">
-          <div className="flex items-center gap-3 text-[#c9a86a]/70">
-            <span className="inline-block w-8 h-px bg-[#c9a86a]/50" />
-            <span className="text-[11px] font-semibold tracking-[0.28em] uppercase">Arquivo pessoal</span>
+          <div className="flex items-center gap-3">
+            <Image
+              src="/logo.png"
+              alt="RaulFlix"
+              width={88}
+              height={88}
+              className="h-[88px] w-[88px] object-contain"
+              priority
+            />
+            <div className="min-w-0">
+              <p className="font-display text-[24px] leading-none tracking-tight text-[#f5f1ea]">
+                Raul<span className="text-[#e8b44a]">Flix</span>
+              </p>
+              <p className="mt-1 text-[10px] font-semibold tracking-[0.24em] uppercase text-[#c9a86a]/70">
+                Arquivo pessoal
+              </p>
+            </div>
           </div>
 
           <div className="max-w-xl">
@@ -63,23 +77,18 @@ export default async function LoginPage() {
       <div className="flex-1 flex items-center justify-center px-6 py-12 sm:px-10 relative">
         <div className="absolute top-0 left-0 right-0 h-48 bg-[radial-gradient(ellipse_60%_80%_at_50%_0%,rgba(232,180,74,0.08),transparent_70%)] lg:hidden pointer-events-none" />
         <LoginForm
+          redirectTo="/"
           dict={{
-            title: t.title,
-            subtitle: t.subtitle,
-            passwordLabel: t.passwordLabel,
-            passwordPlaceholder: t.passwordPlaceholder,
-            loginWithPassword: t.loginWithPassword,
-            loggingIn: t.loggingIn,
-            or: t.or,
-            loginWithPasskey: t.loginWithPasskey,
-            verifying: t.verifying,
-            genericError: t.genericError,
-            passkeyError: t.passkeyError,
-            noPasskeyYet: t.noPasskeyYet,
-            welcomeBack: t.welcomeBack,
-            appName: dict.common.appName,
-            tagline: t.tagline,
-            secureArea: t.secureArea,
+            password: dict.auth.password,
+            passwordPlaceholder: dict.auth.passwordPlaceholder,
+            login: dict.auth.login,
+            or: dict.auth.or,
+            loginWithPasskey: dict.auth.loginWithPasskey,
+            passkeyHint: dict.auth.secureArea,
+            invalidPassword: dict.auth.invalid,
+            genericError: dict.auth.loginError,
+            httpsRequired: dict.auth.httpsRequired,
+            domainRequired: dict.settings.passkeyDomainRequired,
           }}
         />
       </div>

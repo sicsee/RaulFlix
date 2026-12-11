@@ -94,10 +94,10 @@ export function AppShell({
             <Image
               src="/logo.png"
               alt="RaulFlix"
-              width={40}
-              height={40}
+              width={88}
+              height={88}
               priority
-              className="h-10 w-10 rounded-xl object-cover ring-1 ring-white/10 shadow-[0_8px_24px_rgba(0,0,0,0.35)]"
+              className="h-[88px] w-[88px] object-contain"
             />
             <div className="leading-none">
               <span className="block font-display text-[22px] tracking-tight text-[var(--text)]">
@@ -184,7 +184,7 @@ export function AppShell({
             <button
               onClick={handleLogout}
               disabled={loggingOut}
-              className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[var(--muted)] transition-colors hover:bg-white/[0.06] hover:text-[var(--text)] disabled:opacity-50"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-xl text-[var(--muted)] transition-colors hover:bg-white/[0.06] hover:text-[var(--text)] disabled:opacity-50"
               title={dict.nav.logout}
               aria-label={dict.nav.logout}
             >
@@ -201,10 +201,10 @@ export function AppShell({
             <Image
               src="/logo.png"
               alt="RaulFlix"
-              width={36}
-              height={36}
+              width={64}
+              height={64}
               priority
-              className="h-9 w-9 rounded-xl object-cover ring-1 ring-white/10 shadow-[0_6px_18px_rgba(0,0,0,0.35)]"
+              className="h-16 w-16 object-contain"
             />
             <span className="font-display text-[20px] tracking-tight text-[var(--text)]">
               Raul<span className="text-[var(--accent)]">Flix</span>
@@ -214,14 +214,14 @@ export function AppShell({
           <div className="flex items-center gap-1.5">
             <Link
               href="/movies"
-              className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-[var(--muted)] hover:text-[var(--text)] hover:bg-white/[0.05]"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-xl text-[var(--muted)] hover:text-[var(--text)] hover:bg-white/[0.05]"
               aria-label={dict.nav.movies}
             >
               <Search size={18} />
             </Link>
             <button
               onClick={() => setMobileOpen((v) => !v)}
-              className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-[var(--muted)] hover:text-[var(--text)] hover:bg-white/[0.05]"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-xl text-[var(--muted)] hover:text-[var(--text)] hover:bg-white/[0.05]"
               aria-label="Menu"
               aria-expanded={mobileOpen}
             >
@@ -249,7 +249,7 @@ export function AppShell({
               </div>
               <button
                 onClick={() => setMobileOpen(false)}
-                className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-[var(--muted)] hover:text-[var(--text)] hover:bg-white/[0.05]"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-xl text-[var(--muted)] hover:text-[var(--text)] hover:bg-white/[0.05]"
                 aria-label="Fechar"
               >
                 <X size={20} />
@@ -337,7 +337,7 @@ export function AppShell({
                   className="flex flex-col items-center gap-1 -mt-5"
                   aria-label={item.label}
                 >
-                  <span className="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-[linear-gradient(135deg,#e8be68,#c9852a)] text-[#140f07] shadow-[0_10px_28px_rgba(226,180,90,0.32)] ring-4 ring-[#0a0c11]">
+                  <span className="inline-flex h-14 w-14 items-center justify-center rounded-xl bg-[linear-gradient(135deg,#e8be68,#c9852a)] text-[#140f07] shadow-[0_10px_28px_rgba(226,180,90,0.32)] ring-4 ring-[#0a0c11]">
                     <Plus size={24} strokeWidth={2} />
                   </span>
                   <span className="text-[10px] font-medium text-[var(--muted)]">{item.label}</span>
