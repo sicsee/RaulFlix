@@ -19,5 +19,5 @@ export function CardContent({ className, ...props }: React.HTMLAttributes<HTMLDi
   return <div className={cn("p-5 sm:p-6", className)} {...props} />;
 }
 export function CardTitle({ className, ...props }: React.HTMLAttributes<HTMLHeadingElement>) {
-  return <h3 className={cn("text-lg font-semibold tracking-[-0.02em] text-[#f3f1ec] font-[family-name:var(--font-sora)]", className)} {...props} />;
+  return <h3 className={cn("text-lg font-semibold tracking-[-0.02em] text-[#f3f1ec] font-[family-name:var(--font-display)]", className)} {...props} />;
 }
