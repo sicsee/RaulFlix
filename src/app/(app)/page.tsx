@@ -24,7 +24,7 @@ export default async function DashboardPage() {
   ]);
 
   const featured = recentResult.items[0] ?? topRatedResult.items[0] ?? null;
-  const recent = recentResult.items.filter((m) => m.id !== featured?.id).slice(0, 8);
+  const recent = recentResult.items.slice(0, 8);
   const watchlist = watchlistResult.items.slice(0, 8);
   const topRated = topRatedResult.items.filter((m) => m.id !== featured?.id).slice(0, 8);
 
@@ -137,7 +137,7 @@ export default async function DashboardPage() {
         <SectionHeader
           eyebrow={isPt ? "Últimos registros" : "Latest entries"}
           title={isPt ? "Adicionados recentemente" : "Recently added"}
-          href="/movies?sort=added_desc"
+          href="/movies?sort=recent"
           linkLabel={d.common.seeAll}
         />
         {recent.length > 0 ? (
