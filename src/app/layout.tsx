@@ -1,8 +1,28 @@
 import type { Metadata, Viewport } from "next";
+import localFont from "next/font/local";
 import "./globals.css";
 import { getLocale } from "@/lib/locale";
 import { getDictionary } from "@/lib/i18n";
 import { ToastProvider } from "@/components/toast-provider";
+
+const poppins = localFont({
+  src: [
+    { path: "../../public/fonts/poppins-400-latin.woff2", weight: "400" },
+    { path: "../../public/fonts/poppins-500-latin.woff2", weight: "500" },
+    { path: "../../public/fonts/poppins-600-latin.woff2", weight: "600" },
+    { path: "../../public/fonts/poppins-700-latin.woff2", weight: "700" },
+    { path: "../../public/fonts/poppins-800-latin.woff2", weight: "800" },
+  ],
+  variable: "--font-poppins",
+  display: "swap",
+});
+
+const montserrat = localFont({
+  src: "../../public/fonts/montserrat-500-700-latin.woff2",
+  weight: "500 700",
+  variable: "--font-montserrat",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   title: {
@@ -34,7 +54,7 @@ export default async function RootLayout({
   const locale = await getLocale();
   const dict = getDictionary(locale);
   return (
-    <html lang={locale}>
+    <html lang={locale} className={`${poppins.variable} ${montserrat.variable}`}>
       <body className="min-h-screen bg-[#0a0d12] text-[#f3f1ec] antialiased">
         <ToastProvider>{children}</ToastProvider>
       </body>

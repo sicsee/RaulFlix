@@ -43,14 +43,14 @@
   --radius: 14px;
   --button-radius: 12px;
 
-  --font-sans: "Avenir Next", Avenir, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  --font-display: "Bodoni MT", Didot, "Iowan Old Style", Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-poppins), "Avenir Next", Avenir, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-display: var(--font-montserrat), var(--font-poppins), "Avenir Next", sans-serif;
 }
 
 @theme inline {
   --color-background: var(--bg);
   --color-foreground: var(--foreground);
-  --font-sans: "Avenir Next", Avenir, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-sans: var(--font-poppins), "Avenir Next", Avenir, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 }
 
 * { box-sizing: border-box; }
