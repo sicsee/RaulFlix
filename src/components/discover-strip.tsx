@@ -8,7 +8,6 @@ import {
   Film,
   Flame,
   Loader2,
-  Plus,
   Sparkles,
   Star,
   TrendingUp,
@@ -34,7 +33,6 @@ type Labels = {
   trending: string;
   popular: string;
   topRated: string;
-  add: string;
   empty: string;
   error: string;
   source: string;
@@ -48,7 +46,6 @@ const LABELS: Record<string, Labels> = {
     trending: "Em alta",
     popular: "Populares",
     topRated: "Aclamados",
-    add: "Adicionar",
     empty: "Nenhuma sugestão por aqui agora.",
     error: "Não foi possível carregar as sugestões agora.",
     source: "TMDB",
@@ -60,7 +57,6 @@ const LABELS: Record<string, Labels> = {
     trending: "Trending",
     popular: "Popular",
     topRated: "Acclaimed",
-    add: "Add",
     empty: "No suggestions here right now.",
     error: "Could not load suggestions right now.",
     source: "TMDB",
@@ -262,16 +258,6 @@ export function DiscoverStrip({ locale }: { locale: string }) {
                     </div>
                   ) : null}
 
-                  <div className="absolute right-2 top-2 inline-flex h-8 w-8 items-center justify-center rounded-full bg-black/55 text-white/90 ring-1 ring-white/10 backdrop-blur-sm transition-all duration-200 opacity-100 sm:opacity-0 sm:translate-y-1 sm:group-hover:translate-y-0 sm:group-hover:opacity-100 sm:group-focus-visible:translate-y-0 sm:group-focus-visible:opacity-100">
-                    <Plus className="h-4 w-4" aria-hidden="true" />
-                    <span className="sr-only">{t.add}</span>
-                  </div>
-
-                  <div className="pointer-events-none absolute inset-x-0 bottom-0 flex translate-y-1 items-center justify-between gap-2 p-2.5 opacity-0 transition-all duration-300 sm:group-hover:translate-y-0 sm:group-hover:opacity-100 sm:group-focus-visible:translate-y-0 sm:group-focus-visible:opacity-100">
-                    <span className="inline-flex items-center gap-1 rounded-full bg-black/45 px-2 py-1 text-[10px] font-medium text-white/85 ring-1 ring-white/10 backdrop-blur-sm">
-                      {t.add}
-                    </span>
-                  </div>
                 </div>
 
                 <div className="mt-2.5 px-0.5">
