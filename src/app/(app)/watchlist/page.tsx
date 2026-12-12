@@ -77,25 +77,25 @@ export default async function WatchlistPage({ searchParams }: Props) {
         </div>
       </header>
 
-      <div className="flex items-start gap-3">
-      <Link
-        href="/add?status=WATCHLIST"
-        className="btn-primary inline-flex min-h-12 shrink-0 items-center justify-center gap-2 px-4 text-sm"
-      >
-        <Plus size={16} />
-        <span>{dict.nav.addMovie}</span>
-      </Link>
-      <MoviesFilters
-        locale={locale}
-        genres={genres}
-        basePath="/watchlist"
-        initial={{
-          q: spStr(sp.q) || "",
-          genre: spStr(sp.genre) || "",
-          year: spStr(sp.year) || "",
-          sort,
-        }}
-      />
+      <div className="flex items-start justify-between gap-3">
+        <Link
+          href="/add?status=WATCHLIST"
+          className="btn-primary inline-flex h-12 shrink-0 items-center justify-center gap-2 px-4 text-sm"
+        >
+          <Plus size={16} />
+          <span>{dict.nav.addMovie}</span>
+        </Link>
+        <MoviesFilters
+          locale={locale}
+          genres={genres}
+          basePath="/watchlist"
+          initial={{
+            q: spStr(sp.q) || "",
+            genre: spStr(sp.genre) || "",
+            year: spStr(sp.year) || "",
+            sort,
+          }}
+        />
       </div>
 
       {movies.length === 0 ? (

@@ -13,7 +13,6 @@ export async function listProfiles() {
 }
 
 export async function getProfileAssetFlags(slug?: string) {
-  await ensureDefaultProfiles();
   const rows = slug
     ? await prisma.$queryRaw<Array<{ slug: string; hasAvatar: boolean; hasBanner: boolean }>>`
         SELECT "slug", "avatarData" IS NOT NULL AS "hasAvatar", "bannerData" IS NOT NULL AS "hasBanner"

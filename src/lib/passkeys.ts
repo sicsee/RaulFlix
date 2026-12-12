@@ -78,7 +78,7 @@ async function setChallenge(payload: ChallengePayload) {
   const sig = await sign(body);
   const value = `${body}.${sig}`;
   const h = await headers();
-  const proto = h.get("x-forwarded-proto") ?? (h.get("origin")?.startsWith("https://") ? "https" : "http");
+  const proto = h.get("x-forwarded-proto")?.split(",")[0]?.trim() ?? (h.get("origin")?.startsWith("https://") ? "https" : "http");
   const store = await cookies();
   store.set(CHALLENGE_COOKIE, value, {
     httpOnly: true,
@@ -116,10 +116,10 @@ async function getRpConfig() {
   const h = await headers();
   const hostHeader = (h.get("x-forwarded-host") ?? h.get("host") ?? "localhost:3000").split(",")[0]!.trim();
 
-  // WebAuthn is bound to an origin + RP ID. Deriving them from the request Host
-  // breaks on mobile/LAN (IP addresses are not valid RP IDs) and behind proxies,
-  // so an explicit HTTPS origin is preferred.
-  const configured = process.env.WEBAUTHN_ORIGIN?.trim() || process.env.APP_URL?.trim();
+  // Prefer an explicit production origin when configured. Otherwise derive the
+  // origin from the forwarded request host so Vercel production domains work
+  // even when APP_URL still contains the local development URL.
+  const configured = process.env.WEBAUTHN_ORIGIN?.trim();
   let origin: string;
   let rpID: string;
 
@@ -133,8 +133,7 @@ async function getRpConfig() {
     origin = url.origin;
     rpID = process.env.WEBAUTHN_RP_ID?.trim() || url.hostname;
 
-    // Accessing by LAN IP while APP_URL points elsewhere (usually localhost)
-    // produces options the browser will reject with an opaque SecurityError.
+    // WebAuthn cannot use an IP address as the relying-party ID.
     if (isIpAddress(hostHeader.split(":")[0]!)) throw new Error("PASSKEY_REQUIRES_DOMAIN");
   } else {
     const originHeader = h.get("origin");

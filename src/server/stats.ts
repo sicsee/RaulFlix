@@ -116,9 +116,8 @@ export type DashboardStats = {
 };
 
 export async function getDashboardStats(): Promise<DashboardStats> {
-  const profiles = await ensureDefaultProfiles();
-
-  const [totalMovies, watchlistCount, favoritesCount, avgAgg, runtimeAgg, profileEntries] = await Promise.all([
+  const profilesPromise = ensureDefaultProfiles();
+  const totalsPromise = Promise.all([
     prisma.movie.count({ where: { entries: { some: { status: "WATCHED" } } } }),
     prisma.movie.count({ where: { entries: { some: { status: "WATCHLIST" } } } }),
     prisma.movie.count({ where: { entries: { some: { isFavorite: true } } } }),
@@ -130,6 +129,8 @@ export async function getDashboardStats(): Promise<DashboardStats> {
       where: { entries: { some: { status: "WATCHED" } }, runtime: { not: null } },
       _sum: { runtime: true },
     }),
+  ]);
+  const profileEntriesPromise = profilesPromise.then((profiles) =>
     Promise.all(
       profiles
         .filter((p): p is typeof p & { slug: "nicolas" | "ester" } => p.slug === "nicolas" || p.slug === "ester")
@@ -151,6 +152,10 @@ export async function getDashboardStats(): Promise<DashboardStats> {
           } satisfies DashboardProfileSummary;
         }),
     ),
+  );
+  const [[totalMovies, watchlistCount, favoritesCount, avgAgg, runtimeAgg], profileEntries] = await Promise.all([
+    totalsPromise,
+    profileEntriesPromise,
   ]);
 
   const nicolas = profileEntries.find((p) => p.slug === "nicolas") ?? null;

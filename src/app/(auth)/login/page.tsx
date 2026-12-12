@@ -5,7 +5,7 @@ import { getI18n } from "@/lib/locale";
 import { verifySessionToken } from "@/lib/auth";
 import { SESSION_COOKIE } from "@/lib/constants";
 import { LoginForm } from "@/components/login-form";
-import { getMovieDetails, tmdbPoster } from "@/lib/tmdb";
+import { LoginPosters } from "@/components/login-posters";
 
 export const metadata = { title: "Login" };
 
@@ -16,16 +16,6 @@ export default async function LoginPage() {
   if (session) redirect("/");
 
   const { dict, locale } = await getI18n();
-  const posterMovies = await Promise.all(
-    [122906, 378064, 38757].map(async (id) => {
-      try {
-        return await getMovieDetails(id, locale === "en" ? "en-US" : "pt-BR");
-      } catch {
-        return null;
-      }
-    }),
-  );
-
   return (
     <main className="min-h-screen bg-[#0a0d12] text-[#f3f1ec] flex flex-col lg:flex-row">
       {/* Poster / atmosphere panel */}
@@ -64,20 +54,7 @@ export default async function LoginPage() {
           </div>
 
           <div className="flex items-end gap-5">
-            <div className="flex items-end gap-5">
-              {posterMovies.map((movie, index) => {
-                const poster = tmdbPoster(movie?.poster_path, "w500");
-                const title = ["Questão de Tempo", "A Voz do Silêncio", "Enrolados"][index];
-                return (
-                  <div key={title} className={`relative aspect-[2/3] w-[108px] overflow-hidden rounded-lg border border-white/10 bg-[#201b15] shadow-[0_16px_42px_rgba(0,0,0,0.38)] lg:w-[120px] xl:w-[175px] 2xl:w-[230px] ${index % 2 === 0 ? "-rotate-2" : "rotate-2 translate-y-2"}`}>
-                    {poster ? <Image src={poster} alt={`Pôster de ${title}`} fill sizes="(min-width: 1536px) 230px, (min-width: 1280px) 175px, (min-width: 1024px) 120px, 108px" className="object-cover" /> : null}
-                    <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/35 to-transparent px-3 pb-3 pt-12">
-                      <span className="text-sm font-medium text-white">{title}</span>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
+            <LoginPosters />
           </div>
         </div>
       </div>

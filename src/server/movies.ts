@@ -188,7 +188,6 @@ export type ListMoviesResult = {
 };
 
 export async function listMovies(opts: ListOptions = {}): Promise<ListMoviesResult> {
-  await ensureDefaultProfiles();
   const where = buildWhere(opts);
   const orderBy = buildOrderBy(opts.sort);
   const pageSize = Math.max(1, Math.min(opts.pageSize ?? opts.limit ?? 24, 100));
@@ -563,7 +562,6 @@ export async function setMovieTags(movieId: string, tagNamesOrIds: string[]) {
 }
 
 export async function listDistinctGenres(): Promise<string[]> {
-  await ensureDefaultProfiles();
   const rows = await prisma.genre.findMany({
     where: { movies: { some: {} } },
     orderBy: { name: "asc" },

@@ -51,7 +51,6 @@ export function MoviesFilters({ locale, basePath, genres, showWatchedBy = false,
     sortWatched: isPt ? "Assistidos recentemente" : "Recently watched",
     clear: isPt ? "Limpar filtros" : "Clear filters",
     filters: isPt ? "Filtros" : "Filters",
-    openFilters: isPt ? "Filtros" : "Filters",
     closeFilters: isPt ? "Ocultar filtros" : "Hide filters",
   };
 
@@ -83,18 +82,18 @@ export function MoviesFilters({ locale, basePath, genres, showWatchedBy = false,
   );
 
   return (
-    <div className="panel min-w-0 flex-1 p-3 sm:p-4">
-      <div className="flex items-center justify-between gap-3">
+    <div className={`panel min-w-0 flex-1 p-0 ${filtersOpen ? "" : "h-12"}`}>
+      <div className={`flex ${filtersOpen ? "min-h-12" : "h-full"} items-center justify-between gap-3 px-2`}>
         <div className="flex items-center gap-2">
           <button
             type="button"
             onClick={() => setFiltersOpen((open) => !open)}
             aria-expanded={filtersOpen}
             aria-controls="movies-filter-options"
-            className="inline-flex min-h-10 items-center gap-2 rounded-xl px-3 text-sm font-medium text-white/75 transition hover:bg-white/[0.05] hover:text-white"
+            className="inline-flex h-full items-center gap-2 rounded-xl px-3 text-sm font-medium text-white/75 transition hover:bg-white/[0.05] hover:text-white"
           >
             <SlidersHorizontal size={15} className="text-[#d7a85b]" />
-            <span>{filtersOpen ? labels.closeFilters : labels.openFilters}</span>
+            <span>{filtersOpen ? labels.closeFilters : labels.filters}</span>
             <ChevronDown size={14} className={`transition-transform ${filtersOpen ? "rotate-180" : ""}`} />
           </button>
           {pending && <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#d7a85b]" />}
@@ -103,7 +102,7 @@ export function MoviesFilters({ locale, basePath, genres, showWatchedBy = false,
           <button
             type="button"
             onClick={clearAll}
-            className="inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs text-white/45 transition hover:bg-white/[0.05] hover:text-white"
+            className="inline-flex h-9 items-center gap-1.5 rounded-xl px-3 text-xs text-white/45 transition hover:bg-white/[0.05] hover:text-white"
           >
             <X size={13} />
             {labels.clear}
@@ -113,7 +112,7 @@ export function MoviesFilters({ locale, basePath, genres, showWatchedBy = false,
 
       <div
         id="movies-filter-options"
-        className={`gap-3 ${filtersOpen ? "mt-4 grid" : "hidden"} ${
+        className={`gap-3 px-3 pb-3 ${filtersOpen ? "mt-1 grid" : "hidden"} ${
           showWatchedBy
             ? "md:grid-cols-2 xl:grid-cols-[minmax(0,1.5fr)_repeat(4,minmax(0,1fr))]"
             : "md:grid-cols-2 xl:grid-cols-[minmax(0,1.5fr)_repeat(3,minmax(0,1fr))]"
