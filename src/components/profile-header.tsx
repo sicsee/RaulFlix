@@ -138,7 +138,7 @@ export function ProfileHeader({
     <>
       <section className="panel relative isolate overflow-hidden rounded-3xl">
         <div className="relative h-32 overflow-hidden bg-[radial-gradient(ellipse_at_top_right,rgba(230,177,92,0.3),transparent_60%),linear-gradient(135deg,#1b1a19,#101114)] sm:h-48">
-          {shownBanner ? <Image src={shownBanner} alt="" fill unoptimized className="object-cover" sizes="100vw" /> : null}
+          {shownBanner ? <Image src={shownBanner} alt="" fill unoptimized className="object-contain" sizes="100vw" /> : null}
           <div className="absolute inset-0 bg-gradient-to-t from-[#101114] via-black/10 to-black/10" />
         </div>
         <div className="relative -mt-12 flex flex-col gap-4 px-5 pb-5 sm:-mt-14 sm:flex-row sm:items-end sm:justify-between sm:px-8 sm:pb-7">
