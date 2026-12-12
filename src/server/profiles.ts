@@ -12,6 +12,26 @@ export async function listProfiles() {
   return prisma.profile.findMany({ orderBy: { slug: "asc" } });
 }
 
+export async function getDashboardProfiles() {
+  const [profiles, flags] = await Promise.all([
+    prisma.profile.findMany({
+      orderBy: { slug: "asc" },
+      select: { slug: true, displayName: true, themeColor: true, avatarUrl: true, bio: true, updatedAt: true },
+    }),
+    getProfileAssetFlags(),
+  ]);
+
+  return profiles.map((profile) => ({
+    slug: profile.slug,
+    name: profile.displayName,
+    color: profile.themeColor,
+    bio: profile.bio,
+    avatarUrl: flags.get(profile.slug)?.hasAvatar
+      ? `/api/profiles/${profile.slug}/image?asset=avatar&v=${profile.updatedAt.getTime()}`
+      : profile.avatarUrl,
+  }));
+}
+
 export async function getProfileAssetFlags(slug?: string) {
   const rows = slug
     ? await prisma.$queryRaw<Array<{ slug: string; hasAvatar: boolean; hasBanner: boolean }>>`

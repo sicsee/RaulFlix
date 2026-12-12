@@ -75,7 +75,7 @@ export default async function MoviesPage({
       <div className="flex items-start justify-between gap-3">
         <Link
           href="/add"
-          className="inline-flex h-12 shrink-0 items-center gap-2 rounded-xl bg-[#e6b15c] px-4 text-sm font-semibold text-[#120f0a] shadow-[0_8px_24px_rgba(230,177,92,0.18)] transition hover:bg-[#f0c06f]"
+          className="inline-flex h-11 shrink-0 items-center gap-2 rounded-xl bg-[#e6b15c] px-3.5 text-sm font-semibold text-[#120f0a] shadow-[0_8px_24px_rgba(230,177,92,0.18)] transition hover:bg-[#f0c06f]"
         >
           <Plus size={16} />
           {t.nav.addMovie}

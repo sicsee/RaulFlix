@@ -6,22 +6,24 @@ import { getDashboardStats } from "@/server/stats";
 import { listMovies } from "@/server/movies";
 import { MovieCard } from "@/components/movie-card";
 import { DiscoverStrip } from "@/components/discover-strip";
+import { ProfileAvatar } from "@/components/profile-avatar";
 import { tmdbBackdropUrl, tmdbPosterUrl } from "@/lib/tmdb-image";
 import { formatRating } from "@/lib/utils";
+import { getDashboardProfiles } from "@/server/profiles";
 
 export const metadata = { title: "Home" };
 export const dynamic = "force-dynamic";
 
 export default async function DashboardPage() {
-  const { locale, dict: d } = await getI18n();
-  const isPt = locale === "pt";
-
-  const [stats, recentResult, watchlistResult, topRatedResult] = await Promise.all([
+  const [{ locale, dict: d }, stats, recentResult, watchlistResult, topRatedResult, profiles] = await Promise.all([
+    getI18n(),
     getDashboardStats(),
     listMovies({ status: "WATCHED", sort: "recent", limit: 10 }),
     listMovies({ status: "WATCHLIST", sort: "recent", limit: 10 }),
     listMovies({ watchedByBoth: true, status: "WATCHED", sort: "rating_desc", limit: 10 }),
+    getDashboardProfiles(),
   ]);
+  const isPt = locale === "pt";
 
   const featured = recentResult.items[0] ?? topRatedResult.items[0] ?? null;
   const recent = recentResult.items.slice(0, 8);
@@ -32,6 +34,8 @@ export default async function DashboardPage() {
   const esterAvg = stats.ester?.avgRating != null ? formatRating(stats.ester.avgRating) : "-";
   const nicolasWatched = stats.nicolas?.watchedCount ?? 0;
   const esterWatched = stats.ester?.watchedCount ?? 0;
+  const nicolasProfile = profiles.find((profile) => profile.slug === "nicolas");
+  const esterProfile = profiles.find((profile) => profile.slug === "ester");
 
   const greeting = d.dashboard.greeting;
   const subtitle = d.dashboard.greetingSub;
@@ -228,14 +232,17 @@ export default async function DashboardPage() {
       <section className="space-y-5">
         <SectionHeader
           eyebrow={isPt ? "Nossos perfis" : "Our profiles"}
-          title={isPt ? "Nicolas & Ester" : "Nicolas & Ester"}
+          title={`${nicolasProfile?.name ?? "Nicolas"} & ${esterProfile?.name ?? "Ester"}`}
           href="/profiles/nicolas"
           linkLabel={isPt ? "Ver perfis" : "View profiles"}
         />
         <div className="grid gap-4 md:grid-cols-2">
           <ProfileMiniCard
-            name="Nicolas"
-            color="#e6b15c"
+            slug="nicolas"
+            name={nicolasProfile?.name ?? "Nicolas"}
+            bio={nicolasProfile?.bio ?? null}
+            avatarUrl={nicolasProfile?.avatarUrl ?? null}
+            color={nicolasProfile?.color ?? "#e6b15c"}
             avg={nicolasAvg}
             watched={nicolasWatched}
             watchedLabel={isPt ? "assistidos" : "watched"}
@@ -243,8 +250,11 @@ export default async function DashboardPage() {
             href="/profiles/nicolas"
           />
           <ProfileMiniCard
-            name="Ester"
-            color="#f2a6c4"
+            slug="ester"
+            name={esterProfile?.name ?? "Ester"}
+            bio={esterProfile?.bio ?? null}
+            avatarUrl={esterProfile?.avatarUrl ?? null}
+            color={esterProfile?.color ?? "#f2a6c4"}
             avg={esterAvg}
             watched={esterWatched}
             watchedLabel={isPt ? "assistidos" : "watched"}
@@ -316,7 +326,10 @@ function SectionHeader({
 }
 
 function ProfileMiniCard({
+  slug,
   name,
+  bio,
+  avatarUrl,
   color,
   avg,
   watched,
@@ -324,7 +337,10 @@ function ProfileMiniCard({
   avgLabel,
   href,
 }: {
+  slug: string;
   name: string;
+  bio: string | null;
+  avatarUrl: string | null;
   color: string;
   avg: string;
   watched: number;
@@ -337,14 +353,16 @@ function ProfileMiniCard({
       href={href}
       className="panel group flex items-center gap-4 p-5 transition hover:bg-white/[0.04]"
     >
-      <div
-        className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full font-display text-xl font-semibold"
-        style={{ backgroundColor: `${color}18`, color, boxShadow: `inset 0 0 0 1px ${color}30` }}
-      >
-        {name[0]}
-      </div>
+      <ProfileAvatar
+        slug={slug}
+        name={name}
+        color={color}
+        imageUrl={avatarUrl}
+        className="h-14 w-14 text-xl ring-2 ring-white/10"
+      />
       <div className="min-w-0 flex-1">
         <p className="font-display text-xl font-semibold text-[#F5F1EB]">{name}</p>
+        {bio ? <p className="mt-1 line-clamp-1 text-sm text-[#A8A096]">{bio}</p> : null}
         <p className="mt-1 text-sm text-[#8A827A]">
           <span style={{ color }}>{avg}</span> {avgLabel} <span className="mx-1.5 text-white/20">·</span> {watched} {watchedLabel}
         </p>

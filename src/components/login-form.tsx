@@ -102,12 +102,12 @@ export function LoginForm({
       if (!optionsRes.ok) {
         throw new Error(optionsJson.error || dict.genericError);
       }
-      const { challengeToken, ...options } = optionsJson;
+      const options = optionsJson.options ?? optionsJson;
       const asseResp = await startAuthentication({ optionsJSON: options });
       const verifyRes = await fetch("/api/auth/passkey/login/verify", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ challengeToken, response: asseResp }),
+        body: JSON.stringify({ response: asseResp }),
       });
       const verifyJson = await verifyRes.json().catch(() => ({}));
       if (!verifyRes.ok) {

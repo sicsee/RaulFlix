@@ -11,6 +11,13 @@ const movieInclude = {
 } as const;
 
 export async function getTop10(profileId: string) {
+  await prisma.$executeRaw`
+    DELETE FROM "top10_items" AS item
+    WHERE item."profileId" = ${profileId}
+      AND NOT EXISTS (
+        SELECT 1 FROM "movies" AS movie WHERE movie."id" = item."movieId"
+      )
+  `;
   return prisma.top10Item.findMany({
     where: { profileId },
     include: { movie: { include: movieInclude } },

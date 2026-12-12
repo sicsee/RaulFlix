@@ -450,7 +450,10 @@ export async function upsertMovieEntry(input: UpsertEntryInput) {
 
 export async function deleteMovie(movieId: string) {
   await ensureDefaultProfiles();
-  await prisma.movie.delete({ where: { id: movieId } });
+  await prisma.$transaction(async (tx) => {
+    await tx.top10Item.deleteMany({ where: { movieId } });
+    await tx.movie.delete({ where: { id: movieId } });
+  });
   return { ok: true };
 }
 
