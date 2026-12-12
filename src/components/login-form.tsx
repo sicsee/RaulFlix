@@ -136,24 +136,31 @@ export function LoginForm({
   const passkeyBlocked = passkeyReady !== true;
 
   return (
-    <div className="space-y-6">
-      <div className="flex items-center gap-3 lg:hidden">
+    <div className="w-full max-w-sm space-y-7">
+      <div className="flex items-center gap-4 lg:hidden">
         <Image
           src="/logo.png"
           alt="RaulFlix"
-          width={64}
-          height={64}
-          className="h-16 w-16 object-contain"
+          width={88}
+          height={88}
+          className="h-[88px] w-[88px] object-contain"
           priority
         />
         <div className="min-w-0">
-          <p className="font-display text-[22px] leading-none tracking-tight text-[#f3f1ec]">
+          <p className="font-display text-[25px] leading-none tracking-tight text-[#f3f1ec]">
             Raul<span className="text-[#e2b45a]">Flix</span>
           </p>
           <p className="mt-1 text-[10px] font-semibold tracking-[0.2em] uppercase text-[#8a857d]">
             Cinema log
           </p>
         </div>
+      </div>
+
+      <div className="mb-7">
+        <p className="font-display text-2xl font-semibold tracking-tight text-[#f3f1ec]">
+          Que bom ter você por aqui.
+        </p>
+        <p className="mt-2 text-sm text-[#8a857d]">Entre para continuar o diário de vocês.</p>
       </div>
 
       <form onSubmit={onPasswordSubmit} className="space-y-4">

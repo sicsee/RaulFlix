@@ -109,13 +109,16 @@ export function MoviesFilters({ locale, basePath, genres, showWatchedBy = false,
             {labels.clear}
           </button>
         )}
-        </div>
       </div>
 
-      <div id="movies-filter-options" className={`${filtersOpen ? "mt-4 grid" : "hidden"} gap-3 ${showWatchedBy
-        ? "md:grid-cols-2 xl:grid-cols-[minmax(0,1.5fr)_repeat(4,minmax(0,1fr))]"
-        : "md:grid-cols-2 xl:grid-cols-[minmax(0,1.5fr)_repeat(3,minmax(0,1fr))]"}`
-      }>
+      <div
+        id="movies-filter-options"
+        className={`gap-3 ${filtersOpen ? "mt-4 grid" : "hidden"} ${
+          showWatchedBy
+            ? "md:grid-cols-2 xl:grid-cols-[minmax(0,1.5fr)_repeat(4,minmax(0,1fr))]"
+            : "md:grid-cols-2 xl:grid-cols-[minmax(0,1.5fr)_repeat(3,minmax(0,1fr))]"
+        }`}
+      >
         <label className="relative block">
           <Search size={16} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-white/30" />
           <input

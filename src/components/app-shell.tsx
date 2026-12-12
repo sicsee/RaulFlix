@@ -66,7 +66,12 @@ export function AppShell({
     try {
       const response = await fetch("/api/auth/logout", { method: "POST" });
       if (!response.ok) throw new Error("LOGOUT_FAILED");
-      toast.success(locale === "pt" ? "Sessão encerrada." : "Signed out.");
+      toast.info("Até algum dia");
+      await new Promise((resolve) => setTimeout(resolve, 1300));
+      toast.info("Brincadeira");
+      await new Promise((resolve) => setTimeout(resolve, 1300));
+      toast.success("Até amanhã, depois de amanhã, e até sempre");
+      await new Promise((resolve) => setTimeout(resolve, 900));
       router.push("/login");
       router.refresh();
     } catch {
