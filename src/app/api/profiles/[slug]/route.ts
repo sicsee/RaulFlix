@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { cookies } from "next/headers";
-import { isAuthenticatedCookieValue } from "@/lib/auth";
+import { canEditProfileCookieValue, isAuthenticatedCookieValue } from "@/lib/auth";
 import { SESSION_COOKIE } from "@/lib/constants";
 import { getProfileAssetFlags, updateProfile } from "@/server/profiles";
 
@@ -27,6 +27,9 @@ export async function PATCH(
   if (slug !== "nicolas" && slug !== "ester") {
     return NextResponse.json({ error: "INVALID_PROFILE" }, { status: 400 });
   }
+  if (!(await canEditProfileCookieValue(token, slug))) {
+    return NextResponse.json({ error: "FORBIDDEN" }, { status: 403 });
+  }
 
   const contentLength = Number(request.headers.get("content-length") ?? 0);
   if (contentLength > 4_500_000) {
@@ -52,8 +55,7 @@ export async function PATCH(
     }
   };
   const avatarData = parseImageData(body?.avatarData);
-  const bannerData = parseImageData(body?.bannerData);
-  if (avatarData === false || bannerData === false || !isImageUrl(body?.avatarUrl) || !isImageUrl(body?.bannerUrl)) {
+  if (avatarData === false || !isImageUrl(body?.avatarUrl)) {
     return NextResponse.json({ error: "INVALID_IMAGE_URL" }, { status: 400 });
   }
   const profile = await updateProfile(slug, {
@@ -66,13 +68,6 @@ export async function PATCH(
           : null
         : typeof body?.avatarUrl === "string" ? body.avatarUrl : body?.avatarUrl === null ? null : undefined,
     avatarData,
-    bannerUrl:
-      bannerData !== undefined
-        ? bannerData === null
-          ? typeof body?.bannerUrl === "string" ? body.bannerUrl : null
-          : null
-        : typeof body?.bannerUrl === "string" ? body.bannerUrl : body?.bannerUrl === null ? null : undefined,
-    bannerData,
   });
   if (!profile) return NextResponse.json({ error: "PROFILE_NOT_FOUND" }, { status: 404 });
   const imageFlags = (await getProfileAssetFlags(slug)).get(slug);
@@ -83,9 +78,7 @@ export async function PATCH(
       displayName: profile.displayName,
       bio: profile.bio,
       avatarUrl: profile.avatarUrl,
-      bannerUrl: profile.bannerUrl,
       hasAvatar: Boolean(imageFlags?.hasAvatar || profile.avatarUrl),
-      hasBanner: Boolean(imageFlags?.hasBanner || profile.bannerUrl),
       updatedAt: profile.updatedAt,
     },
   });

@@ -11,7 +11,8 @@ Tracker pessoal de filmes para dois perfis (**Nicolas** e **Ester**), inspirado 
 
 ## Funcionalidades (MVP)
 
-- Login por senha única (sessão segura via cookie HttpOnly)
+- Login separado por conta: Nicolas (admin) e Ester
+- Passkeys separadas por conta
 - Dois perfis fixos: Nicolas e Ester
 - Busca de filmes pela API do TMDB
 - Cadastro de filme com avaliações separadas por perfil
@@ -19,7 +20,7 @@ Tracker pessoal de filmes para dois perfis (**Nicolas** e **Ester**), inspirado 
 - Marcação **"Vimos juntos"**
 - Watchlist por perfil
 - Top 10 manual por perfil
-- Edição de perfil com bio, foto e banner; imagens podem ser escolhidas no dispositivo e reenquadradas antes de salvar
+- Edição de perfil com bio, foto e cor de destaque extraída da imagem
 - Tags compartilhadas (ex.: Comfort Movie, Chorei, Cinema)
 - Dashboard, histórico, estatísticas e configurações
 - UI mobile-first com animações
@@ -41,11 +42,12 @@ cp .env.example .env
 3. Preencha o `.env`:
 
 - `DATABASE_URL` / `DATABASE_URL_UNPOOLED`: conexão do Neon
-- `APP_PASSWORD`: senha de acesso ao app
+- `APP_PASSWORD`: senha da conta do Nicolas (admin)
+- `ESTER_PASSWORD`: senha exclusiva da conta da Ester
 - `SESSION_SECRET`: segredo longo aleatório (32+ chars)
 - `TMDB_API_KEY`: chave da API do TMDB (v3)
 
-4. Gere o client do Prisma e aplique o schema:
+4. Gere o client do Prisma e aplique o schema ao banco de desenvolvimento:
 
 ```bash
 npm run db:generate
@@ -60,6 +62,26 @@ npm run dev
 ```
 
 Abra [http://localhost:3000](http://localhost:3000).
+
+> Antes de executar `npm run db:push`, confirme que as duas URLs do banco apontam para um banco de desenvolvimento isolado. O comando altera o schema do banco configurado.
+
+Cada conta mantém seus próprios registros e passkeys. A Ester pode consultar os dados do Nicolas, mas só altera os dados dela.
+
+## Deploy na Vercel
+
+Antes do primeiro deploy desta versão, execute uma vez o SQL em `prisma/manual-migrations/20261211_add_passkey_profile.sql` no Neon de produção. Ele adiciona a conta associada às passkeys existentes sem removê-las; credenciais antigas ficam com Nicolas. Não execute a migração em um banco diferente do que será usado pela aplicação.
+
+Configure estas variáveis no projeto Vercel:
+
+- `DATABASE_URL` e `DATABASE_URL_UNPOOLED`
+- `APP_PASSWORD` ou `APP_PASSWORD_SHA256` para Nicolas
+- `ESTER_PASSWORD` para Ester
+- `SESSION_SECRET` ou `AUTH_SECRET`
+- `TMDB_API_KEY`
+- `APP_URL` com a URL pública da aplicação
+- Opcional: `WEBAUTHN_ORIGIN` e `WEBAUTHN_RP_ID` com o domínio HTTPS público
+
+O build da Vercel já executa `prisma generate` antes de `next build`. Depois do deploy, entre com a senha de cada conta e cadastre a passkey em **Configurações**. A passkey atual do Nicolas permanece válida.
 
 ## Scripts
 

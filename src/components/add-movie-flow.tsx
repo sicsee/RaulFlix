@@ -213,9 +213,13 @@ function makeDefaultDraft(status: EntryStatus = "WATCHED"): Draft {
 export function AddMovieFlow({
   locale,
   initialStatus = "WATCHED",
+  accountProfile,
+  isAdmin,
 }: {
   locale: string;
   initialStatus?: EntryStatus;
+  accountProfile: ProfileSlug;
+  isAdmin: boolean;
 }) {
   const toast = useToast();
   const t = locale === "pt" || locale.startsWith("pt-") ? pt : en;
@@ -234,7 +238,14 @@ export function AddMovieFlow({
   const [modalOpen, setModalOpen] = useState(false);
   const [watchedTogether, setWatchedTogether] = useState(false);
 
-  const [draft, setDraft] = useState<Draft>(() => makeDefaultDraft(initialStatus));
+  const [draft, setDraft] = useState<Draft>(() => {
+    const initial = makeDefaultDraft(initialStatus);
+    if (!isAdmin) {
+      initial.nicolas.enabled = accountProfile === "nicolas";
+      initial.ester.enabled = accountProfile === "ester";
+    }
+    return initial;
+  });
   const [saving, setSaving] = useState(false);
   const [saveError, setSaveError] = useState<string | null>(null);
   const [success, setSuccess] = useState(false);
@@ -318,7 +329,12 @@ export function AddMovieFlow({
       setModalOpen(true);
       setWatchedTogether(false);
       // Start each selected movie with a clean entry draft.
-      setDraft(makeDefaultDraft(initialStatus));
+      const nextDraft = makeDefaultDraft(initialStatus);
+      if (!isAdmin) {
+        nextDraft.nicolas.enabled = accountProfile === "nicolas";
+        nextDraft.ester.enabled = accountProfile === "ester";
+      }
+      setDraft(nextDraft);
       setSuccess(false);
     } catch (err) {
       setSearchError(err instanceof Error ? err.message : t.saveError);
@@ -374,7 +390,12 @@ export function AddMovieFlow({
       toast.error(t.configureFirst);
       return;
     }
-    if (!draft.nicolas.enabled && !draft.ester.enabled) {
+    if (!isAdmin && !draft[accountProfile].enabled) {
+      setSaveError(t.minOneProfile);
+      toast.error(t.minOneProfile);
+      return;
+    }
+    if (isAdmin && !draft.nicolas.enabled && !draft.ester.enabled) {
       setSaveError(t.minOneProfile);
       toast.error(t.minOneProfile);
       return;
@@ -384,7 +405,8 @@ export function AddMovieFlow({
     setSaveError(null);
     setSuccess(false);
 
-    const entries = (["nicolas", "ester"] as ProfileSlug[])
+    const allowedProfiles: ProfileSlug[] = isAdmin ? ["nicolas", "ester"] : [accountProfile];
+    const entries = allowedProfiles
       .filter((slug) => draft[slug].enabled)
       .map((slug) => {
         const e = draft[slug];
@@ -435,7 +457,7 @@ export function AddMovieFlow({
     }
   }
 
-  const profileSlugs: ProfileSlug[] = watchedTogether ? ["nicolas"] : ["nicolas", "ester"];
+  const profileSlugs: ProfileSlug[] = isAdmin ? (watchedTogether ? ["nicolas"] : ["nicolas", "ester"]) : [accountProfile];
 
   return (
     <div className="space-y-6">
@@ -655,13 +677,13 @@ export function AddMovieFlow({
             <div className="mb-4 flex items-start justify-between gap-3">
               <div>
                 <p className="section-label mb-1">{t.profiles}</p>
-                <h3 className="font-display text-lg font-semibold text-[#f5f1ea]">Nicolas & Ester</h3>
+                <h3 className="font-display text-lg font-semibold text-[#f5f1ea]">{isAdmin ? "Nicolas & Ester" : accountProfile === "ester" ? "Ester" : "Nicolas"}</h3>
                 <p className="mt-1 text-xs text-[#8a857d]">{watchedTogether ? t.togetherHint : t.profilesHint}</p>
               </div>
               <SlidersHorizontal size={18} className="mt-1 text-[#7a7670]" />
             </div>
 
-            <button
+            {isAdmin ? <button
               type="button"
               onClick={toggleWatchedTogether}
               aria-pressed={watchedTogether}
@@ -692,7 +714,7 @@ export function AddMovieFlow({
                   watchedTogether ? "translate-x-6" : "translate-x-1"
                 )} />
               </span>
-            </button>
+            </button> : null}
 
             <div className="space-y-4">
               {profileSlugs.map((slug) => {

@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { cookies } from "next/headers";
-import { isAuthenticatedCookieValue } from "@/lib/auth";
+import { isAuthenticatedCookieValue, verifySessionToken, isAdminSession } from "@/lib/auth";
 import { SESSION_COOKIE } from "@/lib/constants";
 import { listMovies, getOrCreateMovieByTmdbId } from "@/server/movies";
 import { z } from "zod";
@@ -50,7 +50,7 @@ export async function GET(request: NextRequest) {
 
 export async function POST(request: NextRequest) {
   const token = (await cookies()).get(SESSION_COOKIE)?.value;
-  const session = await isAuthenticatedCookieValue(token);
+  const session = await verifySessionToken(token);
   if (!session) return NextResponse.json({ error: "UNAUTHORIZED" }, { status: 401 });
 
   const body = await request.json().catch(() => null);
@@ -60,7 +60,12 @@ export async function POST(request: NextRequest) {
   }
 
   try {
-    const { tmdbId, nicolas, ester, initialTags } = parsed.data;
+    const { tmdbId } = parsed.data;
+    const { nicolas, ester, initialTags } = isAdminSession(session)
+      ? parsed.data
+      : session.profile === "ester"
+        ? { ester: parsed.data.ester, nicolas: undefined, initialTags: undefined }
+        : { nicolas: parsed.data.nicolas, ester: undefined, initialTags: undefined };
     const movie = await getOrCreateMovieByTmdbId(tmdbId, {
       nicolas: nicolas?.status ? { ...nicolas, status: nicolas.status } : undefined,
       ester: ester?.status ? { ...ester, status: ester.status } : undefined,

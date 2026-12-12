@@ -8,6 +8,7 @@ import { EmptyState } from "@/components/empty-state";
 import { MovieCard } from "@/components/movie-card";
 import { WatchlistRemoveButton } from "@/components/watchlist-remove-button";
 import type { MovieSort } from "@/lib/types";
+import { getCurrentSession } from "@/lib/auth";
 
 export const dynamic = "force-dynamic";
 
@@ -22,7 +23,7 @@ function spStr(v: string | string[] | undefined): string | undefined {
 
 export default async function WatchlistPage({ searchParams }: Props) {
   const sp = await searchParams;
-  const { locale, dict } = await getI18n();
+  const [{ locale, dict }, session] = await Promise.all([getI18n(), getCurrentSession()]);
   const sort = (spStr(sp.sort) as MovieSort) || "recent";
 
   const [data, genres] = await Promise.all([
@@ -116,6 +117,7 @@ export default async function WatchlistPage({ searchParams }: Props) {
                   movieId={movie.id}
                   profileSlugs={movie.entries
                     .filter((entry) => entry.status === "WATCHLIST")
+                    .filter((entry) => session?.role === "admin" || entry.profileSlug === session?.profile)
                     .map((entry) => entry.profileSlug)}
                   label={dict.watchlist_page.remove}
                   successLabel={locale === "pt" ? "Filme removido da watchlist." : "Movie removed from watchlist."}

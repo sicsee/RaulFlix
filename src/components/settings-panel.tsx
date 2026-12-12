@@ -24,10 +24,12 @@ export function SettingsPanel({
   locale: initialLocale,
   dict,
   userAgentHint,
+  accountProfile,
 }: {
   locale: Locale;
   dict: Dictionary;
   userAgentHint: string;
+  accountProfile: "nicolas" | "ester";
 }) {
   const locale = initialLocale;
   const router = useRouter();
@@ -238,14 +240,14 @@ export function SettingsPanel({
         </CardContent>
       </Card>
 
-      {/* Passkeys */}
+      {/* Each account manages its own passkeys. */}
       <Card>
         <CardHeader>
           <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
             <div>
               <CardTitle className="flex items-center gap-2 text-base">
                 <Fingerprint className="h-4 w-4 text-[var(--accent)]" />
-                {dict.settings.passkeys}
+                {dict.settings.passkeys} · {accountProfile === "ester" ? "Ester" : "Nicolas"}
               </CardTitle>
               <p className="mt-1 text-sm text-[var(--muted)]">{dict.settings.passkeysHint}</p>
             </div>

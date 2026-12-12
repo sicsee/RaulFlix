@@ -10,9 +10,8 @@ export async function POST(_request: NextRequest) {
   if (!session) {
     return NextResponse.json({ ok: false, error: "UNAUTHORIZED" }, { status: 401 });
   }
-
   try {
-    const options = await createPasskeyRegistrationOptions();
+    const options = await createPasskeyRegistrationOptions(session.profile);
     return NextResponse.json({ ok: true, options });
   } catch (error) {
     const message = error instanceof Error ? error.message : "PASSKEY_OPTIONS_FAILED";

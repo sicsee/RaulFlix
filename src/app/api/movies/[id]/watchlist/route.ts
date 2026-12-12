@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { cookies } from "next/headers";
-import { isAuthenticatedCookieValue } from "@/lib/auth";
+import { canEditProfileCookieValue, isAuthenticatedCookieValue } from "@/lib/auth";
 import { SESSION_COOKIE } from "@/lib/constants";
 import { setWatchlist } from "@/server/movies";
 import { prisma } from "@/lib/db";
@@ -39,6 +39,7 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
     const body = (await request.json().catch(() => ({}))) as Record<string, unknown>;
     const profileSlug = await resolveProfileSlug(request, body);
     if (!profileSlug) return NextResponse.json({ error: "PROFILE_REQUIRED" }, { status: 400 });
+    if (!(await canEditProfileCookieValue(token, profileSlug))) return NextResponse.json({ error: "FORBIDDEN" }, { status: 403 });
 
     const inWatchlist = typeof body.inWatchlist === "boolean" ? body.inWatchlist : (typeof body.active === "boolean" ? body.active : true);
     await setWatchlist(id, profileSlug, inWatchlist);
@@ -61,6 +62,7 @@ export async function DELETE(request: NextRequest, { params }: { params: Promise
     const body = (await request.json().catch(() => ({}))) as Record<string, unknown>;
     const profileSlug = await resolveProfileSlug(request, body);
     if (!profileSlug) return NextResponse.json({ error: "PROFILE_REQUIRED" }, { status: 400 });
+    if (!(await canEditProfileCookieValue(token, profileSlug))) return NextResponse.json({ error: "FORBIDDEN" }, { status: 403 });
 
     await setWatchlist(id, profileSlug, false);
     return NextResponse.json({ ok: true, inWatchlist: false });

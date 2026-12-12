@@ -16,9 +16,6 @@ export async function GET() {
       avatarUrl: imageFlags.get(profile.slug)?.hasAvatar
         ? `/api/profiles/${profile.slug}/image?asset=avatar&v=${profile.updatedAt.getTime()}`
         : profile.avatarUrl,
-      bannerUrl: imageFlags.get(profile.slug)?.hasBanner
-        ? `/api/profiles/${profile.slug}/image?asset=banner&v=${profile.updatedAt.getTime()}`
-        : profile.bannerUrl,
     })),
   });
 }

@@ -8,6 +8,7 @@ import { formatRating, formatRuntime, formatDate } from "@/lib/utils";
 import { tmdbBackdropUrl, tmdbPosterUrl } from "@/lib/tmdb-image";
 import { MovieDetailActions } from "@/components/movie-detail-actions";
 import { ProfileAvatar } from "@/components/profile-avatar";
+import { getCurrentSession } from "@/lib/auth";
 
 export const revalidate = 30;
 
@@ -25,7 +26,7 @@ export default async function MovieDetailPage({
   const { id } = await params;
   const movie = await getMovieById(id);
   if (!movie) notFound();
-  const { locale, dict: t } = await getI18n();
+  const [{ locale, dict: t }, session] = await Promise.all([getI18n(), getCurrentSession()]);
   const isPt = locale === "pt";
   const d = t.movie_detail;
 
@@ -321,6 +322,8 @@ export default async function MovieDetailPage({
                 reviewLong: entry.reviewLong ?? null,
               }))}
               top10Slugs={top10Slugs}
+              accountProfile={session?.profile ?? "nicolas"}
+              isAdmin={session?.role === "admin"}
               locale={locale}
             />
 

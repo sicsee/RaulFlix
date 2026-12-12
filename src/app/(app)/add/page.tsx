@@ -1,5 +1,6 @@
 import { getI18n } from "@/lib/locale";
 import { AddMovieFlow } from "@/components/add-movie-flow";
+import { getCurrentSession } from "@/lib/auth";
 
 export const dynamic = "force-dynamic";
 
@@ -12,7 +13,7 @@ function firstParam(value: string | string[] | undefined) {
 }
 
 export default async function AddPage({ searchParams }: Props) {
-  const [params, { locale, dict }] = await Promise.all([searchParams, getI18n()]);
+  const [params, { locale, dict }, session] = await Promise.all([searchParams, getI18n(), getCurrentSession()]);
   const initialStatus = firstParam(params.status) === "WATCHLIST" ? "WATCHLIST" : "WATCHED";
   return (
     <div className="space-y-6">
@@ -24,6 +25,8 @@ export default async function AddPage({ searchParams }: Props) {
       <AddMovieFlow
         locale={locale}
         initialStatus={initialStatus}
+        accountProfile={session?.profile ?? "nicolas"}
+        isAdmin={session?.role === "admin"}
       />
     </div>
   );

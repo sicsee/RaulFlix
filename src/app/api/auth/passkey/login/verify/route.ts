@@ -14,7 +14,7 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ ok: false, error: "NOT_VERIFIED" }, { status: 401 });
     }
 
-    const token = await createSessionToken();
+    const token = await createSessionToken(result.profileSlug);
     const res = NextResponse.json({ ok: true });
     const opts = sessionCookieOptions(isHttpsRequest(request));
     res.cookies.set(opts.name, token, opts);

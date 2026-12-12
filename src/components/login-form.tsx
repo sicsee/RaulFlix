@@ -47,10 +47,12 @@ export function LoginForm({
 }) {
   const toast = useToast();
   const [password, setPassword] = useState("");
+  const [profile, setProfile] = useState<"nicolas" | "ester">("nicolas");
   const [loading, setLoading] = useState(false);
   const [pkLoading, setPkLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [passkeyReady, setPasskeyReady] = useState<boolean | null>(null);
+  const [passkeysConfigured, setPasskeysConfigured] = useState(false);
 
   // WebAuthn is only available in a secure context with PublicKeyCredential.
   useEffect(() => {
@@ -59,7 +61,14 @@ export function LoginForm({
         window.isSecureContext &&
         typeof window.PublicKeyCredential !== "undefined",
     );
-  }, []);
+    let cancelled = false;
+    setPasskeysConfigured(false);
+    fetch(`/api/auth/session?profile=${profile}`, { cache: "no-store" })
+      .then((response) => response.json())
+      .then((data) => { if (!cancelled) setPasskeysConfigured(Boolean(data.passkeysConfigured)); })
+      .catch(() => { if (!cancelled) setPasskeysConfigured(false); });
+    return () => { cancelled = true; };
+  }, [profile]);
 
   async function onPasswordSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -70,11 +79,15 @@ export function LoginForm({
       const res = await fetch("/api/auth/login", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ password }),
+        body: JSON.stringify({ password, profile }),
       });
       if (!res.ok) {
         const data = await res.json().catch(() => ({}));
-        const message = data.error === "INVALID_PASSWORD" ? dict.invalidPassword : dict.genericError;
+        const message = data.error === "INVALID_PASSWORD"
+          ? dict.invalidPassword
+          : data.error === "ESTER_PASSWORD_NOT_CONFIGURED"
+            ? "Configure ESTER_PASSWORD no .env para ativar o login da Ester."
+            : dict.genericError;
         setError(message);
         toast.error(message);
         return;
@@ -97,7 +110,11 @@ export function LoginForm({
     setPkLoading(true);
     setError(null);
     try {
-      const optionsRes = await fetch("/api/auth/passkey/login/options", { method: "POST" });
+      const optionsRes = await fetch("/api/auth/passkey/login/options", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ profile }),
+      });
       const optionsJson = await optionsRes.json().catch(() => ({}));
       if (!optionsRes.ok) {
         throw new Error(optionsJson.error || dict.genericError);
@@ -133,7 +150,7 @@ export function LoginForm({
     }
   }
 
-  const passkeyBlocked = passkeyReady !== true;
+  const passkeyBlocked = passkeyReady !== true || !passkeysConfigured;
 
   return (
     <div className="w-full max-w-sm space-y-7">
@@ -164,6 +181,14 @@ export function LoginForm({
       </div>
 
       <form onSubmit={onPasswordSubmit} className="space-y-4">
+        <div className="grid grid-cols-2 gap-2 rounded-xl border border-white/[0.08] bg-white/[0.025] p-1">
+          {(["nicolas", "ester"] as const).map((account) => (
+            <button key={account} type="button" onClick={() => { setProfile(account); setError(null); }} aria-pressed={profile === account}
+              className={`h-10 rounded-lg text-sm font-medium transition ${profile === account ? "bg-[#d4a35a] text-[#141210]" : "text-white/55 hover:text-white"}`}>
+              {account === "nicolas" ? "Nicolas · Admin" : "Ester"}
+            </button>
+          ))}
+        </div>
         <div className="space-y-2">
           <label htmlFor="password" className="text-[13px] font-medium text-[#cfcac2]">
             {dict.password}
@@ -203,26 +228,27 @@ export function LoginForm({
         </button>
       </form>
 
-      <div className="flex items-center gap-4">
-        <div className="h-px flex-1 bg-white/[0.08]" />
-        <span className="text-[11px] uppercase tracking-[0.2em] text-[#7a756e]">{dict.or}</span>
-        <div className="h-px flex-1 bg-white/[0.08]" />
-      </div>
-
-      <div className="space-y-3">
-        <button
-          type="button"
-          onClick={onPasskeyLogin}
-          disabled={pkLoading || passkeyBlocked}
-          className="w-full h-12 rounded-xl bg-transparent border border-white/[0.12] text-[#e8e3da] font-medium text-[14px] inline-flex items-center justify-center gap-2.5 hover:bg-white/[0.04] hover:border-white/[0.2] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
-        >
-          {pkLoading ? <Loader2 size={16} className="animate-spin" /> : <KeyRound size={16} className="text-[#d4a35a]" />}
-          <span>{dict.loginWithPasskey}</span>
-        </button>
-        <p className="text-center text-[12px] leading-relaxed text-[#7f7a73]">
-          {passkeyBlocked ? dict.httpsRequired : dict.passkeyHint}
-        </p>
-      </div>
+      <>
+        <div className="flex items-center gap-4">
+          <div className="h-px flex-1 bg-white/[0.08]" />
+          <span className="text-[11px] uppercase tracking-[0.2em] text-[#7a756e]">{dict.or}</span>
+          <div className="h-px flex-1 bg-white/[0.08]" />
+        </div>
+        <div className="space-y-3">
+          <button
+            type="button"
+            onClick={onPasskeyLogin}
+            disabled={pkLoading || passkeyBlocked}
+            className="w-full h-12 rounded-xl bg-transparent border border-white/[0.12] text-[#e8e3da] font-medium text-[14px] inline-flex items-center justify-center gap-2.5 hover:bg-white/[0.04] hover:border-white/[0.2] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+          >
+            {pkLoading ? <Loader2 size={16} className="animate-spin" /> : <KeyRound size={16} className="text-[#d4a35a]" />}
+          <span>{dict.loginWithPasskey}{profile === "ester" ? " · Ester" : " · Nicolas"}</span>
+          </button>
+          <p className="text-center text-[12px] leading-relaxed text-[#7f7a73]">
+          {passkeyReady !== true ? dict.httpsRequired : passkeysConfigured ? dict.passkeyHint : "Cadastre um passkey nas configurações desta conta após entrar com senha."}
+          </p>
+        </div>
+      </>
     </div>
   );
 }

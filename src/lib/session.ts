@@ -4,6 +4,8 @@ const encoder = new TextEncoder();
 
 type SessionPayload = {
   sub: "raulflix";
+  profile: "nicolas" | "ester";
+  role: "admin" | "profile";
   iat: number;
   exp: number;
 };
@@ -49,10 +51,12 @@ function safeEqual(a: Uint8Array, b: Uint8Array): boolean {
   return diff === 0;
 }
 
-export async function createSessionToken(): Promise<string> {
+export async function createSessionToken(profile: "nicolas" | "ester" = "nicolas"): Promise<string> {
   const now = Math.floor(Date.now() / 1000);
   const payload: SessionPayload = {
     sub: "raulflix",
+    profile,
+    role: profile === "nicolas" ? "admin" : "profile",
     iat: now,
     exp: now + SESSION_MAX_AGE_SECONDS,
   };
@@ -73,6 +77,10 @@ export async function verifySessionToken(token: string | undefined | null): Prom
 
     const payload = JSON.parse(Buffer.from(fromBase64Url(payloadB64)).toString("utf8")) as SessionPayload;
     if (payload?.sub !== "raulflix") return null;
+    // Existing cookies were created before account separation and belong to Nicolas.
+    if (payload.profile === undefined) payload.profile = "nicolas";
+    if (payload.profile !== "nicolas" && payload.profile !== "ester") return null;
+    payload.role = payload.profile === "nicolas" ? "admin" : "profile";
     if (typeof payload.exp !== "number" || payload.exp < Math.floor(Date.now() / 1000)) return null;
     return payload;
   } catch {

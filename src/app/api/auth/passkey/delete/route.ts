@@ -15,7 +15,7 @@ async function handle(request: NextRequest) {
   if (!id) {
     return NextResponse.json({ ok: false, error: "MISSING_ID" }, { status: 400 });
   }
-  await deletePasskey(id);
+  await deletePasskey(id, session.profile);
   return NextResponse.json({ ok: true });
 }
 

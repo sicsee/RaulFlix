@@ -163,6 +163,7 @@ model Top10Item {
 
 model PasskeyCredential {
   id           String    @id
+  profileSlug  String    @default("nicolas")
   credentialId String    @unique
   publicKey    String
   counter      Int       @default(0)
@@ -173,6 +174,6 @@ model PasskeyCredential {
   createdAt    DateTime  @default(now())
   lastUsedAt   DateTime?
 
-  @@index([createdAt])
+  @@index([profileSlug, createdAt])
   @@map("passkey_credentials")
 }

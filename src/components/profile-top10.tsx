@@ -18,6 +18,7 @@ type MovieLite = {
 
 type Props = {
   slug: string;
+  canEdit: boolean;
   initial: MovieLite[];
   candidates: MovieLite[]; // movies this profile has watched / can pick from
   labels: {
@@ -30,6 +31,7 @@ type Props = {
     noResults: string;
     remove: string;
     dragHint: string;
+    readOnly: string;
     limitReached: string;
     saved: string;
     saveFailed: string;
@@ -68,7 +70,7 @@ function rankTheme(index: number) {
   return RANK_THEMES[Math.min(index, RANK_THEMES.length - 1)];
 }
 
-export function ProfileTop10({ slug, initial, candidates, labels }: Props) {
+export function ProfileTop10({ slug, canEdit, initial, candidates, labels }: Props) {
   const router = useRouter();
   const toast = useToast();
   const [items, setItems] = useState<MovieLite[]>(initial.slice(0, 10));
@@ -171,10 +173,10 @@ export function ProfileTop10({ slug, initial, candidates, labels }: Props) {
               {items.length}/10
             </span>
           </div>
-          <p className="mt-2 text-sm text-[#A1A1AA]">{labels.dragHint}</p>
+          <p className="mt-2 text-sm text-[#A1A1AA]">{canEdit ? labels.dragHint : labels.readOnly}</p>
         </div>
 
-        <Button
+        {canEdit ? <Button
           type="button"
           onClick={save}
           disabled={isPending}
@@ -182,7 +184,7 @@ export function ProfileTop10({ slug, initial, candidates, labels }: Props) {
         >
           <Save className="mr-2 h-4 w-4" />
           {isPending ? labels.saving : labels.save}
-        </Button>
+        </Button> : null}
       </div>
 
       {/* Current top 10 list */}
@@ -199,9 +201,9 @@ export function ProfileTop10({ slug, initial, candidates, labels }: Props) {
             {items.map((movie, index) => (
               <li
                 key={movie.id}
-                draggable
-                onDragStart={() => onDragStart(movie.id)}
-                onDragOver={(e) => onDragOver(e, movie.id)}
+                draggable={canEdit}
+                onDragStart={() => canEdit && onDragStart(movie.id)}
+                onDragOver={(e) => canEdit && onDragOver(e, movie.id)}
                 onDragEnd={onDragEnd}
                 className={cn(
                   "group flex items-center gap-3 rounded-xl border p-2 pr-3 transition-colors",
@@ -209,14 +211,14 @@ export function ProfileTop10({ slug, initial, candidates, labels }: Props) {
                   draggingId === movie.id ? "opacity-50 ring-1 ring-[#D4A24C]/40" : "hover:bg-white/[0.045]",
                 )}
               >
-                <button
+                {canEdit ? <button
                   type="button"
                   className="inline-flex h-9 w-9 shrink-0 cursor-grab items-center justify-center rounded-xl text-white/30 hover:bg-white/[0.05] hover:text-white/60 active:cursor-grabbing"
                   aria-label="Drag"
                   tabIndex={-1}
                 >
                   <GripVertical className="h-4 w-4" />
-                </button>
+                </button> : <span className="h-9 w-9 shrink-0" />}
 
                 <span className={cn(
                   "flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[11px] font-bold tabular-nums",
@@ -251,7 +253,7 @@ export function ProfileTop10({ slug, initial, candidates, labels }: Props) {
                   </p>
                 </div>
 
-                <div className="flex shrink-0 items-center gap-1">
+                {canEdit ? <div className="flex shrink-0 items-center gap-1">
                   <button
                     type="button"
                     onClick={() => move(index, index - 1)}
@@ -279,7 +281,7 @@ export function ProfileTop10({ slug, initial, candidates, labels }: Props) {
                   >
                     <Trash2 className="h-4 w-4" />
                   </button>
-                </div>
+                </div> : null}
               </li>
             ))}
           </ul>
@@ -287,7 +289,7 @@ export function ProfileTop10({ slug, initial, candidates, labels }: Props) {
       </div>
 
       {/* Picker */}
-      <div className="border-t border-white/[0.06] pt-4">
+      {canEdit ? <div className="border-t border-white/[0.06] pt-4">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <button
             type="button"
@@ -373,7 +375,7 @@ export function ProfileTop10({ slug, initial, candidates, labels }: Props) {
             )}
           </div>
         )}
-      </div>
+      </div> : null}
     </div>
   );
 }

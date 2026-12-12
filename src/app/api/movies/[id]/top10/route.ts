@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { cookies } from "next/headers";
-import { isAuthenticatedCookieValue } from "@/lib/auth";
+import { canEditProfileCookieValue, isAuthenticatedCookieValue } from "@/lib/auth";
 import { SESSION_COOKIE } from "@/lib/constants";
 import { addToTop10, removeFromTop10, reorderTop10 } from "@/server/top10";
 import { prisma } from "@/lib/db";
@@ -14,6 +14,7 @@ export async function POST(
   request: NextRequest,
   context: { params: Promise<{ id: string }> },
 ) {
+  const token = (await cookies()).get(SESSION_COOKIE)?.value;
   if (!(await requireSession())) return NextResponse.json({ error: "UNAUTHORIZED" }, { status: 401 });
 
   const { id: movieId } = await context.params;
@@ -21,6 +22,7 @@ export async function POST(
     const body = (await request.json().catch(() => ({}))) as { profileSlug?: string };
     const profile = await prisma.profile.findUnique({ where: { slug: String(body.profileSlug || "") } });
     if (!profile) return NextResponse.json({ error: "PROFILE_NOT_FOUND" }, { status: 404 });
+    if (!(await canEditProfileCookieValue(token, profile.slug))) return NextResponse.json({ error: "FORBIDDEN" }, { status: 403 });
     await addToTop10(profile.id, movieId);
     return NextResponse.json({ ok: true });
   } catch (err) {
@@ -33,6 +35,7 @@ export async function DELETE(
   request: NextRequest,
   context: { params: Promise<{ id: string }> },
 ) {
+  const token = (await cookies()).get(SESSION_COOKIE)?.value;
   if (!(await requireSession())) return NextResponse.json({ error: "UNAUTHORIZED" }, { status: 401 });
 
   const { id: movieId } = await context.params;
@@ -40,6 +43,7 @@ export async function DELETE(
   if (slug !== "nicolas" && slug !== "ester") {
     return NextResponse.json({ error: "INVALID_PROFILE" }, { status: 400 });
   }
+  if (!(await canEditProfileCookieValue(token, slug))) return NextResponse.json({ error: "FORBIDDEN" }, { status: 403 });
   try {
     const profile = await prisma.profile.findUnique({ where: { slug } });
     if (!profile) return NextResponse.json({ error: "PROFILE_NOT_FOUND" }, { status: 404 });
@@ -55,6 +59,7 @@ export async function PUT(
   request: NextRequest,
   context: { params: Promise<{ id: string }> },
 ) {
+  const token = (await cookies()).get(SESSION_COOKIE)?.value;
   if (!(await requireSession())) return NextResponse.json({ error: "UNAUTHORIZED" }, { status: 401 });
 
   const { id: movieId } = await context.params;
@@ -62,6 +67,7 @@ export async function PUT(
   if (body.profileSlug !== "nicolas" && body.profileSlug !== "ester") {
     return NextResponse.json({ error: "INVALID_PROFILE" }, { status: 400 });
   }
+  if (!(await canEditProfileCookieValue(token, body.profileSlug))) return NextResponse.json({ error: "FORBIDDEN" }, { status: 403 });
   if (!Array.isArray(body.orderedIds) || !body.orderedIds.includes(movieId)) {
     return NextResponse.json({ error: "INVALID_ORDER" }, { status: 400 });
   }

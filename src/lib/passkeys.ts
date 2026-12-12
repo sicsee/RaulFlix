@@ -30,6 +30,8 @@ type StoredTransport =
   | "smart-card"
   | "usb";
 
+export type PasskeyProfile = "nicolas" | "ester";
+
 function getSecret(): string {
   const secret = process.env.AUTH_SECRET || process.env.SESSION_SECRET;
   if (!secret) throw new Error("AUTH_SECRET_MISSING");
@@ -165,18 +167,18 @@ function parseTransports(value: string | null | undefined): StoredTransport[] | 
   }
 }
 
-export async function createPasskeyRegistrationOptions() {
+export async function createPasskeyRegistrationOptions(profileSlug: PasskeyProfile) {
   const { rpID, rpName } = await getRpConfig();
 
-  const existing = await prisma.passkeyCredential.findMany({
-    select: { id: true, transports: true },
-  });
+  const existing = await prisma.$queryRaw<Array<{ id: string; transports: string }>>`
+    SELECT "id", "transports" FROM "passkey_credentials" WHERE "profileSlug" = ${profileSlug}
+  `;
 
   const options = await generateRegistrationOptions({
     rpName,
     rpID,
-    userName: "admin",
-    userDisplayName: "RaulFlix Admin",
+    userName: profileSlug,
+    userDisplayName: profileSlug === "ester" ? "Ester · RaulFlix" : "Nicolas · RaulFlix Admin",
     attestationType: "none",
     excludeCredentials: existing.map((c) => ({
       id: c.id,
@@ -195,7 +197,7 @@ export async function createPasskeyRegistrationOptions() {
   return withHints;
 }
 
-export async function verifyPasskeyRegistration(response: RegistrationResponseJSON, label?: string | null) {
+export async function verifyPasskeyRegistration(response: RegistrationResponseJSON, profileSlug: PasskeyProfile, label?: string | null) {
   const { rpID, origin } = await getRpConfig();
   const expectedChallenge = await readChallenge("register");
 
@@ -214,28 +216,24 @@ export async function verifyPasskeyRegistration(response: RegistrationResponseJS
   const { credential, credentialDeviceType, credentialBackedUp } = verification.registrationInfo;
   const transports = credential.transports ?? response.response.transports ?? [];
 
-  await prisma.passkeyCredential.create({
-    data: {
-      id: credential.id,
-      credentialId: credential.id,
-      publicKey: Buffer.from(credential.publicKey).toString("base64url"),
-      counter: credential.counter,
-      transports: JSON.stringify(transports),
-      deviceType: credentialDeviceType,
-      backedUp: credentialBackedUp,
-      label: label?.trim() || null,
-    },
-  });
+  await prisma.$executeRaw`
+    INSERT INTO "passkey_credentials"
+      ("id", "credentialId", "profileSlug", "publicKey", "counter", "transports", "deviceType", "backedUp", "label")
+    VALUES
+      (${credential.id}, ${credential.id}, ${profileSlug}, ${Buffer.from(credential.publicKey).toString("base64url")},
+       ${credential.counter}, ${JSON.stringify(transports)}, ${credentialDeviceType}, ${credentialBackedUp}, ${label?.trim() || null})
+  `;
 
   await clearChallenge();
   return { verified: true as const };
 }
 
-export async function createPasskeyLoginOptions() {
+export async function createPasskeyLoginOptions(profileSlug: PasskeyProfile) {
   const { rpID } = await getRpConfig();
-  const credentials = await prisma.passkeyCredential.findMany({
-    select: { id: true, transports: true },
-  });
+  const credentials = await prisma.$queryRaw<Array<{ id: string; transports: string }>>`
+    SELECT "id", "transports" FROM "passkey_credentials" WHERE "profileSlug" = ${profileSlug}
+  `;
+  if (credentials.length === 0) throw new Error("PASSKEY_NOT_CONFIGURED");
 
   const options = await generateAuthenticationOptions({
     rpID,
@@ -258,9 +256,17 @@ export async function verifyPasskeyLogin(response: AuthenticationResponseJSON) {
   const { rpID, origin } = await getRpConfig();
   const expectedChallenge = await readChallenge("login");
 
-  const existing = await prisma.passkeyCredential.findUnique({
-    where: { id: response.id },
-  });
+  const rows = await prisma.$queryRaw<Array<{
+    id: string;
+    profileSlug: string;
+    publicKey: string;
+    counter: number;
+    transports: string;
+  }>>`
+    SELECT "id", "profileSlug", "publicKey", "counter", "transports"
+    FROM "passkey_credentials" WHERE "id" = ${response.id}
+  `;
+  const existing = rows[0];
   if (!existing) {
     throw new Error("PASSKEY_NOT_FOUND");
   }
@@ -295,24 +301,24 @@ export async function verifyPasskeyLogin(response: AuthenticationResponseJSON) {
   });
 
   await clearChallenge();
-  return { verified: true as const, credentialId: existing.id };
+  return { verified: true as const, credentialId: existing.id, profileSlug: existing.profileSlug as PasskeyProfile };
 }
 
 export const createPasskeyAuthenticationOptions = createPasskeyLoginOptions;
 export const verifyPasskeyAuthentication = verifyPasskeyLogin;
 
-export async function listPasskeys() {
-  const rows = await prisma.passkeyCredential.findMany({
-    orderBy: { createdAt: "desc" },
-    select: {
-      id: true,
-      label: true,
-      deviceType: true,
-      backedUp: true,
-      createdAt: true,
-      lastUsedAt: true,
-    },
-  });
+export async function listPasskeys(profileSlug: PasskeyProfile) {
+  const rows = await prisma.$queryRaw<Array<{
+    id: string;
+    label: string | null;
+    deviceType: string | null;
+    backedUp: boolean;
+    createdAt: Date;
+    lastUsedAt: Date | null;
+  }>>`
+    SELECT "id", "label", "deviceType", "backedUp", "createdAt", "lastUsedAt"
+    FROM "passkey_credentials" WHERE "profileSlug" = ${profileSlug} ORDER BY "createdAt" DESC
+  `;
   return rows.map((row) => ({
     id: row.id,
     label: row.label,
@@ -323,12 +329,16 @@ export async function listPasskeys() {
   }));
 }
 
-export async function deletePasskey(id: string) {
-  await prisma.passkeyCredential.deleteMany({ where: { id } });
+export async function deletePasskey(id: string, profileSlug: PasskeyProfile) {
+  await prisma.$executeRaw`
+    DELETE FROM "passkey_credentials" WHERE "id" = ${id} AND "profileSlug" = ${profileSlug}
+  `;
   return { ok: true as const };
 }
 
-export async function hasPasskeys(): Promise<boolean> {
-  const count = await prisma.passkeyCredential.count();
-  return count > 0;
+export async function hasPasskeys(profileSlug: PasskeyProfile): Promise<boolean> {
+  const rows = await prisma.$queryRaw<Array<{ count: number }>>`
+    SELECT COUNT(*)::int AS "count" FROM "passkey_credentials" WHERE "profileSlug" = ${profileSlug}
+  `;
+  return (rows[0]?.count ?? 0) > 0;
 }

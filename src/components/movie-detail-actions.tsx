@@ -50,6 +50,8 @@ type Props = {
   /** Legacy prop name (backward compat). */
   initialEntries?: MovieDetailEntryInput[];
   locale?: "pt" | "en";
+  accountProfile: ProfileSlug;
+  isAdmin: boolean;
   /** Perfis que já possuem este filme no Top 10. */
   top10Slugs?: ProfileSlug[];
 };
@@ -228,12 +230,14 @@ export function MovieDetailActions({
   initialEntries,
   locale = "pt",
   top10Slugs,
+  accountProfile,
+  isAdmin,
 }: Props) {
   const t = COPY[locale];
   const toast = useToast();
   const router = useRouter();
   const [saving, setSaving] = useState(false);
-  const [activeSlug, setActiveSlug] = useState<ProfileSlug>("nicolas");
+  const [activeSlug, setActiveSlug] = useState<ProfileSlug>(accountProfile);
   const [watchedTogether, setWatchedTogether] = useState(false);
 
   const sourceEntries = (entries ?? initialEntries ?? []) as MovieDetailEntryInput[];
@@ -441,6 +445,7 @@ export function MovieDetailActions({
   const activeProfileMeta = profiles.find((p) => p.slug === activeSlug)!;
   const inTop10 = top10Set.has(activeSlug);
   const canSave = hasMeaningfulDraft(activeDraft) || Boolean(activeEntry);
+  const canEditActive = isAdmin || activeSlug === accountProfile;
 
   return (
     <div className="space-y-5">
@@ -453,7 +458,7 @@ export function MovieDetailActions({
           <button
             type="button"
             onClick={() => toggleTop10(activeSlug)}
-            disabled={top10Busy === activeSlug}
+            disabled={!canEditActive || top10Busy === activeSlug}
             className={cn(
               "inline-flex shrink-0 items-center gap-2 rounded-xl border px-3 py-2 text-sm font-medium transition-colors disabled:opacity-60",
               inTop10
@@ -512,7 +517,9 @@ export function MovieDetailActions({
           })}
         </div>
 
+        <fieldset disabled={!canEditActive} className="mt-3 min-w-0 border-0 p-0 disabled:opacity-80">
         {/* Watched together toggle */}
+        {isAdmin ? <>
         <button
           type="button"
           onClick={handleToggleTogether}
@@ -552,6 +559,7 @@ export function MovieDetailActions({
             />
           </span>
         </button>
+        </> : null}
 
         <div className="mt-5 space-y-5">
           {/* Status */}
@@ -672,6 +680,8 @@ export function MovieDetailActions({
 
           <p className="text-xs leading-relaxed text-white/40">{t.hint}</p>
         </div>
+        {!canEditActive ? <p className="mt-4 rounded-xl border border-white/[0.06] bg-white/[0.02] px-3 py-2 text-xs text-white/45">Somente leitura: este registro pertence ao Nicolas.</p> : null}
+        </fieldset>
       </div>
     </div>
   );

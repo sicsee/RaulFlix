@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
-import { isAuthenticatedCookieValue } from "@/lib/auth";
+import { isAdminCookieValue, isAuthenticatedCookieValue } from "@/lib/auth";
 import { SESSION_COOKIE } from "@/lib/constants";
 import { deleteMovie } from "@/server/movies";
 
@@ -11,6 +11,7 @@ export async function DELETE(
   const token = (await cookies()).get(SESSION_COOKIE)?.value;
   const session = await isAuthenticatedCookieValue(token);
   if (!session) return NextResponse.json({ error: "UNAUTHORIZED" }, { status: 401 });
+  if (!(await isAdminCookieValue(token))) return NextResponse.json({ error: "FORBIDDEN" }, { status: 403 });
 
   const { id } = await context.params;
   try {

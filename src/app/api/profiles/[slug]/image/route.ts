@@ -17,11 +17,11 @@ export async function GET(
 
   const { slug } = await context.params;
   const asset = request.nextUrl.searchParams.get("asset");
-  if ((slug !== "nicolas" && slug !== "ester") || (asset !== "avatar" && asset !== "banner")) {
+  if ((slug !== "nicolas" && slug !== "ester") || asset !== "avatar") {
     return NextResponse.json({ error: "NOT_FOUND" }, { status: 404 });
   }
 
-  const bytes = await getProfileImage(slug, asset);
+  const bytes = await getProfileImage(slug);
   if (!bytes) return NextResponse.json({ error: "IMAGE_NOT_FOUND" }, { status: 404 });
 
   return new Response(Buffer.from(bytes), {

@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { cookies } from "next/headers";
-import { isAuthenticatedCookieValue } from "@/lib/auth";
+import { isAdminCookieValue, isAuthenticatedCookieValue } from "@/lib/auth";
 import { SESSION_COOKIE } from "@/lib/constants";
 import { createTag, listTags } from "@/server/tags";
 
@@ -20,6 +20,7 @@ export async function POST(request: NextRequest) {
   if (!session) {
     return NextResponse.json({ error: "UNAUTHORIZED" }, { status: 401 });
   }
+  if (!(await isAdminCookieValue(token))) return NextResponse.json({ error: "FORBIDDEN" }, { status: 403 });
   try {
     const body = (await request.json()) as { name?: string; color?: string | null };
     const tag = await createTag(body.name || "", body.color);

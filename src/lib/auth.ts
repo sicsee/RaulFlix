@@ -4,6 +4,7 @@ import { createHash, timingSafeEqual } from "node:crypto";
 import { SESSION_COOKIE } from "@/lib/constants";
 import { prisma } from "@/lib/db";
 import { verifySessionToken } from "@/lib/session";
+import { cookies } from "next/headers";
 
 export {
   createSessionToken,
@@ -36,13 +37,39 @@ export function getConfiguredPasswordHash(): string | null {
   return null;
 }
 
-export function verifyPassword(password: string): boolean {
+export function verifyPassword(password: string, profile: "nicolas" | "ester" = "nicolas"): boolean {
+  if (profile === "ester") {
+    const configured = process.env.ESTER_PASSWORD;
+    if (!configured) throw new Error("ESTER_PASSWORD_NOT_CONFIGURED");
+    return safeEqualHex(sha256(password), sha256(configured));
+  }
   const configured = getConfiguredPasswordHash();
   if (!configured) {
     throw new Error("APP_PASSWORD_NOT_CONFIGURED");
   }
   const candidate = sha256(password);
   return safeEqualHex(candidate, configured);
+}
+
+export function canEditProfile(session: { profile?: "nicolas" | "ester"; role?: string } | null, profileSlug: string): boolean {
+  return Boolean(session && (session.role === "admin" || session.profile === profileSlug));
+}
+
+export function isAdminSession(session: { role?: string } | null): boolean {
+  return session?.role === "admin";
+}
+
+export async function canEditProfileCookieValue(cookieValue: string | null | undefined, profileSlug: string): Promise<boolean> {
+  return canEditProfile(await verifySessionToken(cookieValue), profileSlug);
+}
+
+export async function isAdminCookieValue(cookieValue: string | null | undefined): Promise<boolean> {
+  return isAdminSession(await verifySessionToken(cookieValue));
+}
+
+export async function getCurrentSession() {
+  const token = (await cookies()).get(SESSION_COOKIE)?.value;
+  return verifySessionToken(token);
 }
 
 export function isHttpsRequest(request: { headers: Headers; nextUrl: { protocol: string } }): boolean {

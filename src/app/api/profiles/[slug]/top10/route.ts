@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { cookies } from "next/headers";
-import { isAuthenticatedCookieValue } from "@/lib/auth";
+import { canEditProfileCookieValue, isAuthenticatedCookieValue } from "@/lib/auth";
 import { SESSION_COOKIE } from "@/lib/constants";
 import { prisma } from "@/lib/db";
 import { getTop10, replaceTop10 } from "@/server/top10";
@@ -22,8 +22,10 @@ export async function GET(_request: NextRequest, context: Ctx) {
 }
 
 export async function PUT(request: NextRequest, context: Ctx) {
+  const token = (await cookies()).get(SESSION_COOKIE)?.value;
   if (!(await requireSession())) return NextResponse.json({ error: "UNAUTHORIZED" }, { status: 401 });
   const { slug } = await context.params;
+  if (!(await canEditProfileCookieValue(token, slug))) return NextResponse.json({ error: "FORBIDDEN" }, { status: 403 });
   const profile = await prisma.profile.findUnique({ where: { slug } });
   if (!profile) return NextResponse.json({ error: "PROFILE_NOT_FOUND" }, { status: 404 });
 

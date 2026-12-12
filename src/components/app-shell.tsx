@@ -28,11 +28,15 @@ export function AppShell({
   locale,
   dict,
   profiles,
+  accountProfile,
+  isAdmin,
 }: {
   children: React.ReactNode;
   locale: Locale;
   dict: Dictionary;
   profiles: Profile[];
+  accountProfile: "nicolas" | "ester";
+  isAdmin: boolean;
 }) {
   const pathname = usePathname();
   const router = useRouter();
@@ -211,7 +215,7 @@ export function AppShell({
                 {nicolas && <ProfileAvatar slug={nicolas.slug} name={nicolas.name} color="#5B9BD5" imageUrl={nicolas.avatarUrl} className="h-6 w-6 text-[9px] ring-2 ring-[#0c1016]" />}
                 {ester && <ProfileAvatar slug={ester.slug} name={ester.name} color="#D98BA0" imageUrl={ester.avatarUrl} className="h-6 w-6 text-[9px] ring-2 ring-[#0c1016]" />}
               </div>
-              <span className="truncate text-[11px] text-[var(--muted)]">Nicolas & Ester</span>
+              <span className="truncate text-[11px] text-[var(--muted)]">{isAdmin ? "Nicolas · Admin" : accountProfile === "ester" ? "Ester" : "Nicolas"}</span>
             </div>
             <button
               onClick={handleLogout}
@@ -325,6 +329,7 @@ export function AppShell({
             </nav>
 
             <div className="p-4 border-t border-[var(--border)] space-y-3 bg-[#0b0f15]">
+              <p className="text-center text-xs text-[var(--muted)]">{isAdmin ? "Nicolas · Admin" : accountProfile === "ester" ? "Conta Ester" : "Nicolas"}</p>
               <Link
                 href="/add"
                 onClick={() => setMobileOpen(false)}

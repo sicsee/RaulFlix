@@ -10,6 +10,6 @@ export async function GET() {
   if (!session) {
     return NextResponse.json({ ok: false, error: "UNAUTHORIZED" }, { status: 401 });
   }
-  const items = await listPasskeys();
+  const items = await listPasskeys(session.profile);
   return NextResponse.json({ ok: true, items });
 }

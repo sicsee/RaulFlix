@@ -9,6 +9,7 @@ import { ProfileHeader } from "@/components/profile-header";
 import { MovieCard } from "@/components/movie-card";
 import { ProfileTop10 } from "@/components/profile-top10";
 import { tmdbPosterUrl } from "@/lib/tmdb-image";
+import { getCurrentSession } from "@/lib/auth";
 
 export const dynamic = "force-dynamic";
 
@@ -32,6 +33,8 @@ export default async function ProfilePage({
   const imageFlags = (await getProfileAssetFlags(slug)).get(slug);
 
   const { locale, dict } = await getI18n();
+  const session = await getCurrentSession();
+  const canEdit = session?.role === "admin" || session?.profile === profile.slug;
   const p = dict.profile;
   const accent = profile.themeColor || "var(--accent)";
   const isPt = locale === "pt";
@@ -103,8 +106,7 @@ export default async function ProfilePage({
         avatarColor={accent}
         avatarUrl={profile.avatarUrl}
         avatarPreviewUrl={imageFlags?.hasAvatar ? `/api/profiles/${slug}/image?asset=avatar&v=${profile.updatedAt.getTime()}` : profile.avatarUrl}
-        bannerUrl={profile.bannerUrl}
-        bannerPreviewUrl={imageFlags?.hasBanner ? `/api/profiles/${slug}/image?asset=banner&v=${profile.updatedAt.getTime()}` : profile.bannerUrl}
+        canEdit={canEdit}
         locale={locale}
       />
 
@@ -146,6 +148,7 @@ export default async function ProfilePage({
 
         <ProfileTop10
           slug={profileSlug}
+          canEdit={canEdit}
           initial={top10Items.map((it) => ({
             rank: it.rank,
             id: it.movie.id,
@@ -173,6 +176,7 @@ export default async function ProfilePage({
             noResults: isPt ? "Nenhum filme encontrado." : "No movies found.",
             remove: p.removeFromTop10,
             dragHint: p.top10DragHint,
+            readOnly: isPt ? "Visualização somente leitura." : "Read-only view.",
             limitReached: p.top10Limit,
             saved: isPt ? "Top 10 salvo." : "Top 10 saved.",
             saveFailed: isPt ? "Não foi possível salvar o Top 10." : "Could not save the Top 10.",

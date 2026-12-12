@@ -17,6 +17,7 @@ export function WatchlistRemoveButton({ movieId, profileSlugs, label, successLab
   const router = useRouter();
   const toast = useToast();
   const [pending, setPending] = useState(false);
+  if (profileSlugs.length === 0) return null;
 
   async function remove() {
     setPending(true);

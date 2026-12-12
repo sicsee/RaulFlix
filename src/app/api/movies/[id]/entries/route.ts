@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { cookies } from "next/headers";
-import { isAuthenticatedCookieValue } from "@/lib/auth";
+import { canEditProfileCookieValue, isAuthenticatedCookieValue } from "@/lib/auth";
 import { SESSION_COOKIE } from "@/lib/constants";
 import { prisma } from "@/lib/db";
 import { clampRating } from "@/lib/utils";
@@ -39,6 +39,7 @@ export async function POST(
     if (body.profileSlug !== "nicolas" && body.profileSlug !== "ester") {
       return NextResponse.json({ error: "INVALID_PROFILE" }, { status: 400 });
     }
+    if (!(await canEditProfileCookieValue(token, body.profileSlug))) return NextResponse.json({ error: "FORBIDDEN" }, { status: 403 });
 
     const profile = await prisma.profile.findUnique({ where: { slug: body.profileSlug } });
     if (!profile) return NextResponse.json({ error: "PROFILE_NOT_FOUND" }, { status: 404 });
@@ -102,6 +103,7 @@ export async function DELETE(
   if (profileSlug !== "nicolas" && profileSlug !== "ester") {
     return NextResponse.json({ error: "INVALID_PROFILE" }, { status: 400 });
   }
+  if (!(await canEditProfileCookieValue(token, profileSlug))) return NextResponse.json({ error: "FORBIDDEN" }, { status: 403 });
   try {
     const profile = await prisma.profile.findUnique({ where: { slug: profileSlug } });
     if (!profile) return NextResponse.json({ error: "PROFILE_NOT_FOUND" }, { status: 404 });

@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { cookies } from "next/headers";
-import { isAuthenticatedCookieValue } from "@/lib/auth";
+import { canEditProfileCookieValue, isAuthenticatedCookieValue } from "@/lib/auth";
 import { SESSION_COOKIE } from "@/lib/constants";
 import { toggleFavorite } from "@/server/movies";
 import { prisma } from "@/lib/db";
@@ -22,6 +22,7 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
     if (profileSlug !== "nicolas" && profileSlug !== "ester") {
       return NextResponse.json({ error: "INVALID_PROFILE" }, { status: 400 });
     }
+    if (!(await canEditProfileCookieValue(token, profileSlug))) return NextResponse.json({ error: "FORBIDDEN" }, { status: 403 });
 
     // Toggle if favorite not explicitly provided
     let desired: boolean;
