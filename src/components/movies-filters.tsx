@@ -82,7 +82,7 @@ export function MoviesFilters({ locale, basePath, genres, showWatchedBy = false,
   );
 
   return (
-    <div className={`panel min-w-0 flex-1 p-0 ${filtersOpen ? "" : "h-12"}`}>
+    <div className={`panel min-w-0 p-0 ${filtersOpen ? "w-full" : "w-fit max-w-full"} ${filtersOpen ? "" : "h-12"}`}>
       <div className={`flex ${filtersOpen ? "min-h-12" : "h-full"} items-center justify-between gap-3 px-2`}>
         <div className="flex items-center gap-2">
           <button
