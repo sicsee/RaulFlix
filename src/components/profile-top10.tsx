@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState, useTransition } from "react";
+import { useEffect, useMemo, useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 import { GripVertical, Plus, Trash2, Save, Search, X, Trophy, Film } from "lucide-react";
@@ -72,10 +72,18 @@ export function ProfileTop10({ slug, initial, candidates, labels }: Props) {
   const router = useRouter();
   const toast = useToast();
   const [items, setItems] = useState<MovieLite[]>(initial.slice(0, 10));
+  const initialSignature = initial.map((movie) => movie.id).join("|");
+  const appliedSignature = useRef(initialSignature);
   const [query, setQuery] = useState("");
   const [pickerOpen, setPickerOpen] = useState(false);
   const [isPending, startTransition] = useTransition();
   const [draggingId, setDraggingId] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (appliedSignature.current === initialSignature) return;
+    appliedSignature.current = initialSignature;
+    setItems(initial.slice(0, 10));
+  }, [initial, initialSignature]);
 
   const available = useMemo(() => {
     const selected = new Set(items.map((i) => i.id));

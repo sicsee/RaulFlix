@@ -105,7 +105,10 @@ export async function DELETE(
   try {
     const profile = await prisma.profile.findUnique({ where: { slug: profileSlug } });
     if (!profile) return NextResponse.json({ error: "PROFILE_NOT_FOUND" }, { status: 404 });
-    await prisma.movieEntry.deleteMany({ where: { movieId, profileId: profile.id } });
+    await prisma.$transaction([
+      prisma.movieEntry.deleteMany({ where: { movieId, profileId: profile.id } }),
+      prisma.top10Item.deleteMany({ where: { movieId, profileId: profile.id } }),
+    ]);
     return NextResponse.json({ ok: true });
   } catch (err) {
     const message = err instanceof Error ? err.message : "ERROR";
