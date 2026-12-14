@@ -392,12 +392,19 @@ export function AppShell({
                 <Link
                   key={item.href}
                   href={item.href}
-                  className="flex flex-col items-center -mt-5"
+                  className="relative flex flex-col items-center -mt-5"
                   aria-label={item.label}
+                  aria-current={active ? "page" : undefined}
                 >
-                  <span className="inline-flex h-14 w-14 items-center justify-center rounded-xl bg-[linear-gradient(135deg,#e8be68,#c9852a)] text-[#140f07] shadow-[0_10px_28px_rgba(226,180,90,0.32)]">
+                  <span className={cn(
+                    "inline-flex h-14 w-14 items-center justify-center rounded-xl bg-[linear-gradient(135deg,#e8be68,#c9852a)] text-[#140f07] transition-all duration-200",
+                    active
+                      ? "scale-105 ring-2 ring-[#ffe2a1] shadow-[0_0_0_5px_rgba(226,180,90,0.16),0_12px_30px_rgba(226,180,90,0.45)]"
+                      : "shadow-[0_10px_28px_rgba(226,180,90,0.28)]",
+                  )}>
                     <Plus size={24} strokeWidth={2} />
                   </span>
+                  {active ? <span className="mt-1.5 h-1 w-5 rounded-full bg-[var(--accent)] shadow-[0_0_10px_var(--accent)]" aria-hidden="true" /> : null}
                 </Link>
               );
             }
@@ -406,12 +413,15 @@ export function AppShell({
                 key={item.href}
                 href={item.href}
                 className={cn(
-                  "flex flex-col items-center gap-1 py-1.5 rounded-lg transition-colors min-w-0",
-                  active ? "text-[var(--accent)]" : "text-[var(--muted)]",
+                  "relative flex min-w-0 flex-col items-center gap-1 rounded-xl px-1.5 py-2 transition-all duration-200",
+                  active
+                    ? "-translate-y-0.5 bg-[var(--accent-soft)] text-[var(--accent)] shadow-[0_0_18px_var(--accent-soft)] ring-1 ring-[var(--accent)]/40"
+                    : "text-[var(--muted)] hover:bg-white/[0.04] hover:text-[var(--text)]",
                 )}
+                aria-current={active ? "page" : undefined}
               >
-                <Icon size={20} strokeWidth={active ? 1.9 : 1.5} />
-                <span className={cn("text-[10px] leading-none truncate max-w-full px-0.5", active ? "font-semibold" : "font-medium")}>
+                <Icon size={active ? 22 : 20} strokeWidth={active ? 2.3 : 1.5} />
+                <span className={cn("max-w-full truncate px-0.5 text-[10px] leading-none", active ? "font-bold" : "font-medium")}>
                   {item.label}
                 </span>
               </Link>

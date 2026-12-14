@@ -92,6 +92,14 @@ O build da Vercel já executa `prisma generate` antes de `next build`. Depois do
 - `npm run db:seed` — cria perfis/tags padrão
 - `npm run db:studio` — Prisma Studio
 
+## Rotina de manutenção
+
+Para cada mudança, trabalhe em uma branch e teste no localhost usando um banco de desenvolvimento separado. Confira os fluxos afetados e rode `npm run build`; depois envie a branch para a Vercel criar um Preview. Revise o Preview e os logs da Vercel antes de promover a mudança para produção.
+
+Para alterações de banco, aplique primeiro no banco de desenvolvimento e confira se os dados existentes continuam corretos. Antes de mexer no banco de produção, faça uma cópia/backup e use o SQL versionado em `prisma/manual-migrations/`. Evite `npm run db:push` contra produção sem revisar exatamente as alterações propostas.
+
+De tempos em tempos, revise os logs de erros da Vercel, confirme que o app abre e que login, cadastro de filmes e perfis continuam funcionando. Atualize dependências em mudanças pequenas, revise o `package-lock.json` e faça um Preview antes do deploy. Nunca envie `.env`, senhas ou chaves para o Git; mantenha as variáveis de produção nas configurações da Vercel.
+
 ## Segurança
 
 - Senha e segredo de sessão ficam apenas no servidor (`.env`).
