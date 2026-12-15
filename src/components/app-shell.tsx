@@ -15,6 +15,8 @@ import {
   X,
   Film,
   Search,
+  Clapperboard,
+  List,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { Dictionary, Locale } from "@/lib/i18n";
@@ -52,6 +54,8 @@ export function AppShell({
     { href: "/", label: dict.nav.home, icon: Home, match: (p: string) => p === "/" },
     { href: "/movies", label: dict.nav.movies, icon: Film, match: (p: string) => p.startsWith("/movies") },
     { href: "/watchlist", label: dict.nav.watchlist, icon: Bookmark, match: (p: string) => p.startsWith("/watchlist") },
+    { href: "/lists", label: locale === "pt" ? "Listas" : "Lists", icon: List, match: (p: string) => p.startsWith("/lists") },
+    { href: "/final-cut", label: locale === "pt" ? "Meu mês em filmes" : "My month in films", icon: Clapperboard, match: (p: string) => p.startsWith("/final-cut") },
     { href: "/profiles/nicolas", label: "Nicolas", icon: User, match: (p: string) => p === "/profiles/nicolas" },
     { href: "/profiles/ester", label: "Ester", icon: User, match: (p: string) => p === "/profiles/ester" },
     { href: "/settings", label: dict.nav.settings, icon: Settings, match: (p: string) => p.startsWith("/settings") },
@@ -62,7 +66,7 @@ export function AppShell({
     { href: "/movies", label: dict.nav.movies, icon: Film, match: (p: string) => p.startsWith("/movies") },
     { href: "/add", label: dict.nav.addMovie, icon: Plus, match: (p: string) => p === "/add", accent: true },
     { href: "/watchlist", label: dict.nav.watchlist, icon: Bookmark, match: (p: string) => p.startsWith("/watchlist") },
-    { href: "/settings", label: dict.nav.settings, icon: Settings, match: (p: string) => p.startsWith("/settings") },
+    { href: "/lists", label: locale === "pt" ? "Listas" : "Lists", icon: List, match: (p: string) => p.startsWith("/lists") },
   ];
 
   async function handleLogout() {

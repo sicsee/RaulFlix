@@ -1,0 +1,4106 @@
+{
+  "updatedAt": "2026-12-15T19:39:24.028Z",
+  "source": "The Movie Database (TMDB)",
+  "lists": {
+    "top-rated": [
+      {
+        "id": 1560520,
+        "title": "Batman: A Queda do Morcego - Parte 1",
+        "posterPath": "/kOeLi6uIhAlWchS7ZkgDwWSavYT.jpg",
+        "backdropPath": "/caBIySpwuFi2i7ynvHIlnxJLOdN.jpg",
+        "releaseYear": 2026,
+        "rating": 9
+      },
+      {
+        "id": 980431,
+        "title": "Avatar Aang: O Último Mestre do Ar",
+        "posterPath": "/tiUtJXN4OZaK2PQM0q8mbbBgKS4.jpg",
+        "backdropPath": "/ezbrL1dMymKQZw7mDEWa2ZTzN7d.jpg",
+        "releaseYear": 2026,
+        "rating": 8.9
+      },
+      {
+        "id": 1007757,
+        "title": "Como Mágica",
+        "posterPath": "/2TZiL4ZYOwWeIjGfz3glpMuPqpN.jpg",
+        "backdropPath": "/zMwhWailP1WY7sb6AoE6b8ugoy.jpg",
+        "releaseYear": 2026,
+        "rating": 8.8
+      },
+      {
+        "id": 1632181,
+        "title": "Socias por accidente",
+        "posterPath": "/j0CIVzeR7hRAPBPGR54qDZoOQpp.jpg",
+        "backdropPath": "/iCML6fBe3X0y06P33bM7dyYXPKZ.jpg",
+        "releaseYear": 2026,
+        "rating": 8.8
+      },
+      {
+        "id": 1311031,
+        "title": "Demon Slayer: Kimetsu no Yaiba Castelo Infinito",
+        "posterPath": "/41XdjOXGQoH0HTDNqEfwKGvGgwm.jpg",
+        "backdropPath": "/1RgPyOhN4DRs225BGTlHJqCudII.jpg",
+        "releaseYear": 2025,
+        "rating": 8.8
+      },
+      {
+        "id": 278,
+        "title": "Um Sonho de Liberdade",
+        "posterPath": "/umX3lBhHoTV7Lsci140Yr8VpXyN.jpg",
+        "backdropPath": "/v8xVDqt8uCul3c3mgx4VpGCwxJC.jpg",
+        "releaseYear": 1994,
+        "rating": 8.7
+      },
+      {
+        "id": 1621552,
+        "title": "A Captura",
+        "posterPath": "/z1BazG57E5JaNbxQ5kpXt8h8whv.jpg",
+        "backdropPath": "/c4U96GrPRfnNrS01mBtqnocvlLJ.jpg",
+        "releaseYear": 2026,
+        "rating": 8.7
+      },
+      {
+        "id": 238,
+        "title": "O Poderoso Chefão",
+        "posterPath": "/oJagOzBu9Rdd9BrciseCm3U3MCU.jpg",
+        "backdropPath": "/tSPT36ZKlP2WVHJLM4cQPLSzv3b.jpg",
+        "releaseYear": 1972,
+        "rating": 8.7
+      },
+      {
+        "id": 687163,
+        "title": "Devoradores de Estrelas",
+        "posterPath": "/2i8uru7rlbHKaoIbC2V4FZLT7uW.jpg",
+        "backdropPath": "/2I1OFQJ0L9T0dpU6FobKFWV2PxX.jpg",
+        "releaseYear": 2026,
+        "rating": 8.6
+      },
+      {
+        "id": 389,
+        "title": "12 Homens e uma Sentença",
+        "posterPath": "/aiHIhV8c45FzIlbqYlswrrNyQD6.jpg",
+        "backdropPath": "/qqHQsStV6exghCM7zbObuYBiYxw.jpg",
+        "releaseYear": 1957,
+        "rating": 8.6
+      },
+      {
+        "id": 240,
+        "title": "O Poderoso Chefão: Parte II",
+        "posterPath": "/3ViYPhSAPwH2avQjdMl49F8PklB.jpg",
+        "backdropPath": "/pGzqRKrYeK4LogoysNro0vG8d8N.jpg",
+        "releaseYear": 1974,
+        "rating": 8.6
+      },
+      {
+        "id": 424,
+        "title": "A Lista de Schindler",
+        "posterPath": "/lfJAj9OGsiSsbFxouRkGKqibHxf.jpg",
+        "backdropPath": "/zb6fM1CX41D9rF9hdgclu0peUmy.jpg",
+        "releaseYear": 1993,
+        "rating": 8.6
+      },
+      {
+        "id": 1218925,
+        "title": "Chainsaw Man – O Filme: Arco da Reze",
+        "posterPath": "/tj1XhCQ2Rw2sT2o7lIdqPIYvjsx.jpg",
+        "backdropPath": "/pQBjQCtldmru3EhWVH83qKfnvPL.jpg",
+        "releaseYear": 2025,
+        "rating": 8.6
+      },
+      {
+        "id": 155,
+        "title": "Batman: O Cavaleiro das Trevas",
+        "posterPath": "/dutnVGV9ljCZh84bkTE1TVZ4s4Y.jpg",
+        "backdropPath": "/cfT29Im5VDvjE0RpyKOSdCKZal7.jpg",
+        "releaseYear": 2008,
+        "rating": 8.5
+      },
+      {
+        "id": 1232449,
+        "title": "Corações Jovens",
+        "posterPath": "/o6HgnIbvKzitcwzmX3AmBjwxgMO.jpg",
+        "backdropPath": "/3HaqAPZ0C8n6Hd5T86U53yJlBAN.jpg",
+        "releaseYear": 2024,
+        "rating": 8.5
+      },
+      {
+        "id": 129,
+        "title": "A Viagem de Chihiro",
+        "posterPath": "/hhoKhsyJ3hFaxEm5pMdZRiTu2lJ.jpg",
+        "backdropPath": "/mSDsSDwaP3E7dEfUPWy4J0djt4O.jpg",
+        "releaseYear": 2001,
+        "rating": 8.5
+      },
+      {
+        "id": 936075,
+        "title": "Michael",
+        "posterPath": "/gKWVxVJ5Q0JcQKj2Z8Hu5Qwo7s2.jpg",
+        "backdropPath": "/ufSwlnECLoUbBjPrFqEQcWBzHwc.jpg",
+        "releaseYear": 2026,
+        "rating": 8.5
+      },
+      {
+        "id": 1630423,
+        "title": "Meu Querido Assassino",
+        "posterPath": "/9ZfPvLEx1xcuTkfAtrVyIbA5Vaw.jpg",
+        "backdropPath": "/xA6AM5MvEkieZKlv1Tn3sN23I7i.jpg",
+        "releaseYear": 2026,
+        "rating": 8.5
+      },
+      {
+        "id": 122,
+        "title": "O Senhor dos Anéis: O Retorno do Rei",
+        "posterPath": "/rU4oIKv5I4C59DpcXKmT7kNwGI0.jpg",
+        "backdropPath": "/ctiw6FZK4N36LmkjSklWEbuvlq9.jpg",
+        "releaseYear": 2003,
+        "rating": 8.5
+      },
+      {
+        "id": 497,
+        "title": "À Espera de um Milagre",
+        "posterPath": "/etnQFCNnTbXAi1wWB6WCWWzetjL.jpg",
+        "backdropPath": "/amZavErrjrdgDwhsIdpWxHNenIx.jpg",
+        "releaseYear": 1999,
+        "rating": 8.5
+      },
+      {
+        "id": 19404,
+        "title": "Dilwale vai levar a noiva",
+        "posterPath": "/2CAL2433ZeIihfX1Hb2139CX0pW.jpg",
+        "backdropPath": "/7VDLEHli74eLsYLNcq9djn1Gw76.jpg",
+        "releaseYear": 1995,
+        "rating": 8.5
+      },
+      {
+        "id": 157336,
+        "title": "Interestelar",
+        "posterPath": "/tR1XVa5bxgdh2bRw2u0DzrgkO2l.jpg",
+        "backdropPath": "/8sNiAPPYU14PUepFNeSNGUTiHW.jpg",
+        "releaseYear": 2014,
+        "rating": 8.5
+      },
+      {
+        "id": 372058,
+        "title": "Your Name.",
+        "posterPath": "/bMOKAjTU1TNUjRSF7icldbii06u.jpg",
+        "backdropPath": "/mMtUybQ6hL24FXo0F3Z4j2KG7kZ.jpg",
+        "releaseYear": 2016,
+        "rating": 8.5
+      },
+      {
+        "id": 496243,
+        "title": "Parasita",
+        "posterPath": "/bNGW8zYA91VqTZfV3jnKHPEKKvB.jpg",
+        "backdropPath": "/hiKmpZMGZsrkA3cdce8a7Dpos1j.jpg",
+        "releaseYear": 2019,
+        "rating": 8.5
+      },
+      {
+        "id": 680,
+        "title": "Pulp Fiction: Tempo de Violência",
+        "posterPath": "/tptjnB2LDbuUWya9Cx5sQtv5hqb.jpg",
+        "backdropPath": "/suaEOtk1N1sgg2MTM7oZd2cfVp3.jpg",
+        "releaseYear": 1994,
+        "rating": 8.5
+      },
+      {
+        "id": 14537,
+        "title": "Harakiri",
+        "posterPath": "/o6oORLNmEHiwqXjgGEGDoN720Bk.jpg",
+        "backdropPath": "/5UOJ8wYxblPNE9KIdzbGCUC7gti.jpg",
+        "releaseYear": 1962,
+        "rating": 8.5
+      },
+      {
+        "id": 429,
+        "title": "Três Homens em Conflito",
+        "posterPath": "/16z08yn82sTmdSS7nsGvRNDIVnz.jpg",
+        "backdropPath": "/x4biAVdPVCghBlsVIzB6NmbghIz.jpg",
+        "releaseYear": 1966,
+        "rating": 8.5
+      },
+      {
+        "id": 667257,
+        "title": "Cosas Imposibles",
+        "posterPath": "/eaf7GQj0ieOwm08rrvjJQNbN0kN.jpg",
+        "backdropPath": "/bxSBOAD8AuMHYMdW3jso9npAkgt.jpg",
+        "releaseYear": 2021,
+        "rating": 8.5
+      },
+      {
+        "id": 13,
+        "title": "Forrest Gump: O Contador de Histórias",
+        "posterPath": "/d74WpIsH8379TIL4wUxDneRCYv2.jpg",
+        "backdropPath": "/66Kn4XWhkuPkJxOJyPEx4U2CUfN.jpg",
+        "releaseYear": 1994,
+        "rating": 8.5
+      },
+      {
+        "id": 346,
+        "title": "Os Sete Samurais",
+        "posterPath": "/2f3Aw6GCzpn1qw56xq78dH0VBgn.jpg",
+        "backdropPath": "/qvZ91FwMq6O47VViAr8vZNQz3WI.jpg",
+        "releaseYear": 1954,
+        "rating": 8.5
+      },
+      {
+        "id": 120,
+        "title": "O Senhor dos Anéis: A Sociedade do Anel",
+        "posterPath": "/tlvsNCwWEIgwAM23aNzTmMIcPEZ.jpg",
+        "backdropPath": "/z51Wzj94hvAIsWfknifKTqKJRwp.jpg",
+        "releaseYear": 2001,
+        "rating": 8.5
+      },
+      {
+        "id": 12477,
+        "title": "Túmulo dos Vagalumes",
+        "posterPath": "/bhPpSMKqabTXp4LuBRtK8Ndme3W.jpg",
+        "backdropPath": "/aHaqZpOL7UyVu0nKqp3SMz0o2E1.jpg",
+        "releaseYear": 1988,
+        "rating": 8.5
+      },
+      {
+        "id": 769,
+        "title": "Os Bons Companheiros",
+        "posterPath": "/sTReXuaND1AjkXUfjl1gqRcuGfI.jpg",
+        "backdropPath": "/6qgSKYgkHLL0vAVbsqRfo8KmZgL.jpg",
+        "releaseYear": 1990,
+        "rating": 8.5
+      },
+      {
+        "id": 550,
+        "title": "Clube da Luta",
+        "posterPath": "/mCICnh7QBH0gzYaTQChBDDVIKdm.jpg",
+        "backdropPath": "/c6OLXfKAk5BKeR6broC8pYiCquX.jpg",
+        "releaseYear": 1999,
+        "rating": 8.4
+      },
+      {
+        "id": 121,
+        "title": "O Senhor dos Anéis: As Duas Torres",
+        "posterPath": "/mCs8vxvScCqVM3YFMQIdbrdFEhu.jpg",
+        "backdropPath": "/6G73mNyooWAEQTpckPSnFxFoNmc.jpg",
+        "releaseYear": 2002,
+        "rating": 8.4
+      },
+      {
+        "id": 637,
+        "title": "A Vida é Bela",
+        "posterPath": "/dkK48wCY4aVpWFDdPpS6DxQ1bvB.jpg",
+        "backdropPath": "/6aNKD81RHR1DqUUa8kOZ1TBY1Lp.jpg",
+        "releaseYear": 1997,
+        "rating": 8.4
+      },
+      {
+        "id": 11216,
+        "title": "Cinema Paradiso",
+        "posterPath": "/kkmwHNAiCea2QGX6kgPmdDKaWyp.jpg",
+        "backdropPath": "/zoVeIgKzGJzpdG6Gwnr7iOYfIMU.jpg",
+        "releaseYear": 1988,
+        "rating": 8.4
+      },
+      {
+        "id": 598,
+        "title": "Cidade de Deus",
+        "posterPath": "/gfnXixcGC060QcG6JPxN6AMdVsq.jpg",
+        "backdropPath": "/uvitbjFU4JqvMwIkMWHp69bmUzG.jpg",
+        "releaseYear": 2002,
+        "rating": 8.4
+      },
+      {
+        "id": 1181678,
+        "title": "¿Quieres ser mi hijo?",
+        "posterPath": "/6PQJsmuvSMZQMmlJfTpjIkrizUh.jpg",
+        "backdropPath": "/xyWKrni8WrYzqn7ztvI5nIY0h62.jpg",
+        "releaseYear": 2023,
+        "rating": 8.4
+      },
+      {
+        "id": 969681,
+        "title": "Homem-Aranha: Um Novo Dia",
+        "posterPath": "/x0nvYzQpyJc5pdT9lMnkMuYAg0O.jpg",
+        "backdropPath": "/r08LxMJCbf1SiJIWeyH9aJmdqwC.jpg",
+        "releaseYear": 2026,
+        "rating": 8.4
+      },
+      {
+        "id": 620249,
+        "title": "A Lenda de Hei",
+        "posterPath": "/vmlg5d0oF2Ehe19Cz83oEMKhM6e.jpg",
+        "backdropPath": "/niMCrXNVxEYXHSeQU0GPos0vdED.jpg",
+        "releaseYear": 2019,
+        "rating": 8.4
+      },
+      {
+        "id": 770156,
+        "title": "Um Anjo em Nossas Vidas",
+        "posterPath": "/mN40ZW5Fw9oMUaVfYcqcvqQ49bu.jpg",
+        "backdropPath": "/7jS69IM8bK7ooOWGFmM9G6JcenO.jpg",
+        "releaseYear": 2020,
+        "rating": 8.4
+      },
+      {
+        "id": 324857,
+        "title": "Homem-Aranha: No Aranhaverso",
+        "posterPath": "/ybQSBSrINtjWsJQ6Ih8sva8HlEZ.jpg",
+        "backdropPath": "/1ntePsIqeklfmrQJqZPncCydsqY.jpg",
+        "releaseYear": 2018,
+        "rating": 8.4
+      },
+      {
+        "id": 539,
+        "title": "Psicose",
+        "posterPath": "/oC2iYT2on8c2iZnehah1l6AWqGu.jpg",
+        "backdropPath": "/mufF1aYvwdpKerhq5R1YrVcbJLY.jpg",
+        "releaseYear": 1960,
+        "rating": 8.4
+      },
+      {
+        "id": 510,
+        "title": "Um Estranho no Ninho",
+        "posterPath": "/nqz0NHRmbc57HZdZxi66shMzGKO.jpg",
+        "backdropPath": "/vMylmakO2K9cZexNUze8wa9muJp.jpg",
+        "releaseYear": 1975,
+        "rating": 8.4
+      },
+      {
+        "id": 255709,
+        "title": "Esperança",
+        "posterPath": "/m16XObBrqvhX895iwWzZ9Gi7cWY.jpg",
+        "backdropPath": "/cri20wZDTl1X5QpxlWCSJ4HSpTF.jpg",
+        "releaseYear": 2013,
+        "rating": 8.4
+      },
+      {
+        "id": 40096,
+        "title": "O Auto da Compadecida",
+        "posterPath": "/y3IhuITELtprMhUd7bccu629rba.jpg",
+        "backdropPath": "/alQqTpmEkxSLgajfEYTsTH6nAKB.jpg",
+        "releaseYear": 2000,
+        "rating": 8.4
+      },
+      {
+        "id": 378064,
+        "title": "A Voz do Silêncio",
+        "posterPath": "/haMUCn5bNgeKb2EkILvhYGoHXZX.jpg",
+        "backdropPath": "/5lAMQMWpXMsirvtLLvW7cJgEPkU.jpg",
+        "releaseYear": 2016,
+        "rating": 8.4
+      },
+      {
+        "id": 1891,
+        "title": "Guerra nas Estrelas: O Império Contra-Ataca",
+        "posterPath": "/dLGT8b4Ut10z44uYLaip4QiwKta.jpg",
+        "backdropPath": "/k9pshruhCpJAdH9RaGJO6jaWQ4X.jpg",
+        "releaseYear": 1980,
+        "rating": 8.4
+      },
+      {
+        "id": 12493,
+        "title": "Céu e Inferno",
+        "posterPath": "/iRvFiy9JpNMQp9PUG2qvN0jfcdG.jpg",
+        "backdropPath": "/i1NjlccZcuqbgDCS92RHdhEnx59.jpg",
+        "releaseYear": 1963,
+        "rating": 8.4
+      },
+      {
+        "id": 4935,
+        "title": "O Castelo Animado",
+        "posterPath": "/1hTfaEWktMJPxCk5nZNtK7F86C9.jpg",
+        "backdropPath": "/nv5wwZou159v5OC61i4ElR7OqyY.jpg",
+        "releaseYear": 2004,
+        "rating": 8.4
+      },
+      {
+        "id": 807,
+        "title": "Seven - Os Sete Crimes Capitais",
+        "posterPath": "/dZXYPSEaXCeigR2GEuZoukNmLTf.jpg",
+        "backdropPath": "/jwBs4djVIe9Kz3Vu9rsI9aEEKWU.jpg",
+        "releaseYear": 1995,
+        "rating": 8.4
+      },
+      {
+        "id": 244786,
+        "title": "Whiplash: Em Busca da Perfeição",
+        "posterPath": "/2msJb27jMeuA101ox4MuTQK4mDa.jpg",
+        "backdropPath": "/fRGxZuo7jJUWQsVg9PREb98Aclp.jpg",
+        "releaseYear": 2014,
+        "rating": 8.4
+      },
+      {
+        "id": 696374,
+        "title": "O Inferno de Gabriel",
+        "posterPath": "/4qbYAHZkxfye1TI6HsQ8I6G3iiJ.jpg",
+        "backdropPath": "/nIkcTtuhmkl1GZO2LfZi7SwFz7F.jpg",
+        "releaseYear": 2020,
+        "rating": 8.4
+      },
+      {
+        "id": 27205,
+        "title": "A Origem",
+        "posterPath": "/9e3Dz7aCANy5aRUQF745IlNloJ1.jpg",
+        "backdropPath": "/8ZTVqvKDQ8emSGUEMjsS4yHAwrp.jpg",
+        "releaseYear": 2010,
+        "rating": 8.4
+      },
+      {
+        "id": 423,
+        "title": "O Pianista",
+        "posterPath": "/g0s9Yb5tfka73UKxFAPxO9lPHBW.jpg",
+        "backdropPath": "/c0fB9xk7D1aVb3Bg2rk2SVJcGn.jpg",
+        "releaseYear": 2002,
+        "rating": 8.4
+      },
+      {
+        "id": 311,
+        "title": "Era Uma Vez na América",
+        "posterPath": "/ojfEiNOBX7eqh4fDhRhNDTwb38R.jpg",
+        "backdropPath": "/wD9ljsq3TOnzpebPeupMKkuS5hJ.jpg",
+        "releaseYear": 1984,
+        "rating": 8.4
+      },
+      {
+        "id": 1419406,
+        "title": "Operação Sombra",
+        "posterPath": "/zI4UdGnD4KMjiaGQTgF5PMiagVF.jpg",
+        "backdropPath": "/4BtL2vvEufDXDP4u6xQjjQ1Y2aT.jpg",
+        "releaseYear": 2025,
+        "rating": 8.4
+      },
+      {
+        "id": 1383731,
+        "title": "Vingadora",
+        "posterPath": "/l4WzNZC5o9KXnps4smVt45v1nYX.jpg",
+        "backdropPath": "/vpuPY4UziUCxv7gYYoaZQ3LX7to.jpg",
+        "releaseYear": 2026,
+        "rating": 8.4
+      },
+      {
+        "id": 274,
+        "title": "O Silêncio dos Inocentes",
+        "posterPath": "/5fCrBDJLHxywiFr19o4aOWf92VN.jpg",
+        "backdropPath": "/mbOx1wxMLikzwWUO9TKAcFIy6op.jpg",
+        "releaseYear": 1991,
+        "rating": 8.3
+      },
+      {
+        "id": 569094,
+        "title": "Homem-Aranha: Através do Aranhaverso",
+        "posterPath": "/fBS6y0LYX4kU6pPSBYMdQy6SIHX.jpg",
+        "backdropPath": "/kVd3a9YeLGkoeR50jGEXM6EqseS.jpg",
+        "releaseYear": 2023,
+        "rating": 8.3
+      },
+      {
+        "id": 1058694,
+        "title": "Radical: Ensinamentos de Um Professor",
+        "posterPath": "/luYPlXAygTL09X4EgNXjmEj5J9I.jpg",
+        "backdropPath": "/gutU32BiBxJvJdzLv5RWC9hQhNh.jpg",
+        "releaseYear": 2023,
+        "rating": 8.3
+      },
+      {
+        "id": 724089,
+        "title": "O Inferno de Gabriel - Parte 2",
+        "posterPath": "/x5o8cLZfEXMoZczTYWLrUo1P7UJ.jpg",
+        "backdropPath": "/jtAI6OJIWLWiRItNSZoWjrsUtmi.jpg",
+        "releaseYear": 2020,
+        "rating": 8.3
+      },
+      {
+        "id": 567,
+        "title": "Janela Indiscreta",
+        "posterPath": "/ckYI4gqqKlSWAVwtLfZSUfwoquW.jpg",
+        "backdropPath": "/5bN06p5OwRUEqcfrtNs5egV16yb.jpg",
+        "releaseYear": 1954,
+        "rating": 8.3
+      },
+      {
+        "id": 105,
+        "title": "De Volta para o Futuro",
+        "posterPath": "/i996T0lI1fGtFEowiH3V6eZthL0.jpg",
+        "backdropPath": "/5bzPWQ2dFUl2aZKkp7ILJVVkRed.jpg",
+        "releaseYear": 1985,
+        "rating": 8.3
+      },
+      {
+        "id": 73,
+        "title": "A Outra História Americana",
+        "posterPath": "/hgvKHv8d9bQEiQV5JE8nx0I2zhr.jpg",
+        "backdropPath": "/6qHI1IYj7QlLSCwHRzkL62X175s.jpg",
+        "releaseYear": 1998,
+        "rating": 8.3
+      },
+      {
+        "id": 128,
+        "title": "Princesa Mononoke",
+        "posterPath": "/7EadOwHmyQgOnlghRiWBygNtnjl.jpg",
+        "backdropPath": "/gl0jzn4BupSbL2qMVeqrjKkF9Js.jpg",
+        "releaseYear": 1997,
+        "rating": 8.3
+      },
+      {
+        "id": 761053,
+        "title": "O Inferno de Gabriel - Parte 3",
+        "posterPath": "/7Lu59Kxb7ndGI7CA942FeNOlLfB.jpg",
+        "backdropPath": "/cY9X3gHcu4zK9vAy3s77xyorm0d.jpg",
+        "releaseYear": 2020,
+        "rating": 8.3
+      },
+      {
+        "id": 3782,
+        "title": "Viver",
+        "posterPath": "/usuyHPG1rKzgANnMufwJRqxQu0Q.jpg",
+        "backdropPath": "/fS4xXq5lVwu1V95qB4murKZgPFo.jpg",
+        "releaseYear": 1952,
+        "rating": 8.3
+      },
+      {
+        "id": 1184918,
+        "title": "Robô Selvagem",
+        "posterPath": "/gAHNIZKG8fmK7njOTpMmLKJXiag.jpg",
+        "backdropPath": "/1pmXyN3sKeYoUhu5VBZiDU4BX21.jpg",
+        "releaseYear": 2024,
+        "rating": 8.3
+      },
+      {
+        "id": 1330021,
+        "title": "Criaturas Extraordinariamente Brilhantes",
+        "posterPath": "/iMJaRPY4xx4lScIaIWd67yWJuqc.jpg",
+        "backdropPath": "/bVGHSe47W6oCQL1Q88pvRAet51A.jpg",
+        "releaseYear": 2026,
+        "rating": 8.3
+      },
+      {
+        "id": 10494,
+        "title": "Perfect Blue",
+        "posterPath": "/79vujbsWEbX4dzffBV541QXN6sf.jpg",
+        "backdropPath": "/mHG7dpLb0ZScSY3LpP443IHRmjy.jpg",
+        "releaseYear": 1998,
+        "rating": 8.3
+      },
+      {
+        "id": 207,
+        "title": "Sociedade dos Poetas Mortos",
+        "posterPath": "/gMmbJEqEzupp4BYTcRkNsPDPvQE.jpg",
+        "backdropPath": "/lFIXZpwwlF9hg8NM3RazaIJDuaj.jpg",
+        "releaseYear": 1989,
+        "rating": 8.3
+      },
+      {
+        "id": 101,
+        "title": "O Profissional",
+        "posterPath": "/lNyuX5XibtzRImuhACGy42jHXIs.jpg",
+        "backdropPath": "/fj0hwDJEOOHllRim2BMt5L7tbjf.jpg",
+        "releaseYear": 1994,
+        "rating": 8.3
+      },
+      {
+        "id": 791523,
+        "title": "O Bosque Selvagem",
+        "posterPath": "/mcuUYNWGJHPEaRumOlgSZCzMRPc.jpg",
+        "backdropPath": "/cf7cL3raEGYTGa3qT8LOas7QWgN.jpg",
+        "releaseYear": 2026,
+        "rating": 8.3
+      },
+      {
+        "id": 533514,
+        "title": "Violet Evergarden: O Filme",
+        "posterPath": "/klSuPjBIpZcogieQgETCkBYoM8S.jpg",
+        "backdropPath": "/wGwSWDG3LIQxchg2M8HV7bDqYKU.jpg",
+        "releaseYear": 2020,
+        "rating": 8.3
+      },
+      {
+        "id": 3082,
+        "title": "Tempos Modernos",
+        "posterPath": "/zQJto2v1hYzm54lHlTZp8d7vRwS.jpg",
+        "backdropPath": "/kSlO1pHpwQfPQdgVPr7dJiJNtJ8.jpg",
+        "releaseYear": 1936,
+        "rating": 8.3
+      },
+      {
+        "id": 372754,
+        "title": "Colegas de Classe",
+        "posterPath": "/7byisQANRFHf9SC60n5PaLywuMa.jpg",
+        "backdropPath": "/tLmyP7akYmxLwyfTEt2qyj2sOR3.jpg",
+        "releaseYear": 2016,
+        "rating": 8.3
+      },
+      {
+        "id": 1585,
+        "title": "A Felicidade Não Se Compra",
+        "posterPath": "/u9oQTcUTcWxJwv60JkGVjIBzfuB.jpg",
+        "backdropPath": "/ch3lDc4xQ9MpsNEpnRhvR8PIxxK.jpg",
+        "releaseYear": 1946,
+        "rating": 8.3
+      },
+      {
+        "id": 914,
+        "title": "O Grande Ditador",
+        "posterPath": "/Mjc994AW1r5hcXAh0PFjTdd7iY.jpg",
+        "backdropPath": "/c8Pi8F1FzpNebtgXcSjC9nWCdSW.jpg",
+        "releaseYear": 1940,
+        "rating": 8.3
+      },
+      {
+        "id": 1317149,
+        "title": "Eu Juro",
+        "posterPath": "/oxUXflvmPc1dK9oIMK4qXiCIyD4.jpg",
+        "backdropPath": "/4mKczHAW4XPDXGk7V5k7Ui3dgUk.jpg",
+        "releaseYear": 2025,
+        "rating": 8.3
+      },
+      {
+        "id": 77338,
+        "title": "Intocáveis",
+        "posterPath": "/2tAzFC2xUAXEx96l5Xixb6WLAyO.jpg",
+        "backdropPath": "/q6OGlZ1KMEb14AC8KbPCxyNOal6.jpg",
+        "releaseYear": 2011,
+        "rating": 8.3
+      },
+      {
+        "id": 42269,
+        "title": "Nós Que Nos Amávamos Tanto",
+        "posterPath": "/jsjfvG1971tCUPtvj1dNSPWNzST.jpg",
+        "backdropPath": "/2Kkqmy3EpXqBDqv1vvsNXX3pwww.jpg",
+        "releaseYear": 1974,
+        "rating": 8.3
+      },
+      {
+        "id": 599,
+        "title": "Crepúsculo dos Deuses",
+        "posterPath": "/6QF7eBOqANsxj7QdIMRCEyUHW3F.jpg",
+        "backdropPath": "/p47ihFj4A7EpBjmPHdTj4ipyq1S.jpg",
+        "releaseYear": 1950,
+        "rating": 8.3
+      },
+      {
+        "id": 1356039,
+        "title": "Contra-Ataque",
+        "posterPath": "/iQsMy1xn8NG1VfVWFpEhhAsp4pi.jpg",
+        "backdropPath": "/deUWVEgNh2IGjShyymZhaYP40ye.jpg",
+        "releaseYear": 2025,
+        "rating": 8.3
+      },
+      {
+        "id": 603,
+        "title": "Matrix",
+        "posterPath": "/lDqMDI3xpbB9UQRyeXfei0MXhqb.jpg",
+        "backdropPath": "/tlm8UkiQsitc8rSuIAscQDCnP8d.jpg",
+        "releaseYear": 1999,
+        "rating": 8.3
+      },
+      {
+        "id": 654299,
+        "title": "Como caído del cielo",
+        "posterPath": "/o9cSEHrXzPOO4OIoT9yrdxc216w.jpg",
+        "backdropPath": "/o33acwn7KliNpJRbjy4FrMSpiQ9.jpg",
+        "releaseYear": 2019,
+        "rating": 8.3
+      },
+      {
+        "id": 644479,
+        "title": "Dedicada a Minha Ex",
+        "posterPath": "/tF7AXdCygfZ2XHLHx7K2xqnkhHI.jpg",
+        "backdropPath": "/8g1rUabKleLvovt0Sx6bXgWfC42.jpg",
+        "releaseYear": 2019,
+        "rating": 8.3
+      },
+      {
+        "id": 820067,
+        "title": "The Quintessential Quintuplets: O Filme",
+        "posterPath": "/fOTg158koIDobG9Dhh94unOuKd8.jpg",
+        "backdropPath": "/gcgKSyE2iqwfKWMDZ8TJPxeIu0P.jpg",
+        "releaseYear": 2022,
+        "rating": 8.3
+      },
+      {
+        "id": 335,
+        "title": "Era uma Vez no Oeste",
+        "posterPath": "/sBcaRQEZInpiQNSKKW5wjcEtXUS.jpg",
+        "backdropPath": "/u5IhDThM1SClL4pkCUp8hOmsDQJ.jpg",
+        "releaseYear": 1968,
+        "rating": 8.3
+      },
+      {
+        "id": 975,
+        "title": "Glória Feita de Sangue",
+        "posterPath": "/3tn73tCktCnZ9CkiUms2cJC4BKt.jpg",
+        "backdropPath": "/nbMY2UcNnaAr3jrrowzN0NaxQyr.jpg",
+        "releaseYear": 1957,
+        "rating": 8.3
+      },
+      {
+        "id": 504253,
+        "title": "Eu Quero Comer seu Pâncreas",
+        "posterPath": "/8xAwcL3ALTHzHMKkVIApiKwVEzt.jpg",
+        "backdropPath": "/YLyORLsYIjC0d1TFBSpJKk7piP.jpg",
+        "releaseYear": 2018,
+        "rating": 8.3
+      },
+      {
+        "id": 28,
+        "title": "Apocalypse Now",
+        "posterPath": "/veXttPnNe8EZulvmeGTyDUrG9T4.jpg",
+        "backdropPath": "/49fzLedFVKgGgFChLMuulDJBY1c.jpg",
+        "releaseYear": 1979,
+        "rating": 8.3
+      },
+      {
+        "id": 614945,
+        "title": "Mensagens para Isabelle",
+        "posterPath": "/nf7N5j407xPTOEPG0feJJbKFNRd.jpg",
+        "backdropPath": "/2WU6Y6aonzD6uAaCmNnEFlesxxJ.jpg",
+        "releaseYear": 2026,
+        "rating": 8.3
+      },
+      {
+        "id": 18491,
+        "title": "Neon Genesis Evangelion: O Fim do Evangelho",
+        "posterPath": "/42SN2dxxGPOTDrhntM1uP3RSaUb.jpg",
+        "backdropPath": "/AfyuI3glMCBDFmNPj9PY6DwbgGp.jpg",
+        "releaseYear": 1997,
+        "rating": 8.3
+      },
+      {
+        "id": 31439,
+        "title": "Tempo de Viver",
+        "posterPath": "/uFnjTBS6lxQULEr73rI6OEreQE9.jpg",
+        "backdropPath": "/s7xVB5OPWw6GO40VBeEJcX9EwNt.jpg",
+        "releaseYear": 1994,
+        "rating": 8.3
+      },
+      {
+        "id": 8587,
+        "title": "O Rei Leão",
+        "posterPath": "/8aIvm8OaJISOpVTt7rMIh7X35G5.jpg",
+        "backdropPath": "/wXsQvli6tWqja51pYxXNG1LFIGV.jpg",
+        "releaseYear": 1994,
+        "rating": 8.3
+      },
+      {
+        "id": 1139087,
+        "title": "Era uma vez um Estúdio",
+        "posterPath": "/s9kAmpg4F95vJXx1BD3T7zC9oYT.jpg",
+        "backdropPath": "/8KJMOKyl9rpgb9ELEwhfBMIaTHw.jpg",
+        "releaseYear": 2023,
+        "rating": 8.2
+      },
+      {
+        "id": 637920,
+        "title": "Milagre na Cela 7",
+        "posterPath": "/o78AFyz5cbRIEPvi7DwFGO01Wof.jpg",
+        "backdropPath": "/ogyUszy5ZjQyXpKd6f5aT4lHVaq.jpg",
+        "releaseYear": 2019,
+        "rating": 8.2
+      },
+      {
+        "id": 92060,
+        "title": "Michael Jackson: Thriller",
+        "posterPath": "/djv4LM6uanJriwpsOyJzaaSp4gf.jpg",
+        "backdropPath": "/aVefEnQsfNPUrgsuMszTDt165P0.jpg",
+        "releaseYear": 1983,
+        "rating": 8.2
+      },
+      {
+        "id": 299534,
+        "title": "Vingadores: Ultimato",
+        "posterPath": "/q6725aR8Zs4IwGMXzZT8aC8lh41.jpg",
+        "backdropPath": "/7RyHsO4yDXtBv1zUU3mTpHeQ0d5.jpg",
+        "releaseYear": 2019,
+        "rating": 8.2
+      },
+      {
+        "id": 901,
+        "title": "Luzes da Cidade",
+        "posterPath": "/s0T1MpsDcQCmqOTJ47zASE1PevI.jpg",
+        "backdropPath": "/Ma7mQsldFCaQpsZbm8zolgLfmV.jpg",
+        "releaseYear": 1931,
+        "rating": 8.2
+      },
+      {
+        "id": 299536,
+        "title": "Vingadores: Guerra Infinita",
+        "posterPath": "/A4kvp7vY1BDLrrQIagRCffLKj1t.jpg",
+        "backdropPath": "/mDfJG3LC3Dqb67AZ52x3Z0jU0uB.jpg",
+        "releaseYear": 2018,
+        "rating": 8.2
+      },
+      {
+        "id": 630566,
+        "title": "Clouds",
+        "posterPath": "/euWiWsHhPeSGFsIO5ArzCkGeskG.jpg",
+        "backdropPath": "/L7DIiAdP8DnNqOh7454ZrTYspR.jpg",
+        "releaseYear": 2020,
+        "rating": 8.2
+      },
+      {
+        "id": 652837,
+        "title": "Josee, o Tigre e o Peixe",
+        "posterPath": "/vt3Du5XM2WDOweWyARNqERq1FfK.jpg",
+        "backdropPath": "/521koHpCyK6ZeNpEAvPAuC75cJ5.jpg",
+        "releaseYear": 2020,
+        "rating": 8.2
+      },
+      {
+        "id": 92321,
+        "title": "Hotarubi no Mori e",
+        "posterPath": "/7ZTL7uAfqGygKM2gJGYm36y46NU.jpg",
+        "backdropPath": "/qknxyRgP6UTmwJ4B9tDAmzHMq7u.jpg",
+        "releaseYear": 2011,
+        "rating": 8.2
+      },
+      {
+        "id": 857,
+        "title": "O Resgate do Soldado Ryan",
+        "posterPath": "/hMLxNLCXRDd62acfCBn6mIyW1HU.jpg",
+        "backdropPath": "/rW2xRFlJRbTnBJlQTSjQmjevIwb.jpg",
+        "releaseYear": 1998,
+        "rating": 8.2
+      },
+      {
+        "id": 98,
+        "title": "Gladiador",
+        "posterPath": "/4DUClyGA6OqjXv6yC0Imf6THGfp.jpg",
+        "backdropPath": "/hND7xAaxxBgaIspp9iMsaEXOSTz.jpg",
+        "releaseYear": 2000,
+        "rating": 8.2
+      },
+      {
+        "id": 9702,
+        "title": "Sangue Por Sangue",
+        "posterPath": "/ngZ7SnbcS9PyfZd67fGXT5yR9Qb.jpg",
+        "backdropPath": "/9xjUZjuYyehv2qnqMH0oR9nSTft.jpg",
+        "releaseYear": 1993,
+        "rating": 8.2
+      },
+      {
+        "id": 670,
+        "title": "Oldboy",
+        "posterPath": "/vHHxEpNwnHNJTPFxaSfSF0b2kBH.jpg",
+        "backdropPath": "/rwf5SUTiEsmfkXAgy15R0UtJUtv.jpg",
+        "releaseYear": 2003,
+        "rating": 8.2
+      },
+      {
+        "id": 29259,
+        "title": "A Um Passo da Liberdade",
+        "posterPath": "/aPbc8vnGvaiFpnIbJdbWNH8ttpF.jpg",
+        "backdropPath": "/f72GEQF2lKsdmEULSI9bWCbQylH.jpg",
+        "releaseYear": 1960,
+        "rating": 8.2
+      },
+      {
+        "id": 10376,
+        "title": "A Lenda do Pianista do Mar",
+        "posterPath": "/1nAzfbocwtEyvuFVIAycU3xeDrQ.jpg",
+        "backdropPath": "/muSeX7fnNw0pv4zHK7RSwZln6Hk.jpg",
+        "releaseYear": 1998,
+        "rating": 8.2
+      },
+      {
+        "id": 24188,
+        "title": "Aquele Que Sabe Viver",
+        "posterPath": "/9vumJKydNxcFtcFNYPIvFeHXVBQ.jpg",
+        "backdropPath": "/uUrV5KSjnZx47Dq7e6STr73iN4N.jpg",
+        "releaseYear": 1962,
+        "rating": 8.2
+      },
+      {
+        "id": 635302,
+        "title": "Demon Slayer: Mugen Train - O Filme",
+        "posterPath": "/q9Vmd2FmDoiPWsBymwweDkwM4md.jpg",
+        "backdropPath": "/qjGrUmKW78MCFG8PTLDBp67S27p.jpg",
+        "releaseYear": 2020,
+        "rating": 8.2
+      },
+      {
+        "id": 1244492,
+        "title": "Look Back",
+        "posterPath": "/uawgC9JOtbBGXwWygb3lon8SaEL.jpg",
+        "backdropPath": "/2okfik8YwzSfdETpT5cUClSiGFO.jpg",
+        "releaseYear": 2024,
+        "rating": 8.2
+      },
+      {
+        "id": 16672,
+        "title": "A Mulher da Areia",
+        "posterPath": "/rCfT8KDNZrkeFOa6DSIF1NrbnD1.jpg",
+        "backdropPath": "/dxfFh9pTKDaYH2B6PwcR6ohCM1L.jpg",
+        "releaseYear": 1964,
+        "rating": 8.2
+      },
+      {
+        "id": 632632,
+        "title": "Given: O Filme",
+        "posterPath": "/fsEq2LddodaHvhs4mTZAaqOV6sR.jpg",
+        "backdropPath": "/9Xz0bzUFTVgDZd4WZz1cJDQjLkB.jpg",
+        "releaseYear": 2020,
+        "rating": 8.2
+      },
+      {
+        "id": 490132,
+        "title": "Green Book: O Guia",
+        "posterPath": "/u9dldwRwQjTZGlIxKaAtAPLAjOv.jpg",
+        "backdropPath": "/5En0fmDagt3Pk8d7P3uTwfeQceg.jpg",
+        "releaseYear": 2018,
+        "rating": 8.2
+      },
+      {
+        "id": 572154,
+        "title": "Seishun Buta Yarou wa Yumemiru Shoujo no Yume wo Minai",
+        "posterPath": "/2Tpyv4cwwyE2xV9bqx7DOWnUCZ5.jpg",
+        "backdropPath": "/wIeNWRuBCdEBmWoDRcKputYV414.jpg",
+        "releaseYear": 2019,
+        "rating": 8.2
+      },
+      {
+        "id": 20941,
+        "title": "Vozes Inocentes",
+        "posterPath": "/4n17GclsQnAMr8zGDFc22ZlGocU.jpg",
+        "backdropPath": "/oaUWMPGxpb4OsVCrppmlhQA2bwb.jpg",
+        "releaseYear": 2005,
+        "rating": 8.2
+      },
+      {
+        "id": 447362,
+        "title": "A Vida em um Ano",
+        "posterPath": "/dfmbwqkalJRfYqFSwNhRn4QYK30.jpg",
+        "backdropPath": "/u6aGN71Hx39iX8Uv4ILRRKHmAXc.jpg",
+        "releaseYear": 2020,
+        "rating": 8.2
+      },
+      {
+        "id": 315162,
+        "title": "Gato de Botas 2: O Último Pedido",
+        "posterPath": "/atJxZfCaQ7kXRFSfbm8cqAKkns7.jpg",
+        "backdropPath": "/jr8tSoJGj33XLgFBy6lmZhpGQNu.jpg",
+        "releaseYear": 2022,
+        "rating": 8.2
+      },
+      {
+        "id": 283566,
+        "title": "Evangelion: 3.0+1.01 A Esperança",
+        "posterPath": "/byBVuczDbbJpOHIkEqJNxTDxr5N.jpg",
+        "backdropPath": "/1EAxNqdkVnp48a7NUuNBHGflowM.jpg",
+        "releaseYear": 2021,
+        "rating": 8.2
+      },
+      {
+        "id": 16869,
+        "title": "Bastardos Inglórios",
+        "posterPath": "/6UjYycIR6VLYgggfNpmSPJHmFS0.jpg",
+        "backdropPath": "/bMJxwgLyD47CDQ6BFCT2AMMlID7.jpg",
+        "releaseYear": 2009,
+        "rating": 8.2
+      },
+      {
+        "id": 1124,
+        "title": "O Grande Truque",
+        "posterPath": "/4AUW2bGbQjWACUREckGJWXmyF0d.jpg",
+        "backdropPath": "/qc9zR02j2apoEwMdptMYBoAFYUC.jpg",
+        "releaseYear": 2006,
+        "rating": 8.2
+      },
+      {
+        "id": 110420,
+        "title": "Crianças Lobo",
+        "posterPath": "/mqeHZZ5IakUABFtJwTSw6bM0CND.jpg",
+        "backdropPath": "/oMqgJMCaNIqeJtilc71D4nRqdmt.jpg",
+        "releaseYear": 2012,
+        "rating": 8.2
+      },
+      {
+        "id": 508965,
+        "title": "Klaus",
+        "posterPath": "/guyZW9AQdTMp2F4esttjyIMMK1k.jpg",
+        "backdropPath": "/cYQvXNPZLow73lhspVQ7CYlT3Mi.jpg",
+        "releaseYear": 2019,
+        "rating": 8.2
+      },
+      {
+        "id": 1084244,
+        "title": "Toy Story 5",
+        "posterPath": "/jTN1hdfP88Km63waezqIN1uUqT3.jpg",
+        "backdropPath": "/qjTqY5coNiz6sVtPng40IzltsoN.jpg",
+        "releaseYear": 2026,
+        "rating": 8.2
+      },
+      {
+        "id": 527641,
+        "title": "A Cinco Passos de Você",
+        "posterPath": "/4s8lWdnMLKhWIGXuenty7QvXL4N.jpg",
+        "backdropPath": "/cYdHaKx6Ihj1BIvbxpCxIGXfZ02.jpg",
+        "releaseYear": 2019,
+        "rating": 8.2
+      },
+      {
+        "id": 37257,
+        "title": "Testemunha de Acusação",
+        "posterPath": "/7ZjeteEiQivpmq9w4PmHeerIcGs.jpg",
+        "backdropPath": "/evUB9YKE5IPPtQOchcEF6hS90BO.jpg",
+        "releaseYear": 1957,
+        "rating": 8.2
+      },
+      {
+        "id": 11,
+        "title": "Guerra nas Estrelas",
+        "posterPath": "/dw7X9YPjjAfIxKHW04V64Bb9TB0.jpg",
+        "backdropPath": "/zqkmTXzjkAgXmEWLRsY4UpTWCeo.jpg",
+        "releaseYear": 1977,
+        "rating": 8.2
+      },
+      {
+        "id": 354912,
+        "title": "Viva: A Vida é Uma Festa",
+        "posterPath": "/6oNm06TPz2vGiPc2I52oXW3JwPS.jpg",
+        "backdropPath": "/g7CHF8gTLGooTbP4GznIGwaqAGL.jpg",
+        "releaseYear": 2017,
+        "rating": 8.2
+      },
+      {
+        "id": 1439930,
+        "title": "O Justiceiro: Uma Última Morte",
+        "posterPath": "/ppRmgI2MbEOADvKKvlNoRJHPXOT.jpg",
+        "backdropPath": "/qO55CD8tgVL1T4WKn6zYFFiD6lL.jpg",
+        "releaseYear": 2026,
+        "rating": 8.2
+      },
+      {
+        "id": 50014,
+        "title": "Histórias Cruzadas",
+        "posterPath": "/7iWfEm9VOeX8AAnC7F1ApxRDTfw.jpg",
+        "backdropPath": "/yDwL5qAHeSyaozgXXcYnAOp4AUF.jpg",
+        "releaseYear": 2011,
+        "rating": 8.2
+      },
+      {
+        "id": 537061,
+        "title": "Steven Universo: O Filme",
+        "posterPath": "/xSmtEs771Czn1cU3PwgYqDuwCgA.jpg",
+        "backdropPath": "/re3ZvlKJg04iLpLRf1xTKHS2wLU.jpg",
+        "releaseYear": 2019,
+        "rating": 8.2
+      },
+      {
+        "id": 694,
+        "title": "O Iluminado",
+        "posterPath": "/47BdQqDWnj3VIzpH9bd2agho2PN.jpg",
+        "backdropPath": "/AdKA2F1SzYPhSZdEbjH1Zh75UVQ.jpg",
+        "releaseYear": 1980,
+        "rating": 8.2
+      },
+      {
+        "id": 68718,
+        "title": "Django Livre",
+        "posterPath": "/ar63Sx8jeqk0OOu2uchS477S2zE.jpg",
+        "backdropPath": "/2oZklIzUbvZXXzIFzv7Hi68d6xf.jpg",
+        "releaseYear": 2012,
+        "rating": 8.2
+      },
+      {
+        "id": 25237,
+        "title": "Vá e Veja",
+        "posterPath": "/tcXEexk4k4PGo6VbUOOXl5W2wlP.jpg",
+        "backdropPath": "/3Na31ta8vDuKOgQuPLdSZLs8bCB.jpg",
+        "releaseYear": 1985,
+        "rating": 8.2
+      },
+      {
+        "id": 11324,
+        "title": "Ilha do Medo",
+        "posterPath": "/erl801HYIodoIBGZeFk0GTwCUBh.jpg",
+        "backdropPath": "/rbZvGN1A1QyZuoKzhCw8QPmf2q0.jpg",
+        "releaseYear": 2010,
+        "rating": 8.2
+      },
+      {
+        "id": 995133,
+        "title": "O Menino, a Toupeira, a Raposa e o Cavalo",
+        "posterPath": "/765XUik0cbyWHITgE22FhpA8elG.jpg",
+        "backdropPath": "/wO0MIGcA7w7tBI9Ey80Q4Z7qnPm.jpg",
+        "releaseYear": 2022,
+        "rating": 8.2
+      },
+      {
+        "id": 324786,
+        "title": "Até o Último Homem",
+        "posterPath": "/mPnU3yKuZpmLjkVXGplhkpX31LY.jpg",
+        "backdropPath": "/vDKRMZGFTKP9nQolzeSB1rB1w6p.jpg",
+        "releaseYear": 2016,
+        "rating": 8.2
+      },
+      {
+        "id": 284,
+        "title": "Se Meu Apartamento Falasse",
+        "posterPath": "/omZs5505ceaHXhh4FL2TpmpVC94.jpg",
+        "backdropPath": "/vRTKNKNWLZ22fAgPa5kY8wT2b1F.jpg",
+        "releaseYear": 1960,
+        "rating": 8.2
+      },
+      {
+        "id": 1280738,
+        "title": "Fúria Incansável",
+        "posterPath": "/s7hNelWMQCqPTYhZHCtUaSd4hvC.jpg",
+        "backdropPath": "/1AVF2fAevpfi2HP6AEpptG1kg8R.jpg",
+        "releaseYear": 2026,
+        "rating": 8.2
+      },
+      {
+        "id": 313106,
+        "title": "Doctor Who: O Dia do Doutor",
+        "posterPath": "/6c0CjymaupC5xerJCemuaSV4CLj.jpg",
+        "backdropPath": "/tbF57JNof8j3X14GhZtqafkrziU.jpg",
+        "releaseYear": 2013,
+        "rating": 8.2
+      },
+      {
+        "id": 265177,
+        "title": "Mommy",
+        "posterPath": "/v8jNhhhd8pQCBnYFeGAnCQj32AC.jpg",
+        "backdropPath": "/2Zx1fHyMq7gvIugNErIWWFg9NBT.jpg",
+        "releaseYear": 2014,
+        "rating": 8.2
+      },
+      {
+        "id": 618344,
+        "title": "Liga da Justiça Sombria: Guerra de Apokolips",
+        "posterPath": "/okZMETLdhZypwJfzwjeWIzkIBaK.jpg",
+        "backdropPath": "/miChhr7EXynB2R5JLvMcz2oBgi2.jpg",
+        "releaseYear": 2020,
+        "rating": 8.2
+      },
+      {
+        "id": 980477,
+        "title": "Ne Zha 2: O Renascer da Alma",
+        "posterPath": "/wJnb4ikygiVuYLuvj4b4Jpvudn1.jpg",
+        "backdropPath": "/gd9kxeEEONj5SECs4GA8Ddn3czI.jpg",
+        "releaseYear": 2025,
+        "rating": 8.2
+      },
+      {
+        "id": 280,
+        "title": "O Exterminador do Futuro 2: O Julgamento Final",
+        "posterPath": "/eTIY2LO5cDclxgKtCHuvIKdF3c3.jpg",
+        "backdropPath": "/izkMjmhauFx9DjoBQqM5sM5WAwE.jpg",
+        "releaseYear": 1991,
+        "rating": 8.2
+      },
+      {
+        "id": 26451,
+        "title": "Investigação sobre um Cidadão Acima de Qualquer Suspeita",
+        "posterPath": "/78J8uySMPfVvXkjYXznBa4fZGUu.jpg",
+        "backdropPath": "/7SUT9mYb7SD88Gz7rFeLbjC2YeG.jpg",
+        "releaseYear": 1970,
+        "rating": 8.2
+      },
+      {
+        "id": 15804,
+        "title": "Um Dia Quente de Verão",
+        "posterPath": "/pTA6qhQiutlMED6vLlLaYHphpWa.jpg",
+        "backdropPath": "/hypv7bDxzqdhJfEpjRKf1aQbdc.jpg",
+        "releaseYear": 1991,
+        "rating": 8.2
+      }
+    ],
+    "romance": [
+      {
+        "id": 1632181,
+        "title": "Socias por accidente",
+        "posterPath": "/j0CIVzeR7hRAPBPGR54qDZoOQpp.jpg",
+        "backdropPath": "/iCML6fBe3X0y06P33bM7dyYXPKZ.jpg",
+        "releaseYear": 2026,
+        "rating": 8.8
+      },
+      {
+        "id": 1601797,
+        "title": "¿Quieres ser mi novia?",
+        "posterPath": "/oscW8xV8EhRYj7iAhyVlBohKqxo.jpg",
+        "backdropPath": "/yYYbFujPd2hVOFLqDV5O0NctBKS.jpg",
+        "releaseYear": 2026,
+        "rating": 8.6
+      },
+      {
+        "id": 1218925,
+        "title": "Chainsaw Man – O Filme: Arco da Reze",
+        "posterPath": "/tj1XhCQ2Rw2sT2o7lIdqPIYvjsx.jpg",
+        "backdropPath": "/pQBjQCtldmru3EhWVH83qKfnvPL.jpg",
+        "releaseYear": 2025,
+        "rating": 8.6
+      },
+      {
+        "id": 1232449,
+        "title": "Corações Jovens",
+        "posterPath": "/o6HgnIbvKzitcwzmX3AmBjwxgMO.jpg",
+        "backdropPath": "/3HaqAPZ0C8n6Hd5T86U53yJlBAN.jpg",
+        "releaseYear": 2024,
+        "rating": 8.5
+      },
+      {
+        "id": 1630423,
+        "title": "Meu Querido Assassino",
+        "posterPath": "/9ZfPvLEx1xcuTkfAtrVyIbA5Vaw.jpg",
+        "backdropPath": "/xA6AM5MvEkieZKlv1Tn3sN23I7i.jpg",
+        "releaseYear": 2026,
+        "rating": 8.5
+      },
+      {
+        "id": 1466115,
+        "title": "Se Esse Amor Desaparecesse Hoje",
+        "posterPath": "/rZpbBGwqGHkXhIOzhvHdrFqXgDX.jpg",
+        "backdropPath": "/iL5eGI9ctHdUOV4yG6dyGKctSEX.jpg",
+        "releaseYear": 2025,
+        "rating": 8.5
+      },
+      {
+        "id": 19404,
+        "title": "Dilwale vai levar a noiva",
+        "posterPath": "/2CAL2433ZeIihfX1Hb2139CX0pW.jpg",
+        "backdropPath": "/7VDLEHli74eLsYLNcq9djn1Gw76.jpg",
+        "releaseYear": 1995,
+        "rating": 8.5
+      },
+      {
+        "id": 372058,
+        "title": "Your Name.",
+        "posterPath": "/bMOKAjTU1TNUjRSF7icldbii06u.jpg",
+        "backdropPath": "/mMtUybQ6hL24FXo0F3Z4j2KG7kZ.jpg",
+        "releaseYear": 2016,
+        "rating": 8.5
+      },
+      {
+        "id": 120301,
+        "title": "Dos tipos de cuidado",
+        "posterPath": "/syNdsQL5kSFAlaiaNBV0Kb1dJ7r.jpg",
+        "backdropPath": "/7UCuHP7UXMwRCoFd5j56dvLnDP6.jpg",
+        "releaseYear": 1953,
+        "rating": 8.5
+      },
+      {
+        "id": 13,
+        "title": "Forrest Gump: O Contador de Histórias",
+        "posterPath": "/d74WpIsH8379TIL4wUxDneRCYv2.jpg",
+        "backdropPath": "/66Kn4XWhkuPkJxOJyPEx4U2CUfN.jpg",
+        "releaseYear": 1994,
+        "rating": 8.5
+      },
+      {
+        "id": 11216,
+        "title": "Cinema Paradiso",
+        "posterPath": "/kkmwHNAiCea2QGX6kgPmdDKaWyp.jpg",
+        "backdropPath": "/zoVeIgKzGJzpdG6Gwnr7iOYfIMU.jpg",
+        "releaseYear": 1988,
+        "rating": 8.4
+      },
+      {
+        "id": 938567,
+        "title": "Teasing Master Takagi-san: The Movie",
+        "posterPath": "/x78DgjTLhf483UA7xF5u7Yt7J9k.jpg",
+        "backdropPath": "/t0voVZuqvQ0VlM2m45rVWZO5R52.jpg",
+        "releaseYear": 2022,
+        "rating": 8.4
+      },
+      {
+        "id": 1181678,
+        "title": "¿Quieres ser mi hijo?",
+        "posterPath": "/6PQJsmuvSMZQMmlJfTpjIkrizUh.jpg",
+        "backdropPath": "/xyWKrni8WrYzqn7ztvI5nIY0h62.jpg",
+        "releaseYear": 2023,
+        "rating": 8.4
+      },
+      {
+        "id": 1291559,
+        "title": "Até que as Cores Acabem",
+        "posterPath": "/sd6RRPaGkNYpfRlYiWLCjoXahko.jpg",
+        "backdropPath": "/6tTC2ooNo2KMgjosWCPfTOSOevE.jpg",
+        "releaseYear": 2024,
+        "rating": 8.4
+      },
+      {
+        "id": 40096,
+        "title": "O Auto da Compadecida",
+        "posterPath": "/y3IhuITELtprMhUd7bccu629rba.jpg",
+        "backdropPath": "/alQqTpmEkxSLgajfEYTsTH6nAKB.jpg",
+        "releaseYear": 2000,
+        "rating": 8.4
+      },
+      {
+        "id": 378064,
+        "title": "A Voz do Silêncio",
+        "posterPath": "/haMUCn5bNgeKb2EkILvhYGoHXZX.jpg",
+        "backdropPath": "/5lAMQMWpXMsirvtLLvW7cJgEPkU.jpg",
+        "releaseYear": 2016,
+        "rating": 8.4
+      },
+      {
+        "id": 696374,
+        "title": "O Inferno de Gabriel",
+        "posterPath": "/4qbYAHZkxfye1TI6HsQ8I6G3iiJ.jpg",
+        "backdropPath": "/nIkcTtuhmkl1GZO2LfZi7SwFz7F.jpg",
+        "releaseYear": 2020,
+        "rating": 8.4
+      },
+      {
+        "id": 76115,
+        "title": "O Fantasma da Ópera No Royal Albert Hall",
+        "posterPath": "/42vRYgZy6RJMRvB5WRzMCsbEDjN.jpg",
+        "backdropPath": "/hjmKqTwOIwN52RBGM72bLSq9Gay.jpg",
+        "releaseYear": 2011,
+        "rating": 8.3
+      },
+      {
+        "id": 724089,
+        "title": "O Inferno de Gabriel - Parte 2",
+        "posterPath": "/x5o8cLZfEXMoZczTYWLrUo1P7UJ.jpg",
+        "backdropPath": "/jtAI6OJIWLWiRItNSZoWjrsUtmi.jpg",
+        "releaseYear": 2020,
+        "rating": 8.3
+      },
+      {
+        "id": 1087771,
+        "title": "Nada que ver",
+        "posterPath": "/brpncE7IUmXFhZ6kELmyChvHKel.jpg",
+        "backdropPath": "/58QeqH3PZzBx6hVUEjfkhQDNmK9.jpg",
+        "releaseYear": 2023,
+        "rating": 8.3
+      },
+      {
+        "id": 761053,
+        "title": "O Inferno de Gabriel - Parte 3",
+        "posterPath": "/7Lu59Kxb7ndGI7CA942FeNOlLfB.jpg",
+        "backdropPath": "/cY9X3gHcu4zK9vAy3s77xyorm0d.jpg",
+        "releaseYear": 2020,
+        "rating": 8.3
+      },
+      {
+        "id": 533514,
+        "title": "Violet Evergarden: O Filme",
+        "posterPath": "/klSuPjBIpZcogieQgETCkBYoM8S.jpg",
+        "backdropPath": "/wGwSWDG3LIQxchg2M8HV7bDqYKU.jpg",
+        "releaseYear": 2020,
+        "rating": 8.3
+      },
+      {
+        "id": 3082,
+        "title": "Tempos Modernos",
+        "posterPath": "/zQJto2v1hYzm54lHlTZp8d7vRwS.jpg",
+        "backdropPath": "/kSlO1pHpwQfPQdgVPr7dJiJNtJ8.jpg",
+        "releaseYear": 1936,
+        "rating": 8.3
+      },
+      {
+        "id": 372754,
+        "title": "Colegas de Classe",
+        "posterPath": "/7byisQANRFHf9SC60n5PaLywuMa.jpg",
+        "backdropPath": "/tLmyP7akYmxLwyfTEt2qyj2sOR3.jpg",
+        "releaseYear": 2016,
+        "rating": 8.3
+      },
+      {
+        "id": 937337,
+        "title": "¡Qué Despadre!",
+        "posterPath": "/aZ9qQ3X8xutsWIusMFGKlvkKiyD.jpg",
+        "backdropPath": "/pCp9kiUEqDBJQiC9o5p2jrfSJbJ.jpg",
+        "releaseYear": 2022,
+        "rating": 8.3
+      },
+      {
+        "id": 820067,
+        "title": "The Quintessential Quintuplets: O Filme",
+        "posterPath": "/fOTg158koIDobG9Dhh94unOuKd8.jpg",
+        "backdropPath": "/gcgKSyE2iqwfKWMDZ8TJPxeIu0P.jpg",
+        "releaseYear": 2022,
+        "rating": 8.3
+      },
+      {
+        "id": 1355666,
+        "title": "Amor Enrolado",
+        "posterPath": "/ilOcS5KH5rvDNnBthYcy6sU8nD7.jpg",
+        "backdropPath": "/oBcvmHD7lbaX8RZ7NXvO05fIJef.jpg",
+        "releaseYear": 2025,
+        "rating": 8.3
+      },
+      {
+        "id": 504253,
+        "title": "Eu Quero Comer seu Pâncreas",
+        "posterPath": "/8xAwcL3ALTHzHMKkVIApiKwVEzt.jpg",
+        "backdropPath": "/YLyORLsYIjC0d1TFBSpJKk7piP.jpg",
+        "releaseYear": 2018,
+        "rating": 8.3
+      },
+      {
+        "id": 614945,
+        "title": "Mensagens para Isabelle",
+        "posterPath": "/nf7N5j407xPTOEPG0feJJbKFNRd.jpg",
+        "backdropPath": "/2WU6Y6aonzD6uAaCmNnEFlesxxJ.jpg",
+        "releaseYear": 2026,
+        "rating": 8.3
+      },
+      {
+        "id": 31439,
+        "title": "Tempo de Viver",
+        "posterPath": "/uFnjTBS6lxQULEr73rI6OEreQE9.jpg",
+        "backdropPath": "/s7xVB5OPWw6GO40VBeEJcX9EwNt.jpg",
+        "releaseYear": 1994,
+        "rating": 8.3
+      },
+      {
+        "id": 901,
+        "title": "Luzes da Cidade",
+        "posterPath": "/s0T1MpsDcQCmqOTJ47zASE1PevI.jpg",
+        "backdropPath": "/Ma7mQsldFCaQpsZbm8zolgLfmV.jpg",
+        "releaseYear": 1931,
+        "rating": 8.2
+      },
+      {
+        "id": 652837,
+        "title": "Josee, o Tigre e o Peixe",
+        "posterPath": "/vt3Du5XM2WDOweWyARNqERq1FfK.jpg",
+        "backdropPath": "/521koHpCyK6ZeNpEAvPAuC75cJ5.jpg",
+        "releaseYear": 2020,
+        "rating": 8.2
+      },
+      {
+        "id": 92321,
+        "title": "Hotarubi no Mori e",
+        "posterPath": "/7ZTL7uAfqGygKM2gJGYm36y46NU.jpg",
+        "backdropPath": "/qknxyRgP6UTmwJ4B9tDAmzHMq7u.jpg",
+        "releaseYear": 2011,
+        "rating": 8.2
+      },
+      {
+        "id": 632632,
+        "title": "Given: O Filme",
+        "posterPath": "/fsEq2LddodaHvhs4mTZAaqOV6sR.jpg",
+        "backdropPath": "/9Xz0bzUFTVgDZd4WZz1cJDQjLkB.jpg",
+        "releaseYear": 2020,
+        "rating": 8.2
+      },
+      {
+        "id": 572154,
+        "title": "Seishun Buta Yarou wa Yumemiru Shoujo no Yume wo Minai",
+        "posterPath": "/2Tpyv4cwwyE2xV9bqx7DOWnUCZ5.jpg",
+        "backdropPath": "/wIeNWRuBCdEBmWoDRcKputYV414.jpg",
+        "releaseYear": 2019,
+        "rating": 8.2
+      },
+      {
+        "id": 447362,
+        "title": "A Vida em um Ano",
+        "posterPath": "/dfmbwqkalJRfYqFSwNhRn4QYK30.jpg",
+        "backdropPath": "/u6aGN71Hx39iX8Uv4ILRRKHmAXc.jpg",
+        "releaseYear": 2020,
+        "rating": 8.2
+      },
+      {
+        "id": 527641,
+        "title": "A Cinco Passos de Você",
+        "posterPath": "/4s8lWdnMLKhWIGXuenty7QvXL4N.jpg",
+        "backdropPath": "/cYdHaKx6Ihj1BIvbxpCxIGXfZ02.jpg",
+        "releaseYear": 2019,
+        "rating": 8.2
+      },
+      {
+        "id": 284,
+        "title": "Se Meu Apartamento Falasse",
+        "posterPath": "/omZs5505ceaHXhh4FL2TpmpVC94.jpg",
+        "backdropPath": "/vRTKNKNWLZ22fAgPa5kY8wT2b1F.jpg",
+        "releaseYear": 1960,
+        "rating": 8.2
+      },
+      {
+        "id": 15804,
+        "title": "Um Dia Quente de Verão",
+        "posterPath": "/pTA6qhQiutlMED6vLlLaYHphpWa.jpg",
+        "backdropPath": "/hypv7bDxzqdhJfEpjRKf1aQbdc.jpg",
+        "releaseYear": 1991,
+        "rating": 8.2
+      },
+      {
+        "id": 290098,
+        "title": "A Criada",
+        "posterPath": "/q6ngYthHXCvA2ZubO4FHTFNRrmc.jpg",
+        "backdropPath": "/eUKJrORgXWAMFoBwTqJgwqSFprs.jpg",
+        "releaseYear": 2016,
+        "rating": 8.2
+      }
+    ],
+    "science-fiction": [
+      {
+        "id": 687163,
+        "title": "Devoradores de Estrelas",
+        "posterPath": "/2i8uru7rlbHKaoIbC2V4FZLT7uW.jpg",
+        "backdropPath": "/2I1OFQJ0L9T0dpU6FobKFWV2PxX.jpg",
+        "releaseYear": 2026,
+        "rating": 8.6
+      },
+      {
+        "id": 157336,
+        "title": "Interestelar",
+        "posterPath": "/tR1XVa5bxgdh2bRw2u0DzrgkO2l.jpg",
+        "backdropPath": "/8sNiAPPYU14PUepFNeSNGUTiHW.jpg",
+        "releaseYear": 2014,
+        "rating": 8.5
+      },
+      {
+        "id": 969681,
+        "title": "Homem-Aranha: Um Novo Dia",
+        "posterPath": "/x0nvYzQpyJc5pdT9lMnkMuYAg0O.jpg",
+        "backdropPath": "/r08LxMJCbf1SiJIWeyH9aJmdqwC.jpg",
+        "releaseYear": 2026,
+        "rating": 8.4
+      },
+      {
+        "id": 324857,
+        "title": "Homem-Aranha: No Aranhaverso",
+        "posterPath": "/ybQSBSrINtjWsJQ6Ih8sva8HlEZ.jpg",
+        "backdropPath": "/1ntePsIqeklfmrQJqZPncCydsqY.jpg",
+        "releaseYear": 2018,
+        "rating": 8.4
+      },
+      {
+        "id": 1891,
+        "title": "Guerra nas Estrelas: O Império Contra-Ataca",
+        "posterPath": "/dLGT8b4Ut10z44uYLaip4QiwKta.jpg",
+        "backdropPath": "/k9pshruhCpJAdH9RaGJO6jaWQ4X.jpg",
+        "releaseYear": 1980,
+        "rating": 8.4
+      },
+      {
+        "id": 72720,
+        "title": "Hot Wheels AcceleRacers: Ignição",
+        "posterPath": "/9l8t1CxLM5Wol341y6lVq6asaRa.jpg",
+        "backdropPath": "/hUvyLAk7IVqrbXxgxYcqvsrRjso.jpg",
+        "releaseYear": 2005,
+        "rating": 8.4
+      },
+      {
+        "id": 27205,
+        "title": "A Origem",
+        "posterPath": "/9e3Dz7aCANy5aRUQF745IlNloJ1.jpg",
+        "backdropPath": "/8ZTVqvKDQ8emSGUEMjsS4yHAwrp.jpg",
+        "releaseYear": 2010,
+        "rating": 8.4
+      },
+      {
+        "id": 569094,
+        "title": "Homem-Aranha: Através do Aranhaverso",
+        "posterPath": "/fBS6y0LYX4kU6pPSBYMdQy6SIHX.jpg",
+        "backdropPath": "/kVd3a9YeLGkoeR50jGEXM6EqseS.jpg",
+        "releaseYear": 2023,
+        "rating": 8.3
+      },
+      {
+        "id": 105,
+        "title": "De Volta para o Futuro",
+        "posterPath": "/i996T0lI1fGtFEowiH3V6eZthL0.jpg",
+        "backdropPath": "/5bzPWQ2dFUl2aZKkp7ILJVVkRed.jpg",
+        "releaseYear": 1985,
+        "rating": 8.3
+      },
+      {
+        "id": 1184918,
+        "title": "Robô Selvagem",
+        "posterPath": "/gAHNIZKG8fmK7njOTpMmLKJXiag.jpg",
+        "backdropPath": "/1pmXyN3sKeYoUhu5VBZiDU4BX21.jpg",
+        "releaseYear": 2024,
+        "rating": 8.3
+      },
+      {
+        "id": 603,
+        "title": "Matrix",
+        "posterPath": "/lDqMDI3xpbB9UQRyeXfei0MXhqb.jpg",
+        "backdropPath": "/tlm8UkiQsitc8rSuIAscQDCnP8d.jpg",
+        "releaseYear": 1999,
+        "rating": 8.3
+      },
+      {
+        "id": 18491,
+        "title": "Neon Genesis Evangelion: O Fim do Evangelho",
+        "posterPath": "/42SN2dxxGPOTDrhntM1uP3RSaUb.jpg",
+        "backdropPath": "/AfyuI3glMCBDFmNPj9PY6DwbgGp.jpg",
+        "releaseYear": 1997,
+        "rating": 8.3
+      },
+      {
+        "id": 299534,
+        "title": "Vingadores: Ultimato",
+        "posterPath": "/q6725aR8Zs4IwGMXzZT8aC8lh41.jpg",
+        "backdropPath": "/7RyHsO4yDXtBv1zUU3mTpHeQ0d5.jpg",
+        "releaseYear": 2019,
+        "rating": 8.2
+      },
+      {
+        "id": 299536,
+        "title": "Vingadores: Guerra Infinita",
+        "posterPath": "/A4kvp7vY1BDLrrQIagRCffLKj1t.jpg",
+        "backdropPath": "/mDfJG3LC3Dqb67AZ52x3Z0jU0uB.jpg",
+        "releaseYear": 2018,
+        "rating": 8.2
+      },
+      {
+        "id": 283566,
+        "title": "Evangelion: 3.0+1.01 A Esperança",
+        "posterPath": "/byBVuczDbbJpOHIkEqJNxTDxr5N.jpg",
+        "backdropPath": "/1EAxNqdkVnp48a7NUuNBHGflowM.jpg",
+        "releaseYear": 2021,
+        "rating": 8.2
+      },
+      {
+        "id": 1124,
+        "title": "O Grande Truque",
+        "posterPath": "/4AUW2bGbQjWACUREckGJWXmyF0d.jpg",
+        "backdropPath": "/qc9zR02j2apoEwMdptMYBoAFYUC.jpg",
+        "releaseYear": 2006,
+        "rating": 8.2
+      },
+      {
+        "id": 11,
+        "title": "Guerra nas Estrelas",
+        "posterPath": "/dw7X9YPjjAfIxKHW04V64Bb9TB0.jpg",
+        "backdropPath": "/zqkmTXzjkAgXmEWLRsY4UpTWCeo.jpg",
+        "releaseYear": 1977,
+        "rating": 8.2
+      },
+      {
+        "id": 313106,
+        "title": "Doctor Who: O Dia do Doutor",
+        "posterPath": "/6c0CjymaupC5xerJCemuaSV4CLj.jpg",
+        "backdropPath": "/tbF57JNof8j3X14GhZtqafkrziU.jpg",
+        "releaseYear": 2013,
+        "rating": 8.2
+      },
+      {
+        "id": 280,
+        "title": "O Exterminador do Futuro 2: O Julgamento Final",
+        "posterPath": "/eTIY2LO5cDclxgKtCHuvIKdF3c3.jpg",
+        "backdropPath": "/izkMjmhauFx9DjoBQqM5sM5WAwE.jpg",
+        "releaseYear": 1991,
+        "rating": 8.2
+      },
+      {
+        "id": 348,
+        "title": "Alien: O Oitavo Passageiro",
+        "posterPath": "/rFHzJrkO1kNIezb6rFog5oCJUEn.jpg",
+        "backdropPath": "/gZbcm1ADEXuxs1TsBVOBdk4heGI.jpg",
+        "releaseYear": 1979,
+        "rating": 8.2
+      },
+      {
+        "id": 185,
+        "title": "Laranja Mecânica",
+        "posterPath": "/e8jIwfP8jr81UTFbh2qJVjBhIUL.jpg",
+        "backdropPath": "/3hwKS7e21hzEnXZaOs2FE6e97bc.jpg",
+        "releaseYear": 1971,
+        "rating": 8.2
+      },
+      {
+        "id": 1375646,
+        "title": "Zona Zero",
+        "posterPath": "/bFKJca5ZcImOtYS2LRHgJiBw3OM.jpg",
+        "backdropPath": "/iGViga8sDCET1S6GfwOlAbuhSGQ.jpg",
+        "releaseYear": 2026,
+        "rating": 8.2
+      },
+      {
+        "id": 1359005,
+        "title": "Per Aspera Ad Astra",
+        "posterPath": "/dKT6A7yQWxvRhZwX5uudHofvpja.jpg",
+        "backdropPath": "/AdsSM2GIlub3dB74ibSnWLJYsT0.jpg",
+        "releaseYear": 2026,
+        "rating": 8.1
+      },
+      {
+        "id": 693134,
+        "title": "Duna: Parte Dois",
+        "posterPath": "/VMy4UGsI2u3f4fALGeCqCdsQBb.jpg",
+        "backdropPath": "/24Ov8wnusgnzXwjV1eDm0Lzo5da.jpg",
+        "releaseYear": 2024,
+        "rating": 8.1
+      },
+      {
+        "id": 10681,
+        "title": "WALL·E",
+        "posterPath": "/qNiwJPVCO4cgiM8LVtxwPV2HxHS.jpg",
+        "backdropPath": "/nYs4ZwnJBK4AgljhvzwNz7fpr3E.jpg",
+        "releaseYear": 2008,
+        "rating": 8.1
+      },
+      {
+        "id": 526429,
+        "title": "Made in Abyss: Crepúsculo Errante",
+        "posterPath": "/hX6tJnwtzyAshnqcYlEpDKH9BFK.jpg",
+        "backdropPath": "/p1nXKEZAzGuFNNSVD1WM1uVrk1F.jpg",
+        "releaseYear": 2019,
+        "rating": 8.1
+      },
+      {
+        "id": 38,
+        "title": "Brilho Eterno de uma Mente sem Lembranças",
+        "posterPath": "/zqbwK2ugTPauBQwzcNAM3PxVoww.jpg",
+        "backdropPath": "/95qi5TJMIBI5VzWHia88Pbrye7Z.jpg",
+        "releaseYear": 2004,
+        "rating": 8.1
+      },
+      {
+        "id": 1327819,
+        "title": "Cara de Um, Focinho de Outro",
+        "posterPath": "/ftPFJBGbldoWiiPrmesW96zBzdH.jpg",
+        "backdropPath": "/u53UYu5XG2hNgWGvs3xGhAVzypl.jpg",
+        "releaseYear": 2026,
+        "rating": 8.1
+      },
+      {
+        "id": 24428,
+        "title": "Os Vingadores: The Avengers",
+        "posterPath": "/PtSapjHdDjlVcsqdEo0u7rDE6i.jpg",
+        "backdropPath": "/9BBTo63ANSmhC4e6r62OJFuK2GL.jpg",
+        "releaseYear": 2012,
+        "rating": 8.1
+      },
+      {
+        "id": 19,
+        "title": "Metrópolis",
+        "posterPath": "/xBx21HvGJCb15PKWkyb7uc435Wx.jpg",
+        "backdropPath": "/eeMoFKxjjiCi6iep2GEZtSAMYIr.jpg",
+        "releaseYear": 1927,
+        "rating": 8.1
+      },
+      {
+        "id": 1091,
+        "title": "O Enigma de Outro Mundo",
+        "posterPath": "/bazlgJAKWCBF7OllC3JtyJ2DV1n.jpg",
+        "backdropPath": "/r9leYNa8nTRCceZrZhP1DXkgKVb.jpg",
+        "releaseYear": 1982,
+        "rating": 8.1
+      },
+      {
+        "id": 1398,
+        "title": "Stalker",
+        "posterPath": "/ftyrhQS0Kedc55ev4IgBlKSF0ez.jpg",
+        "backdropPath": "/mCilWem3lYS16WcE5Idje5Q4lIM.jpg",
+        "releaseYear": 1979,
+        "rating": 8.1
+      },
+      {
+        "id": 282848,
+        "title": "Doctor Who: A Hora do Doutor",
+        "posterPath": "/8GSVpMPlvymndYheKMtQb1aLDBh.jpg",
+        "backdropPath": "/1a1ZpkbE5IkjWnALugYjiU2qij3.jpg",
+        "releaseYear": 2013,
+        "rating": 8.1
+      },
+      {
+        "id": 1167366,
+        "title": "Uranus 2324",
+        "posterPath": "/rmE2rNmZ4a8Wz6Z8yUbZ8JoyEJr.jpg",
+        "backdropPath": "/2TyF1dCr3iknkO0c8h5v8Ys97qQ.jpg",
+        "releaseYear": 2024,
+        "rating": 8.1
+      },
+      {
+        "id": 62,
+        "title": "2001: Uma Odisséia no Espaço",
+        "posterPath": "/pVCmLuATJ0lQs4Vx1zUJUN0if2A.jpg",
+        "backdropPath": "/w5IDXtifKntw0ajv2co7jFlTQDM.jpg",
+        "releaseYear": 1968,
+        "rating": 8
+      },
+      {
+        "id": 245917,
+        "title": "Gintama: The Final Chapter - Be Forever Yorozuya",
+        "posterPath": "/iEVopSWktGFcBaM9YyRVoy9mcXR.jpg",
+        "backdropPath": "/6v7k5fT3B1t9IlQs7JpSE82EZrw.jpg",
+        "releaseYear": 2013,
+        "rating": 8
+      },
+      {
+        "id": 268092,
+        "title": "Transformers Prime Beast Hunters: Predacons Rising",
+        "posterPath": "/ArjRF3ov2uZXsc3jCMBF388B4Kg.jpg",
+        "backdropPath": "/t0zmLLLDBEw7lS5xKuHRnjra5qn.jpg",
+        "releaseYear": 2013,
+        "rating": 8
+      },
+      {
+        "id": 1326106,
+        "title": "Kaiju No. 8: Missão de Reconhecimento",
+        "posterPath": "/5xFbaAZIprcOD1iBP7vlQ08OM7c.jpg",
+        "backdropPath": "/iZ0ZSnhmHB3k1KDkDzEz65f5iia.jpg",
+        "releaseYear": 2025,
+        "rating": 8
+      },
+      {
+        "id": 387836,
+        "title": "Marcianos vs Mexicanos",
+        "posterPath": "/nJgST3eXOVB8w7aW6Cjnsc1BxEE.jpg",
+        "backdropPath": "/feVr8WO80tOwFXEZsRpBvSVw1uo.jpg",
+        "releaseYear": 2018,
+        "rating": 8
+      },
+      {
+        "id": 371759,
+        "title": "Doctor Who: Os Maridos de River Song",
+        "posterPath": "/ettlSCoR5YhEoXx5b7JWwzstASz.jpg",
+        "backdropPath": "/gXIcwtfL9vFdYDTNnoQLSzIYiOC.jpg",
+        "releaseYear": 2015,
+        "rating": 8
+      }
+    ],
+    "animation": [
+      {
+        "id": 1144107,
+        "title": "A Lenda de Hei 2",
+        "posterPath": "/l1Q7YzanazjJescEkSfcRuIj1hR.jpg",
+        "backdropPath": "/5tVZ1W5Pt6YbmJE4wrWcbVEUlAV.jpg",
+        "releaseYear": 2025,
+        "rating": 9
+      },
+      {
+        "id": 1560520,
+        "title": "Batman: A Queda do Morcego - Parte 1",
+        "posterPath": "/kOeLi6uIhAlWchS7ZkgDwWSavYT.jpg",
+        "backdropPath": "/caBIySpwuFi2i7ynvHIlnxJLOdN.jpg",
+        "releaseYear": 2026,
+        "rating": 9
+      },
+      {
+        "id": 980431,
+        "title": "Avatar Aang: O Último Mestre do Ar",
+        "posterPath": "/tiUtJXN4OZaK2PQM0q8mbbBgKS4.jpg",
+        "backdropPath": "/ezbrL1dMymKQZw7mDEWa2ZTzN7d.jpg",
+        "releaseYear": 2026,
+        "rating": 8.9
+      },
+      {
+        "id": 1007757,
+        "title": "Como Mágica",
+        "posterPath": "/2TZiL4ZYOwWeIjGfz3glpMuPqpN.jpg",
+        "backdropPath": "/zMwhWailP1WY7sb6AoE6b8ugoy.jpg",
+        "releaseYear": 2026,
+        "rating": 8.8
+      },
+      {
+        "id": 1311031,
+        "title": "Demon Slayer: Kimetsu no Yaiba Castelo Infinito",
+        "posterPath": "/41XdjOXGQoH0HTDNqEfwKGvGgwm.jpg",
+        "backdropPath": "/1RgPyOhN4DRs225BGTlHJqCudII.jpg",
+        "releaseYear": 2025,
+        "rating": 8.8
+      },
+      {
+        "id": 1333100,
+        "title": "Attack on Titan: O ÚLTIMO ATAQUE",
+        "posterPath": "/rSeFqgr6RibIxonuTHUeaj44shq.jpg",
+        "backdropPath": "/yPJyXYfDrlD7bEjAtTAQ8nqmRIf.jpg",
+        "releaseYear": 2024,
+        "rating": 8.7
+      },
+      {
+        "id": 1338799,
+        "title": "JUJUTSU KAISEN: Hidden Inventory / Premature Death - The Movie",
+        "posterPath": "/tEYdXbQa7v7hchC2ZYkBbyKeCfL.jpg",
+        "backdropPath": "/w8j0HVX7xasNVGAva2T3W4ncoN4.jpg",
+        "releaseYear": 2025,
+        "rating": 8.7
+      },
+      {
+        "id": 1218925,
+        "title": "Chainsaw Man – O Filme: Arco da Reze",
+        "posterPath": "/tj1XhCQ2Rw2sT2o7lIdqPIYvjsx.jpg",
+        "backdropPath": "/pQBjQCtldmru3EhWVH83qKfnvPL.jpg",
+        "releaseYear": 2025,
+        "rating": 8.6
+      },
+      {
+        "id": 129,
+        "title": "A Viagem de Chihiro",
+        "posterPath": "/hhoKhsyJ3hFaxEm5pMdZRiTu2lJ.jpg",
+        "backdropPath": "/mSDsSDwaP3E7dEfUPWy4J0djt4O.jpg",
+        "releaseYear": 2001,
+        "rating": 8.5
+      },
+      {
+        "id": 372058,
+        "title": "Your Name.",
+        "posterPath": "/bMOKAjTU1TNUjRSF7icldbii06u.jpg",
+        "backdropPath": "/mMtUybQ6hL24FXo0F3Z4j2KG7kZ.jpg",
+        "releaseYear": 2016,
+        "rating": 8.5
+      },
+      {
+        "id": 12477,
+        "title": "Túmulo dos Vagalumes",
+        "posterPath": "/bhPpSMKqabTXp4LuBRtK8Ndme3W.jpg",
+        "backdropPath": "/aHaqZpOL7UyVu0nKqp3SMz0o2E1.jpg",
+        "releaseYear": 1988,
+        "rating": 8.5
+      },
+      {
+        "id": 641364,
+        "title": "As Aventuras de Shoom",
+        "posterPath": "/fOoNsclGvm3RSMLKbEgPIcRkxRJ.jpg",
+        "backdropPath": "/nKl7OrNqG0wFWWvveKrzHTTKNGf.jpg",
+        "releaseYear": 2019,
+        "rating": 8.4
+      },
+      {
+        "id": 938567,
+        "title": "Teasing Master Takagi-san: The Movie",
+        "posterPath": "/x78DgjTLhf483UA7xF5u7Yt7J9k.jpg",
+        "backdropPath": "/t0voVZuqvQ0VlM2m45rVWZO5R52.jpg",
+        "releaseYear": 2022,
+        "rating": 8.4
+      },
+      {
+        "id": 620249,
+        "title": "A Lenda de Hei",
+        "posterPath": "/vmlg5d0oF2Ehe19Cz83oEMKhM6e.jpg",
+        "backdropPath": "/niMCrXNVxEYXHSeQU0GPos0vdED.jpg",
+        "releaseYear": 2019,
+        "rating": 8.4
+      },
+      {
+        "id": 324857,
+        "title": "Homem-Aranha: No Aranhaverso",
+        "posterPath": "/ybQSBSrINtjWsJQ6Ih8sva8HlEZ.jpg",
+        "backdropPath": "/1ntePsIqeklfmrQJqZPncCydsqY.jpg",
+        "releaseYear": 2018,
+        "rating": 8.4
+      },
+      {
+        "id": 667276,
+        "title": "Las leyendas: El origen",
+        "posterPath": "/fR49hZdFJ6ZtRS23JW79VYmZgI7.jpg",
+        "backdropPath": "/iGOzuXMymytSWdB8w2R04uyDLAU.jpg",
+        "releaseYear": 2021,
+        "rating": 8.4
+      },
+      {
+        "id": 1150394,
+        "title": "La Leyenda de los Chaneques",
+        "posterPath": "/4f9ghI3utknpeBZSAzNuIKKATOA.jpg",
+        "backdropPath": "/dMOcD7kAscK2UUeiv63ivtdWAlh.jpg",
+        "releaseYear": 2023,
+        "rating": 8.4
+      },
+      {
+        "id": 378064,
+        "title": "A Voz do Silêncio",
+        "posterPath": "/haMUCn5bNgeKb2EkILvhYGoHXZX.jpg",
+        "backdropPath": "/5lAMQMWpXMsirvtLLvW7cJgEPkU.jpg",
+        "releaseYear": 2016,
+        "rating": 8.4
+      },
+      {
+        "id": 4935,
+        "title": "O Castelo Animado",
+        "posterPath": "/1hTfaEWktMJPxCk5nZNtK7F86C9.jpg",
+        "backdropPath": "/nv5wwZou159v5OC61i4ElR7OqyY.jpg",
+        "releaseYear": 2004,
+        "rating": 8.4
+      },
+      {
+        "id": 72720,
+        "title": "Hot Wheels AcceleRacers: Ignição",
+        "posterPath": "/9l8t1CxLM5Wol341y6lVq6asaRa.jpg",
+        "backdropPath": "/hUvyLAk7IVqrbXxgxYcqvsrRjso.jpg",
+        "releaseYear": 2005,
+        "rating": 8.4
+      },
+      {
+        "id": 637663,
+        "title": "DC Showcase: Morte",
+        "posterPath": "/fJLdnDKooRpY56dLD0gnskDUwU7.jpg",
+        "backdropPath": "/75qZEe83YLt06ARmRp6KS47huyD.jpg",
+        "releaseYear": 2019,
+        "rating": 8.4
+      },
+      {
+        "id": 569094,
+        "title": "Homem-Aranha: Através do Aranhaverso",
+        "posterPath": "/fBS6y0LYX4kU6pPSBYMdQy6SIHX.jpg",
+        "backdropPath": "/kVd3a9YeLGkoeR50jGEXM6EqseS.jpg",
+        "releaseYear": 2023,
+        "rating": 8.3
+      },
+      {
+        "id": 494656,
+        "title": "La leyenda del Charro Negro",
+        "posterPath": "/fDLJ5vIeRL68cIHlob11w2pBzH0.jpg",
+        "backdropPath": "/3AXR3AFTHdU38OR14jfcK8FjJ5H.jpg",
+        "releaseYear": 2018,
+        "rating": 8.3
+      },
+      {
+        "id": 128,
+        "title": "Princesa Mononoke",
+        "posterPath": "/7EadOwHmyQgOnlghRiWBygNtnjl.jpg",
+        "backdropPath": "/gl0jzn4BupSbL2qMVeqrjKkF9Js.jpg",
+        "releaseYear": 1997,
+        "rating": 8.3
+      },
+      {
+        "id": 1184918,
+        "title": "Robô Selvagem",
+        "posterPath": "/gAHNIZKG8fmK7njOTpMmLKJXiag.jpg",
+        "backdropPath": "/1pmXyN3sKeYoUhu5VBZiDU4BX21.jpg",
+        "releaseYear": 2024,
+        "rating": 8.3
+      },
+      {
+        "id": 1181107,
+        "title": "O Rei dos Reis",
+        "posterPath": "/bkU5XUKhTZNWVsGAjgko9iDYCKa.jpg",
+        "backdropPath": "/mr2LvZydvor6CDZhrpJLRYMCcBc.jpg",
+        "releaseYear": 2025,
+        "rating": 8.3
+      },
+      {
+        "id": 10494,
+        "title": "Perfect Blue",
+        "posterPath": "/79vujbsWEbX4dzffBV541QXN6sf.jpg",
+        "backdropPath": "/mHG7dpLb0ZScSY3LpP443IHRmjy.jpg",
+        "releaseYear": 1998,
+        "rating": 8.3
+      },
+      {
+        "id": 791523,
+        "title": "O Bosque Selvagem",
+        "posterPath": "/mcuUYNWGJHPEaRumOlgSZCzMRPc.jpg",
+        "backdropPath": "/cf7cL3raEGYTGa3qT8LOas7QWgN.jpg",
+        "releaseYear": 2026,
+        "rating": 8.3
+      },
+      {
+        "id": 533514,
+        "title": "Violet Evergarden: O Filme",
+        "posterPath": "/klSuPjBIpZcogieQgETCkBYoM8S.jpg",
+        "backdropPath": "/wGwSWDG3LIQxchg2M8HV7bDqYKU.jpg",
+        "releaseYear": 2020,
+        "rating": 8.3
+      },
+      {
+        "id": 372754,
+        "title": "Colegas de Classe",
+        "posterPath": "/7byisQANRFHf9SC60n5PaLywuMa.jpg",
+        "backdropPath": "/tLmyP7akYmxLwyfTEt2qyj2sOR3.jpg",
+        "releaseYear": 2016,
+        "rating": 8.3
+      },
+      {
+        "id": 1187326,
+        "title": "As Aventuras de Tadeo e a Lâmpada Mágica",
+        "posterPath": "/sczKkd1Sw7kXU7ZvEUA3C3nFuhE.jpg",
+        "backdropPath": "/zbpimMxf6Ms96v3Zypuv8WltMSO.jpg",
+        "releaseYear": 2026,
+        "rating": 8.3
+      },
+      {
+        "id": 820067,
+        "title": "The Quintessential Quintuplets: O Filme",
+        "posterPath": "/fOTg158koIDobG9Dhh94unOuKd8.jpg",
+        "backdropPath": "/gcgKSyE2iqwfKWMDZ8TJPxeIu0P.jpg",
+        "releaseYear": 2022,
+        "rating": 8.3
+      },
+      {
+        "id": 504253,
+        "title": "Eu Quero Comer seu Pâncreas",
+        "posterPath": "/8xAwcL3ALTHzHMKkVIApiKwVEzt.jpg",
+        "backdropPath": "/YLyORLsYIjC0d1TFBSpJKk7piP.jpg",
+        "releaseYear": 2018,
+        "rating": 8.3
+      },
+      {
+        "id": 18491,
+        "title": "Neon Genesis Evangelion: O Fim do Evangelho",
+        "posterPath": "/42SN2dxxGPOTDrhntM1uP3RSaUb.jpg",
+        "backdropPath": "/AfyuI3glMCBDFmNPj9PY6DwbgGp.jpg",
+        "releaseYear": 1997,
+        "rating": 8.3
+      },
+      {
+        "id": 8587,
+        "title": "O Rei Leão",
+        "posterPath": "/8aIvm8OaJISOpVTt7rMIh7X35G5.jpg",
+        "backdropPath": "/wXsQvli6tWqja51pYxXNG1LFIGV.jpg",
+        "releaseYear": 1994,
+        "rating": 8.3
+      },
+      {
+        "id": 1139087,
+        "title": "Era uma vez um Estúdio",
+        "posterPath": "/s9kAmpg4F95vJXx1BD3T7zC9oYT.jpg",
+        "backdropPath": "/8KJMOKyl9rpgb9ELEwhfBMIaTHw.jpg",
+        "releaseYear": 2023,
+        "rating": 8.2
+      },
+      {
+        "id": 652837,
+        "title": "Josee, o Tigre e o Peixe",
+        "posterPath": "/vt3Du5XM2WDOweWyARNqERq1FfK.jpg",
+        "backdropPath": "/521koHpCyK6ZeNpEAvPAuC75cJ5.jpg",
+        "releaseYear": 2020,
+        "rating": 8.2
+      },
+      {
+        "id": 92321,
+        "title": "Hotarubi no Mori e",
+        "posterPath": "/7ZTL7uAfqGygKM2gJGYm36y46NU.jpg",
+        "backdropPath": "/qknxyRgP6UTmwJ4B9tDAmzHMq7u.jpg",
+        "releaseYear": 2011,
+        "rating": 8.2
+      },
+      {
+        "id": 635302,
+        "title": "Demon Slayer: Mugen Train - O Filme",
+        "posterPath": "/q9Vmd2FmDoiPWsBymwweDkwM4md.jpg",
+        "backdropPath": "/qjGrUmKW78MCFG8PTLDBp67S27p.jpg",
+        "releaseYear": 2020,
+        "rating": 8.2
+      },
+      {
+        "id": 1244492,
+        "title": "Look Back",
+        "posterPath": "/uawgC9JOtbBGXwWygb3lon8SaEL.jpg",
+        "backdropPath": "/2okfik8YwzSfdETpT5cUClSiGFO.jpg",
+        "releaseYear": 2024,
+        "rating": 8.2
+      }
+    ],
+    "drama": [
+      {
+        "id": 987032,
+        "title": "O Caminho para o Coração",
+        "posterPath": "/7JyZUiPMj1BMdczX95LyyOky6a1.jpg",
+        "backdropPath": "/buex9mhLHQvpAQnCU3Akdh6EbsB.jpg",
+        "releaseYear": 2024,
+        "rating": 9.8
+      },
+      {
+        "id": 373001,
+        "title": "El Cementerio de los Elefantes",
+        "posterPath": "/r4AoFwoAYP1OBJAbmFTgUjGjAUE.jpg",
+        "backdropPath": "/PpAlok2zabLtSpleN6u8oMp7CV.jpg",
+        "releaseYear": 2009,
+        "rating": 9
+      },
+      {
+        "id": 1560520,
+        "title": "Batman: A Queda do Morcego - Parte 1",
+        "posterPath": "/kOeLi6uIhAlWchS7ZkgDwWSavYT.jpg",
+        "backdropPath": "/caBIySpwuFi2i7ynvHIlnxJLOdN.jpg",
+        "releaseYear": 2026,
+        "rating": 9
+      },
+      {
+        "id": 1278101,
+        "title": "O Meu Pequeno Eu",
+        "posterPath": "/ozPAFTwF66KmqKjmfSd9ZE0wgA.jpg",
+        "backdropPath": "/vd7OvudVEAzO9QG5c80Qdf9mKqq.jpg",
+        "releaseYear": 2024,
+        "rating": 8.8
+      },
+      {
+        "id": 612304,
+        "title": "Divaldo: O Mensageiro da Paz",
+        "posterPath": "/a0qUWUddEMySjvvOUpAAlXWNrZt.jpg",
+        "backdropPath": "/pgUxkk7iPJ0gv4jqxwIKU0Ji3iL.jpg",
+        "releaseYear": 2019,
+        "rating": 8.8
+      },
+      {
+        "id": 278,
+        "title": "Um Sonho de Liberdade",
+        "posterPath": "/umX3lBhHoTV7Lsci140Yr8VpXyN.jpg",
+        "backdropPath": "/v8xVDqt8uCul3c3mgx4VpGCwxJC.jpg",
+        "releaseYear": 1994,
+        "rating": 8.7
+      },
+      {
+        "id": 122019,
+        "title": "Macario",
+        "posterPath": "/xX9JGtsnXQAR7e1fWkr7zBuQUHN.jpg",
+        "backdropPath": "/6SKhqqAPrJyPz9Cx1N1jaOBqV0a.jpg",
+        "releaseYear": 1960,
+        "rating": 8.7
+      },
+      {
+        "id": 1333100,
+        "title": "Attack on Titan: O ÚLTIMO ATAQUE",
+        "posterPath": "/rSeFqgr6RibIxonuTHUeaj44shq.jpg",
+        "backdropPath": "/yPJyXYfDrlD7bEjAtTAQ8nqmRIf.jpg",
+        "releaseYear": 2024,
+        "rating": 8.7
+      },
+      {
+        "id": 1465563,
+        "title": "Um Poeta",
+        "posterPath": "/flJSGIpx5vNiNagoUO16ejwiSaI.jpg",
+        "backdropPath": "/kJQ56bguSWbXAzN7EK1RUekfY0S.jpg",
+        "releaseYear": 2025,
+        "rating": 8.7
+      },
+      {
+        "id": 238,
+        "title": "O Poderoso Chefão",
+        "posterPath": "/oJagOzBu9Rdd9BrciseCm3U3MCU.jpg",
+        "backdropPath": "/tSPT36ZKlP2WVHJLM4cQPLSzv3b.jpg",
+        "releaseYear": 1972,
+        "rating": 8.7
+      },
+      {
+        "id": 1671548,
+        "title": "给阿嬷的情书",
+        "posterPath": "/s0sC3hPPX4OobLNfdl2iSs2vtvI.jpg",
+        "backdropPath": "/uq6oeqeXTYPjiave6hpvvGSgSQ0.jpg",
+        "releaseYear": 2026,
+        "rating": 8.6
+      },
+      {
+        "id": 389,
+        "title": "12 Homens e uma Sentença",
+        "posterPath": "/aiHIhV8c45FzIlbqYlswrrNyQD6.jpg",
+        "backdropPath": "/qqHQsStV6exghCM7zbObuYBiYxw.jpg",
+        "releaseYear": 1957,
+        "rating": 8.6
+      },
+      {
+        "id": 240,
+        "title": "O Poderoso Chefão: Parte II",
+        "posterPath": "/3ViYPhSAPwH2avQjdMl49F8PklB.jpg",
+        "backdropPath": "/pGzqRKrYeK4LogoysNro0vG8d8N.jpg",
+        "releaseYear": 1974,
+        "rating": 8.6
+      },
+      {
+        "id": 424,
+        "title": "A Lista de Schindler",
+        "posterPath": "/lfJAj9OGsiSsbFxouRkGKqibHxf.jpg",
+        "backdropPath": "/zb6fM1CX41D9rF9hdgclu0peUmy.jpg",
+        "releaseYear": 1993,
+        "rating": 8.6
+      },
+      {
+        "id": 1232449,
+        "title": "Corações Jovens",
+        "posterPath": "/o6HgnIbvKzitcwzmX3AmBjwxgMO.jpg",
+        "backdropPath": "/3HaqAPZ0C8n6Hd5T86U53yJlBAN.jpg",
+        "releaseYear": 2024,
+        "rating": 8.5
+      },
+      {
+        "id": 936075,
+        "title": "Michael",
+        "posterPath": "/gKWVxVJ5Q0JcQKj2Z8Hu5Qwo7s2.jpg",
+        "backdropPath": "/ufSwlnECLoUbBjPrFqEQcWBzHwc.jpg",
+        "releaseYear": 2026,
+        "rating": 8.5
+      },
+      {
+        "id": 1630423,
+        "title": "Meu Querido Assassino",
+        "posterPath": "/9ZfPvLEx1xcuTkfAtrVyIbA5Vaw.jpg",
+        "backdropPath": "/xA6AM5MvEkieZKlv1Tn3sN23I7i.jpg",
+        "releaseYear": 2026,
+        "rating": 8.5
+      },
+      {
+        "id": 1466115,
+        "title": "Se Esse Amor Desaparecesse Hoje",
+        "posterPath": "/rZpbBGwqGHkXhIOzhvHdrFqXgDX.jpg",
+        "backdropPath": "/iL5eGI9ctHdUOV4yG6dyGKctSEX.jpg",
+        "releaseYear": 2025,
+        "rating": 8.5
+      },
+      {
+        "id": 497,
+        "title": "À Espera de um Milagre",
+        "posterPath": "/etnQFCNnTbXAi1wWB6WCWWzetjL.jpg",
+        "backdropPath": "/amZavErrjrdgDwhsIdpWxHNenIx.jpg",
+        "releaseYear": 1999,
+        "rating": 8.5
+      },
+      {
+        "id": 19404,
+        "title": "Dilwale vai levar a noiva",
+        "posterPath": "/2CAL2433ZeIihfX1Hb2139CX0pW.jpg",
+        "backdropPath": "/7VDLEHli74eLsYLNcq9djn1Gw76.jpg",
+        "releaseYear": 1995,
+        "rating": 8.5
+      },
+      {
+        "id": 157336,
+        "title": "Interestelar",
+        "posterPath": "/tR1XVa5bxgdh2bRw2u0DzrgkO2l.jpg",
+        "backdropPath": "/8sNiAPPYU14PUepFNeSNGUTiHW.jpg",
+        "releaseYear": 2014,
+        "rating": 8.5
+      },
+      {
+        "id": 372058,
+        "title": "Your Name.",
+        "posterPath": "/bMOKAjTU1TNUjRSF7icldbii06u.jpg",
+        "backdropPath": "/mMtUybQ6hL24FXo0F3Z4j2KG7kZ.jpg",
+        "releaseYear": 2016,
+        "rating": 8.5
+      },
+      {
+        "id": 496243,
+        "title": "Parasita",
+        "posterPath": "/bNGW8zYA91VqTZfV3jnKHPEKKvB.jpg",
+        "backdropPath": "/hiKmpZMGZsrkA3cdce8a7Dpos1j.jpg",
+        "releaseYear": 2019,
+        "rating": 8.5
+      },
+      {
+        "id": 14537,
+        "title": "Harakiri",
+        "posterPath": "/o6oORLNmEHiwqXjgGEGDoN720Bk.jpg",
+        "backdropPath": "/5UOJ8wYxblPNE9KIdzbGCUC7gti.jpg",
+        "releaseYear": 1962,
+        "rating": 8.5
+      },
+      {
+        "id": 268854,
+        "title": "A Estreita Faixa Amarela",
+        "posterPath": "/uRkBY6BJzw0n36ddTpX8uXFD8RS.jpg",
+        "backdropPath": "/fQwgPxUH10FpM0o0wSQ6k5GeuyN.jpg",
+        "releaseYear": 2015,
+        "rating": 8.5
+      },
+      {
+        "id": 667257,
+        "title": "Cosas Imposibles",
+        "posterPath": "/eaf7GQj0ieOwm08rrvjJQNbN0kN.jpg",
+        "backdropPath": "/bxSBOAD8AuMHYMdW3jso9npAkgt.jpg",
+        "releaseYear": 2021,
+        "rating": 8.5
+      },
+      {
+        "id": 591322,
+        "title": "Minha Primeira Cliente",
+        "posterPath": "/6fMpgO0cJB9nDk3AKwchv7JwaGO.jpg",
+        "backdropPath": "/3h2BxJPIwrPoHRzz0RRt8RVHoFs.jpg",
+        "releaseYear": 2019,
+        "rating": 8.5
+      },
+      {
+        "id": 13,
+        "title": "Forrest Gump: O Contador de Histórias",
+        "posterPath": "/d74WpIsH8379TIL4wUxDneRCYv2.jpg",
+        "backdropPath": "/66Kn4XWhkuPkJxOJyPEx4U2CUfN.jpg",
+        "releaseYear": 1994,
+        "rating": 8.5
+      },
+      {
+        "id": 346,
+        "title": "Os Sete Samurais",
+        "posterPath": "/2f3Aw6GCzpn1qw56xq78dH0VBgn.jpg",
+        "backdropPath": "/qvZ91FwMq6O47VViAr8vZNQz3WI.jpg",
+        "releaseYear": 1954,
+        "rating": 8.5
+      },
+      {
+        "id": 12477,
+        "title": "Túmulo dos Vagalumes",
+        "posterPath": "/bhPpSMKqabTXp4LuBRtK8Ndme3W.jpg",
+        "backdropPath": "/aHaqZpOL7UyVu0nKqp3SMz0o2E1.jpg",
+        "releaseYear": 1988,
+        "rating": 8.5
+      },
+      {
+        "id": 769,
+        "title": "Os Bons Companheiros",
+        "posterPath": "/sTReXuaND1AjkXUfjl1gqRcuGfI.jpg",
+        "backdropPath": "/6qgSKYgkHLL0vAVbsqRfo8KmZgL.jpg",
+        "releaseYear": 1990,
+        "rating": 8.5
+      },
+      {
+        "id": 34530,
+        "title": "Guerra e Humanidade III: Uma Prece de Soldado",
+        "posterPath": "/x2CazbPz9ey2UrXXAvtA0t4B7IE.jpg",
+        "backdropPath": "/h9jZQJ97PM9bumabvl81N6jJvvz.jpg",
+        "releaseYear": 1961,
+        "rating": 8.4
+      },
+      {
+        "id": 550,
+        "title": "Clube da Luta",
+        "posterPath": "/mCICnh7QBH0gzYaTQChBDDVIKdm.jpg",
+        "backdropPath": "/c6OLXfKAk5BKeR6broC8pYiCquX.jpg",
+        "releaseYear": 1999,
+        "rating": 8.4
+      },
+      {
+        "id": 637,
+        "title": "A Vida é Bela",
+        "posterPath": "/dkK48wCY4aVpWFDdPpS6DxQ1bvB.jpg",
+        "backdropPath": "/6aNKD81RHR1DqUUa8kOZ1TBY1Lp.jpg",
+        "releaseYear": 1997,
+        "rating": 8.4
+      },
+      {
+        "id": 11216,
+        "title": "Cinema Paradiso",
+        "posterPath": "/kkmwHNAiCea2QGX6kgPmdDKaWyp.jpg",
+        "backdropPath": "/zoVeIgKzGJzpdG6Gwnr7iOYfIMU.jpg",
+        "releaseYear": 1988,
+        "rating": 8.4
+      },
+      {
+        "id": 664280,
+        "title": "David Attenborough e Nosso Planeta",
+        "posterPath": "/zSKwyUDKDHiFU5syTTvQRDcGBPS.jpg",
+        "backdropPath": "/hHL4pwGzYS4njLpXhIjfc9skAQJ.jpg",
+        "releaseYear": 2020,
+        "rating": 8.4
+      },
+      {
+        "id": 598,
+        "title": "Cidade de Deus",
+        "posterPath": "/gfnXixcGC060QcG6JPxN6AMdVsq.jpg",
+        "backdropPath": "/uvitbjFU4JqvMwIkMWHp69bmUzG.jpg",
+        "releaseYear": 2002,
+        "rating": 8.4
+      },
+      {
+        "id": 1291559,
+        "title": "Até que as Cores Acabem",
+        "posterPath": "/sd6RRPaGkNYpfRlYiWLCjoXahko.jpg",
+        "backdropPath": "/6tTC2ooNo2KMgjosWCPfTOSOevE.jpg",
+        "releaseYear": 2024,
+        "rating": 8.4
+      },
+      {
+        "id": 770156,
+        "title": "Um Anjo em Nossas Vidas",
+        "posterPath": "/mN40ZW5Fw9oMUaVfYcqcvqQ49bu.jpg",
+        "backdropPath": "/7jS69IM8bK7ooOWGFmM9G6JcenO.jpg",
+        "releaseYear": 2020,
+        "rating": 8.4
+      },
+      {
+        "id": 510,
+        "title": "Um Estranho no Ninho",
+        "posterPath": "/nqz0NHRmbc57HZdZxi66shMzGKO.jpg",
+        "backdropPath": "/vMylmakO2K9cZexNUze8wa9muJp.jpg",
+        "releaseYear": 1975,
+        "rating": 8.4
+      }
+    ],
+    "comedy": [
+      {
+        "id": 987032,
+        "title": "O Caminho para o Coração",
+        "posterPath": "/7JyZUiPMj1BMdczX95LyyOky6a1.jpg",
+        "backdropPath": "/buex9mhLHQvpAQnCU3Akdh6EbsB.jpg",
+        "releaseYear": 2024,
+        "rating": 9.8
+      },
+      {
+        "id": 1632181,
+        "title": "Socias por accidente",
+        "posterPath": "/j0CIVzeR7hRAPBPGR54qDZoOQpp.jpg",
+        "backdropPath": "/iCML6fBe3X0y06P33bM7dyYXPKZ.jpg",
+        "releaseYear": 2026,
+        "rating": 8.8
+      },
+      {
+        "id": 1465563,
+        "title": "Um Poeta",
+        "posterPath": "/flJSGIpx5vNiNagoUO16ejwiSaI.jpg",
+        "backdropPath": "/kJQ56bguSWbXAzN7EK1RUekfY0S.jpg",
+        "releaseYear": 2025,
+        "rating": 8.7
+      },
+      {
+        "id": 1601797,
+        "title": "¿Quieres ser mi novia?",
+        "posterPath": "/oscW8xV8EhRYj7iAhyVlBohKqxo.jpg",
+        "backdropPath": "/yYYbFujPd2hVOFLqDV5O0NctBKS.jpg",
+        "releaseYear": 2026,
+        "rating": 8.6
+      },
+      {
+        "id": 529414,
+        "title": "Franco Escamilla: por la anécdota",
+        "posterPath": "/iT5LzAICUgviiSY0d5461MKNSOc.jpg",
+        "backdropPath": "/rxQjuLpnvve3nuDOeWSqhKTdSTj.jpg",
+        "releaseYear": 2018,
+        "rating": 8.6
+      },
+      {
+        "id": 687163,
+        "title": "Devoradores de Estrelas",
+        "posterPath": "/2i8uru7rlbHKaoIbC2V4FZLT7uW.jpg",
+        "backdropPath": "/2I1OFQJ0L9T0dpU6FobKFWV2PxX.jpg",
+        "releaseYear": 2026,
+        "rating": 8.6
+      },
+      {
+        "id": 1302151,
+        "title": "Mesa de regalos",
+        "posterPath": "/xDHlLybirflJFlvPFVHhcTKAZQ2.jpg",
+        "backdropPath": "/4bwQQNQ1eu1drogQ58A2qZpRLue.jpg",
+        "releaseYear": 2025,
+        "rating": 8.6
+      },
+      {
+        "id": 1671548,
+        "title": "给阿嬷的情书",
+        "posterPath": "/s0sC3hPPX4OobLNfdl2iSs2vtvI.jpg",
+        "backdropPath": "/uq6oeqeXTYPjiave6hpvvGSgSQ0.jpg",
+        "releaseYear": 2026,
+        "rating": 8.6
+      },
+      {
+        "id": 40996,
+        "title": "Bombeiro Atômico",
+        "posterPath": "/5ctlkzKE9TyfmKd2JYnoFqyuzeS.jpg",
+        "backdropPath": "/oKpAL9evr4gYzE9IfDFj3rOtyT.jpg",
+        "releaseYear": 1952,
+        "rating": 8.5
+      },
+      {
+        "id": 19404,
+        "title": "Dilwale vai levar a noiva",
+        "posterPath": "/2CAL2433ZeIihfX1Hb2139CX0pW.jpg",
+        "backdropPath": "/7VDLEHli74eLsYLNcq9djn1Gw76.jpg",
+        "releaseYear": 1995,
+        "rating": 8.5
+      },
+      {
+        "id": 496243,
+        "title": "Parasita",
+        "posterPath": "/bNGW8zYA91VqTZfV3jnKHPEKKvB.jpg",
+        "backdropPath": "/hiKmpZMGZsrkA3cdce8a7Dpos1j.jpg",
+        "releaseYear": 2019,
+        "rating": 8.5
+      },
+      {
+        "id": 680,
+        "title": "Pulp Fiction: Tempo de Violência",
+        "posterPath": "/tptjnB2LDbuUWya9Cx5sQtv5hqb.jpg",
+        "backdropPath": "/suaEOtk1N1sgg2MTM7oZd2cfVp3.jpg",
+        "releaseYear": 1994,
+        "rating": 8.5
+      },
+      {
+        "id": 120301,
+        "title": "Dos tipos de cuidado",
+        "posterPath": "/syNdsQL5kSFAlaiaNBV0Kb1dJ7r.jpg",
+        "backdropPath": "/7UCuHP7UXMwRCoFd5j56dvLnDP6.jpg",
+        "releaseYear": 1953,
+        "rating": 8.5
+      },
+      {
+        "id": 71652,
+        "title": "A.T.M. ¡A toda máquina!",
+        "posterPath": "/bOx9pbCXh3p4eNrcljwuF70FKBU.jpg",
+        "backdropPath": "/jgEDl81WLGkhjzenjTLmbW7pTwx.jpg",
+        "releaseYear": 1951,
+        "rating": 8.5
+      },
+      {
+        "id": 595723,
+        "title": "Franco Escamilla: bienvenido al mundo",
+        "posterPath": "/h7rzOEh1gvGRIjehKnOHcMV0YQ3.jpg",
+        "backdropPath": "/wskGUSDuoqMthGykScl1ivROk8M.jpg",
+        "releaseYear": 2019,
+        "rating": 8.4
+      },
+      {
+        "id": 13,
+        "title": "Forrest Gump: O Contador de Histórias",
+        "posterPath": "/d74WpIsH8379TIL4wUxDneRCYv2.jpg",
+        "backdropPath": "/66Kn4XWhkuPkJxOJyPEx4U2CUfN.jpg",
+        "releaseYear": 1994,
+        "rating": 8.5
+      },
+      {
+        "id": 637,
+        "title": "A Vida é Bela",
+        "posterPath": "/dkK48wCY4aVpWFDdPpS6DxQ1bvB.jpg",
+        "backdropPath": "/6aNKD81RHR1DqUUa8kOZ1TBY1Lp.jpg",
+        "releaseYear": 1997,
+        "rating": 8.4
+      },
+      {
+        "id": 938567,
+        "title": "Teasing Master Takagi-san: The Movie",
+        "posterPath": "/x78DgjTLhf483UA7xF5u7Yt7J9k.jpg",
+        "backdropPath": "/t0voVZuqvQ0VlM2m45rVWZO5R52.jpg",
+        "releaseYear": 2022,
+        "rating": 8.4
+      },
+      {
+        "id": 1181678,
+        "title": "¿Quieres ser mi hijo?",
+        "posterPath": "/6PQJsmuvSMZQMmlJfTpjIkrizUh.jpg",
+        "backdropPath": "/xyWKrni8WrYzqn7ztvI5nIY0h62.jpg",
+        "releaseYear": 2023,
+        "rating": 8.4
+      },
+      {
+        "id": 772071,
+        "title": "Cuando sea joven",
+        "posterPath": "/9hPa1NDUZCjGBDt0nvg4hnWis7W.jpg",
+        "backdropPath": "/ejnlCzBd5pOGAYCpxC93NXSrdrz.jpg",
+        "releaseYear": 2022,
+        "rating": 8.4
+      },
+      {
+        "id": 667276,
+        "title": "Las leyendas: El origen",
+        "posterPath": "/fR49hZdFJ6ZtRS23JW79VYmZgI7.jpg",
+        "backdropPath": "/iGOzuXMymytSWdB8w2R04uyDLAU.jpg",
+        "releaseYear": 2021,
+        "rating": 8.4
+      },
+      {
+        "id": 1150394,
+        "title": "La Leyenda de los Chaneques",
+        "posterPath": "/4f9ghI3utknpeBZSAzNuIKKATOA.jpg",
+        "backdropPath": "/dMOcD7kAscK2UUeiv63ivtdWAlh.jpg",
+        "releaseYear": 2023,
+        "rating": 8.4
+      },
+      {
+        "id": 40096,
+        "title": "O Auto da Compadecida",
+        "posterPath": "/y3IhuITELtprMhUd7bccu629rba.jpg",
+        "backdropPath": "/alQqTpmEkxSLgajfEYTsTH6nAKB.jpg",
+        "releaseYear": 2000,
+        "rating": 8.4
+      },
+      {
+        "id": 1175306,
+        "title": "Me vuelves loca",
+        "posterPath": "/pQeyfqLEDdY6x4P4Fl5r6jcstN4.jpg",
+        "backdropPath": "/jR12T1oZbLCsZJwp0SKVHqSgc8X.jpg",
+        "releaseYear": 2023,
+        "rating": 8.4
+      },
+      {
+        "id": 30325,
+        "title": "Los tres huastecos",
+        "posterPath": "/3mdmuXkzFciadj9Amy9ejamcDwp.jpg",
+        "backdropPath": "/ugFxOPHgjY5Q7cRt2UYCi46r7Dt.jpg",
+        "releaseYear": 1948,
+        "rating": 8.3
+      },
+      {
+        "id": 105,
+        "title": "De Volta para o Futuro",
+        "posterPath": "/i996T0lI1fGtFEowiH3V6eZthL0.jpg",
+        "backdropPath": "/5bzPWQ2dFUl2aZKkp7ILJVVkRed.jpg",
+        "releaseYear": 1985,
+        "rating": 8.3
+      },
+      {
+        "id": 1087771,
+        "title": "Nada que ver",
+        "posterPath": "/brpncE7IUmXFhZ6kELmyChvHKel.jpg",
+        "backdropPath": "/58QeqH3PZzBx6hVUEjfkhQDNmK9.jpg",
+        "releaseYear": 2023,
+        "rating": 8.3
+      },
+      {
+        "id": 3082,
+        "title": "Tempos Modernos",
+        "posterPath": "/zQJto2v1hYzm54lHlTZp8d7vRwS.jpg",
+        "backdropPath": "/kSlO1pHpwQfPQdgVPr7dJiJNtJ8.jpg",
+        "releaseYear": 1936,
+        "rating": 8.3
+      },
+      {
+        "id": 914,
+        "title": "O Grande Ditador",
+        "posterPath": "/Mjc994AW1r5hcXAh0PFjTdd7iY.jpg",
+        "backdropPath": "/c8Pi8F1FzpNebtgXcSjC9nWCdSW.jpg",
+        "releaseYear": 1940,
+        "rating": 8.3
+      },
+      {
+        "id": 77338,
+        "title": "Intocáveis",
+        "posterPath": "/2tAzFC2xUAXEx96l5Xixb6WLAyO.jpg",
+        "backdropPath": "/q6OGlZ1KMEb14AC8KbPCxyNOal6.jpg",
+        "releaseYear": 2011,
+        "rating": 8.3
+      },
+      {
+        "id": 937337,
+        "title": "¡Qué Despadre!",
+        "posterPath": "/aZ9qQ3X8xutsWIusMFGKlvkKiyD.jpg",
+        "backdropPath": "/pCp9kiUEqDBJQiC9o5p2jrfSJbJ.jpg",
+        "releaseYear": 2022,
+        "rating": 8.3
+      },
+      {
+        "id": 42269,
+        "title": "Nós Que Nos Amávamos Tanto",
+        "posterPath": "/jsjfvG1971tCUPtvj1dNSPWNzST.jpg",
+        "backdropPath": "/2Kkqmy3EpXqBDqv1vvsNXX3pwww.jpg",
+        "releaseYear": 1974,
+        "rating": 8.3
+      },
+      {
+        "id": 1187326,
+        "title": "As Aventuras de Tadeo e a Lâmpada Mágica",
+        "posterPath": "/sczKkd1Sw7kXU7ZvEUA3C3nFuhE.jpg",
+        "backdropPath": "/zbpimMxf6Ms96v3Zypuv8WltMSO.jpg",
+        "releaseYear": 2026,
+        "rating": 8.3
+      },
+      {
+        "id": 654299,
+        "title": "Como caído del cielo",
+        "posterPath": "/o9cSEHrXzPOO4OIoT9yrdxc216w.jpg",
+        "backdropPath": "/o33acwn7KliNpJRbjy4FrMSpiQ9.jpg",
+        "releaseYear": 2019,
+        "rating": 8.3
+      },
+      {
+        "id": 644479,
+        "title": "Dedicada a Minha Ex",
+        "posterPath": "/tF7AXdCygfZ2XHLHx7K2xqnkhHI.jpg",
+        "backdropPath": "/8g1rUabKleLvovt0Sx6bXgWfC42.jpg",
+        "releaseYear": 2019,
+        "rating": 8.3
+      },
+      {
+        "id": 820067,
+        "title": "The Quintessential Quintuplets: O Filme",
+        "posterPath": "/fOTg158koIDobG9Dhh94unOuKd8.jpg",
+        "backdropPath": "/gcgKSyE2iqwfKWMDZ8TJPxeIu0P.jpg",
+        "releaseYear": 2022,
+        "rating": 8.3
+      },
+      {
+        "id": 1355666,
+        "title": "Amor Enrolado",
+        "posterPath": "/ilOcS5KH5rvDNnBthYcy6sU8nD7.jpg",
+        "backdropPath": "/oBcvmHD7lbaX8RZ7NXvO05fIJef.jpg",
+        "releaseYear": 2025,
+        "rating": 8.3
+      },
+      {
+        "id": 30131,
+        "title": "O Mata Sete",
+        "posterPath": "/vzkX77f6i9o78L8PdrKc2gzRBgc.jpg",
+        "backdropPath": "/pZ6PvuFsXHgGMpWFKbXHGPNcQc3.jpg",
+        "releaseYear": 1951,
+        "rating": 8.3
+      },
+      {
+        "id": 614945,
+        "title": "Mensagens para Isabelle",
+        "posterPath": "/nf7N5j407xPTOEPG0feJJbKFNRd.jpg",
+        "backdropPath": "/2WU6Y6aonzD6uAaCmNnEFlesxxJ.jpg",
+        "releaseYear": 2026,
+        "rating": 8.3
+      },
+      {
+        "id": 1139087,
+        "title": "Era uma vez um Estúdio",
+        "posterPath": "/s9kAmpg4F95vJXx1BD3T7zC9oYT.jpg",
+        "backdropPath": "/8KJMOKyl9rpgb9ELEwhfBMIaTHw.jpg",
+        "releaseYear": 2023,
+        "rating": 8.2
+      }
+    ],
+    "mystery-thriller": [
+      {
+        "id": 1621552,
+        "title": "A Captura",
+        "posterPath": "/z1BazG57E5JaNbxQ5kpXt8h8whv.jpg",
+        "backdropPath": "/c4U96GrPRfnNrS01mBtqnocvlLJ.jpg",
+        "releaseYear": 2026,
+        "rating": 8.7
+      },
+      {
+        "id": 155,
+        "title": "Batman: O Cavaleiro das Trevas",
+        "posterPath": "/dutnVGV9ljCZh84bkTE1TVZ4s4Y.jpg",
+        "backdropPath": "/cfT29Im5VDvjE0RpyKOSdCKZal7.jpg",
+        "releaseYear": 2008,
+        "rating": 8.5
+      },
+      {
+        "id": 496243,
+        "title": "Parasita",
+        "posterPath": "/bNGW8zYA91VqTZfV3jnKHPEKKvB.jpg",
+        "backdropPath": "/hiKmpZMGZsrkA3cdce8a7Dpos1j.jpg",
+        "releaseYear": 2019,
+        "rating": 8.5
+      },
+      {
+        "id": 680,
+        "title": "Pulp Fiction: Tempo de Violência",
+        "posterPath": "/tptjnB2LDbuUWya9Cx5sQtv5hqb.jpg",
+        "backdropPath": "/suaEOtk1N1sgg2MTM7oZd2cfVp3.jpg",
+        "releaseYear": 1994,
+        "rating": 8.5
+      },
+      {
+        "id": 550,
+        "title": "Clube da Luta",
+        "posterPath": "/mCICnh7QBH0gzYaTQChBDDVIKdm.jpg",
+        "backdropPath": "/c6OLXfKAk5BKeR6broC8pYiCquX.jpg",
+        "releaseYear": 1999,
+        "rating": 8.4
+      },
+      {
+        "id": 539,
+        "title": "Psicose",
+        "posterPath": "/oC2iYT2on8c2iZnehah1l6AWqGu.jpg",
+        "backdropPath": "/mufF1aYvwdpKerhq5R1YrVcbJLY.jpg",
+        "releaseYear": 1960,
+        "rating": 8.4
+      },
+      {
+        "id": 12493,
+        "title": "Céu e Inferno",
+        "posterPath": "/iRvFiy9JpNMQp9PUG2qvN0jfcdG.jpg",
+        "backdropPath": "/i1NjlccZcuqbgDCS92RHdhEnx59.jpg",
+        "releaseYear": 1963,
+        "rating": 8.4
+      },
+      {
+        "id": 807,
+        "title": "Seven - Os Sete Crimes Capitais",
+        "posterPath": "/dZXYPSEaXCeigR2GEuZoukNmLTf.jpg",
+        "backdropPath": "/jwBs4djVIe9Kz3Vu9rsI9aEEKWU.jpg",
+        "releaseYear": 1995,
+        "rating": 8.4
+      },
+      {
+        "id": 244786,
+        "title": "Whiplash: Em Busca da Perfeição",
+        "posterPath": "/2msJb27jMeuA101ox4MuTQK4mDa.jpg",
+        "backdropPath": "/fRGxZuo7jJUWQsVg9PREb98Aclp.jpg",
+        "releaseYear": 2014,
+        "rating": 8.4
+      },
+      {
+        "id": 1419406,
+        "title": "Operação Sombra",
+        "posterPath": "/zI4UdGnD4KMjiaGQTgF5PMiagVF.jpg",
+        "backdropPath": "/4BtL2vvEufDXDP4u6xQjjQ1Y2aT.jpg",
+        "releaseYear": 2025,
+        "rating": 8.4
+      },
+      {
+        "id": 1383731,
+        "title": "Vingadora",
+        "posterPath": "/l4WzNZC5o9KXnps4smVt45v1nYX.jpg",
+        "backdropPath": "/vpuPY4UziUCxv7gYYoaZQ3LX7to.jpg",
+        "releaseYear": 2026,
+        "rating": 8.4
+      },
+      {
+        "id": 274,
+        "title": "O Silêncio dos Inocentes",
+        "posterPath": "/5fCrBDJLHxywiFr19o4aOWf92VN.jpg",
+        "backdropPath": "/mbOx1wxMLikzwWUO9TKAcFIy6op.jpg",
+        "releaseYear": 1991,
+        "rating": 8.3
+      },
+      {
+        "id": 567,
+        "title": "Janela Indiscreta",
+        "posterPath": "/ckYI4gqqKlSWAVwtLfZSUfwoquW.jpg",
+        "backdropPath": "/5bN06p5OwRUEqcfrtNs5egV16yb.jpg",
+        "releaseYear": 1954,
+        "rating": 8.3
+      },
+      {
+        "id": 1330021,
+        "title": "Criaturas Extraordinariamente Brilhantes",
+        "posterPath": "/iMJaRPY4xx4lScIaIWd67yWJuqc.jpg",
+        "backdropPath": "/bVGHSe47W6oCQL1Q88pvRAet51A.jpg",
+        "releaseYear": 2026,
+        "rating": 8.3
+      },
+      {
+        "id": 10494,
+        "title": "Perfect Blue",
+        "posterPath": "/79vujbsWEbX4dzffBV541QXN6sf.jpg",
+        "backdropPath": "/mHG7dpLb0ZScSY3LpP443IHRmjy.jpg",
+        "releaseYear": 1998,
+        "rating": 8.3
+      },
+      {
+        "id": 47916,
+        "title": "Rojo amanecer",
+        "posterPath": "/e64pw9gmbQJik2H6C4buiX1ilB7.jpg",
+        "backdropPath": "/k0tWymmZyaTxnkenSe6576awvuM.jpg",
+        "releaseYear": 1990,
+        "rating": 8.3
+      },
+      {
+        "id": 1356039,
+        "title": "Contra-Ataque",
+        "posterPath": "/iQsMy1xn8NG1VfVWFpEhhAsp4pi.jpg",
+        "backdropPath": "/deUWVEgNh2IGjShyymZhaYP40ye.jpg",
+        "releaseYear": 2025,
+        "rating": 8.3
+      },
+      {
+        "id": 92060,
+        "title": "Michael Jackson: Thriller",
+        "posterPath": "/djv4LM6uanJriwpsOyJzaaSp4gf.jpg",
+        "backdropPath": "/aVefEnQsfNPUrgsuMszTDt165P0.jpg",
+        "releaseYear": 1983,
+        "rating": 8.2
+      },
+      {
+        "id": 1130276,
+        "title": "O Jogo da Tentação",
+        "posterPath": "/dtdZRfoNRNcH92wnRmIUqU2VVrW.jpg",
+        "backdropPath": "/84h6avqHvW2TgLfERuqYkQwzjp1.jpg",
+        "releaseYear": 2024,
+        "rating": 8.2
+      },
+      {
+        "id": 9702,
+        "title": "Sangue Por Sangue",
+        "posterPath": "/ngZ7SnbcS9PyfZd67fGXT5yR9Qb.jpg",
+        "backdropPath": "/9xjUZjuYyehv2qnqMH0oR9nSTft.jpg",
+        "releaseYear": 1993,
+        "rating": 8.2
+      },
+      {
+        "id": 670,
+        "title": "Oldboy",
+        "posterPath": "/vHHxEpNwnHNJTPFxaSfSF0b2kBH.jpg",
+        "backdropPath": "/rwf5SUTiEsmfkXAgy15R0UtJUtv.jpg",
+        "releaseYear": 2003,
+        "rating": 8.2
+      },
+      {
+        "id": 29259,
+        "title": "A Um Passo da Liberdade",
+        "posterPath": "/aPbc8vnGvaiFpnIbJdbWNH8ttpF.jpg",
+        "backdropPath": "/f72GEQF2lKsdmEULSI9bWCbQylH.jpg",
+        "releaseYear": 1960,
+        "rating": 8.2
+      },
+      {
+        "id": 16672,
+        "title": "A Mulher da Areia",
+        "posterPath": "/rCfT8KDNZrkeFOa6DSIF1NrbnD1.jpg",
+        "backdropPath": "/dxfFh9pTKDaYH2B6PwcR6ohCM1L.jpg",
+        "releaseYear": 1964,
+        "rating": 8.2
+      },
+      {
+        "id": 16869,
+        "title": "Bastardos Inglórios",
+        "posterPath": "/6UjYycIR6VLYgggfNpmSPJHmFS0.jpg",
+        "backdropPath": "/bMJxwgLyD47CDQ6BFCT2AMMlID7.jpg",
+        "releaseYear": 2009,
+        "rating": 8.2
+      },
+      {
+        "id": 1124,
+        "title": "O Grande Truque",
+        "posterPath": "/4AUW2bGbQjWACUREckGJWXmyF0d.jpg",
+        "backdropPath": "/qc9zR02j2apoEwMdptMYBoAFYUC.jpg",
+        "releaseYear": 2006,
+        "rating": 8.2
+      },
+      {
+        "id": 37257,
+        "title": "Testemunha de Acusação",
+        "posterPath": "/7ZjeteEiQivpmq9w4PmHeerIcGs.jpg",
+        "backdropPath": "/evUB9YKE5IPPtQOchcEF6hS90BO.jpg",
+        "releaseYear": 1957,
+        "rating": 8.2
+      },
+      {
+        "id": 694,
+        "title": "O Iluminado",
+        "posterPath": "/47BdQqDWnj3VIzpH9bd2agho2PN.jpg",
+        "backdropPath": "/AdKA2F1SzYPhSZdEbjH1Zh75UVQ.jpg",
+        "releaseYear": 1980,
+        "rating": 8.2
+      },
+      {
+        "id": 11324,
+        "title": "Ilha do Medo",
+        "posterPath": "/erl801HYIodoIBGZeFk0GTwCUBh.jpg",
+        "backdropPath": "/rbZvGN1A1QyZuoKzhCw8QPmf2q0.jpg",
+        "releaseYear": 2010,
+        "rating": 8.2
+      },
+      {
+        "id": 1280738,
+        "title": "Fúria Incansável",
+        "posterPath": "/s7hNelWMQCqPTYhZHCtUaSd4hvC.jpg",
+        "backdropPath": "/1AVF2fAevpfi2HP6AEpptG1kg8R.jpg",
+        "releaseYear": 2026,
+        "rating": 8.2
+      },
+      {
+        "id": 26451,
+        "title": "Investigação sobre um Cidadão Acima de Qualquer Suspeita",
+        "posterPath": "/78J8uySMPfVvXkjYXznBa4fZGUu.jpg",
+        "backdropPath": "/7SUT9mYb7SD88Gz7rFeLbjC2YeG.jpg",
+        "releaseYear": 1970,
+        "rating": 8.2
+      },
+      {
+        "id": 280,
+        "title": "O Exterminador do Futuro 2: O Julgamento Final",
+        "posterPath": "/eTIY2LO5cDclxgKtCHuvIKdF3c3.jpg",
+        "backdropPath": "/izkMjmhauFx9DjoBQqM5sM5WAwE.jpg",
+        "releaseYear": 1991,
+        "rating": 8.2
+      },
+      {
+        "id": 290098,
+        "title": "A Criada",
+        "posterPath": "/q6ngYthHXCvA2ZubO4FHTFNRrmc.jpg",
+        "backdropPath": "/eUKJrORgXWAMFoBwTqJgwqSFprs.jpg",
+        "releaseYear": 2016,
+        "rating": 8.2
+      },
+      {
+        "id": 77,
+        "title": "Amnésia",
+        "posterPath": "/7leBWM27Q0TUnvmhw6WnFNgGn4G.jpg",
+        "backdropPath": "/7Wev9JMo6R5XAfz2KDvXb7oPMmy.jpg",
+        "releaseYear": 2000,
+        "rating": 8.2
+      },
+      {
+        "id": 629,
+        "title": "Os Suspeitos",
+        "posterPath": "/8RrGQ3kSiu2JJatkQ3o0DdXUGUU.jpg",
+        "backdropPath": "/hy0Hx9fMPk2fmw26Li60z1S2giU.jpg",
+        "releaseYear": 1995,
+        "rating": 8.2
+      },
+      {
+        "id": 1422,
+        "title": "Os Infiltrados",
+        "posterPath": "/qtnAwzDapzOML4Q9p7lv2bk5gvz.jpg",
+        "backdropPath": "/6WRrGYalXXveItfpnipYdayFkQB.jpg",
+        "releaseYear": 2006,
+        "rating": 8.2
+      },
+      {
+        "id": 286387,
+        "title": "Scooby-Doo! e o Espantalho Sinistro",
+        "posterPath": "/A0ZLxT1Rq9FgZEEMgm9cywm7wSW.jpg",
+        "backdropPath": "/i4pDmDt0Lf6xQ3dnavIkpxZuCV1.jpg",
+        "releaseYear": 2013,
+        "rating": 8.1
+      },
+      {
+        "id": 1339713,
+        "title": "Obsessão",
+        "posterPath": "/k8o9SAPxgSxmMCVhEdwSx3ctmd9.jpg",
+        "backdropPath": "/5lTZyuBTNOfawsfPT8Q0cIg6qAF.jpg",
+        "releaseYear": 2026,
+        "rating": 8.1
+      },
+      {
+        "id": 426,
+        "title": "Um Corpo Que Cai",
+        "posterPath": "/lzyh1lsD4Qaid6bG5zk57Y3bEM.jpg",
+        "backdropPath": "/rtVwkTqllcmyY4TVOycgVBHppWf.jpg",
+        "releaseYear": 1958,
+        "rating": 8.1
+      },
+      {
+        "id": 268899,
+        "title": "Liga da Justiça: Escrito nas Estrelas - O Filme",
+        "posterPath": "/tFlULqqK87A1AaEKEAKdpR0R5Yk.jpg",
+        "backdropPath": "/9K4thh2YEpzjI5LX8AwYzFWGeWu.jpg",
+        "releaseYear": 2004,
+        "rating": 8.1
+      },
+      {
+        "id": 526429,
+        "title": "Made in Abyss: Crepúsculo Errante",
+        "posterPath": "/hX6tJnwtzyAshnqcYlEpDKH9BFK.jpg",
+        "backdropPath": "/p1nXKEZAzGuFNNSVD1WM1uVrk1F.jpg",
+        "releaseYear": 2019,
+        "rating": 8.1
+      }
+    ],
+    "horror": [
+      {
+        "id": 539,
+        "title": "Psicose",
+        "posterPath": "/oC2iYT2on8c2iZnehah1l6AWqGu.jpg",
+        "backdropPath": "/mufF1aYvwdpKerhq5R1YrVcbJLY.jpg",
+        "releaseYear": 1960,
+        "rating": 8.4
+      },
+      {
+        "id": 667276,
+        "title": "Las leyendas: El origen",
+        "posterPath": "/fR49hZdFJ6ZtRS23JW79VYmZgI7.jpg",
+        "backdropPath": "/iGOzuXMymytSWdB8w2R04uyDLAU.jpg",
+        "releaseYear": 2021,
+        "rating": 8.4
+      },
+      {
+        "id": 1150394,
+        "title": "La Leyenda de los Chaneques",
+        "posterPath": "/4f9ghI3utknpeBZSAzNuIKKATOA.jpg",
+        "backdropPath": "/dMOcD7kAscK2UUeiv63ivtdWAlh.jpg",
+        "releaseYear": 2023,
+        "rating": 8.4
+      },
+      {
+        "id": 494656,
+        "title": "La leyenda del Charro Negro",
+        "posterPath": "/fDLJ5vIeRL68cIHlob11w2pBzH0.jpg",
+        "backdropPath": "/3AXR3AFTHdU38OR14jfcK8FjJ5H.jpg",
+        "releaseYear": 2018,
+        "rating": 8.3
+      },
+      {
+        "id": 92060,
+        "title": "Michael Jackson: Thriller",
+        "posterPath": "/djv4LM6uanJriwpsOyJzaaSp4gf.jpg",
+        "backdropPath": "/aVefEnQsfNPUrgsuMszTDt165P0.jpg",
+        "releaseYear": 1983,
+        "rating": 8.2
+      },
+      {
+        "id": 1130276,
+        "title": "O Jogo da Tentação",
+        "posterPath": "/dtdZRfoNRNcH92wnRmIUqU2VVrW.jpg",
+        "backdropPath": "/84h6avqHvW2TgLfERuqYkQwzjp1.jpg",
+        "releaseYear": 2024,
+        "rating": 8.2
+      },
+      {
+        "id": 694,
+        "title": "O Iluminado",
+        "posterPath": "/47BdQqDWnj3VIzpH9bd2agho2PN.jpg",
+        "backdropPath": "/AdKA2F1SzYPhSZdEbjH1Zh75UVQ.jpg",
+        "releaseYear": 1980,
+        "rating": 8.2
+      },
+      {
+        "id": 29826,
+        "title": "A Lenda da Nahuala",
+        "posterPath": "/p3WY5hdZLseBJwwLzOcuZ4Z7aQI.jpg",
+        "backdropPath": "/umAxZQoJ0I6YlwYB5NqLqD7NjdX.jpg",
+        "releaseYear": 2007,
+        "rating": 8.2
+      },
+      {
+        "id": 25237,
+        "title": "Vá e Veja",
+        "posterPath": "/tcXEexk4k4PGo6VbUOOXl5W2wlP.jpg",
+        "backdropPath": "/3Na31ta8vDuKOgQuPLdSZLs8bCB.jpg",
+        "releaseYear": 1985,
+        "rating": 8.2
+      },
+      {
+        "id": 268690,
+        "title": "A Lenda das Múmias",
+        "posterPath": "/j2szysGPr5F3pYZNcT83sMBLkP.jpg",
+        "backdropPath": "/cwHQRDAqkz92TyFbE9Cp5sUvVyA.jpg",
+        "releaseYear": 2014,
+        "rating": 8.2
+      },
+      {
+        "id": 348,
+        "title": "Alien: O Oitavo Passageiro",
+        "posterPath": "/rFHzJrkO1kNIezb6rFog5oCJUEn.jpg",
+        "backdropPath": "/gZbcm1ADEXuxs1TsBVOBdk4heGI.jpg",
+        "releaseYear": 1979,
+        "rating": 8.2
+      },
+      {
+        "id": 1375646,
+        "title": "Zona Zero",
+        "posterPath": "/bFKJca5ZcImOtYS2LRHgJiBw3OM.jpg",
+        "backdropPath": "/iGViga8sDCET1S6GfwOlAbuhSGQ.jpg",
+        "releaseYear": 2026,
+        "rating": 8.2
+      },
+      {
+        "id": 1339713,
+        "title": "Obsessão",
+        "posterPath": "/k8o9SAPxgSxmMCVhEdwSx3ctmd9.jpg",
+        "backdropPath": "/5lTZyuBTNOfawsfPT8Q0cIg6qAF.jpg",
+        "releaseYear": 2026,
+        "rating": 8.1
+      },
+      {
+        "id": 297610,
+        "title": "Abraham Lincoln Vampire Hunter: The Great Calamity",
+        "posterPath": "/9kD8bohNKE1truudhmeOtOjfNeH.jpg",
+        "backdropPath": null,
+        "releaseYear": 2012,
+        "rating": 8.1
+      },
+      {
+        "id": 1091,
+        "title": "O Enigma de Outro Mundo",
+        "posterPath": "/bazlgJAKWCBF7OllC3JtyJ2DV1n.jpg",
+        "backdropPath": "/r9leYNa8nTRCceZrZhP1DXkgKVb.jpg",
+        "releaseYear": 1982,
+        "rating": 8.1
+      },
+      {
+        "id": 37793,
+        "title": "Ghosts",
+        "posterPath": "/aLMS2GWnJwkAADd8Dnl2dK1eg13.jpg",
+        "backdropPath": "/mYi8ZYtHaoEBSJU8pbOAjfATUtF.jpg",
+        "releaseYear": 1997,
+        "rating": 8.1
+      },
+      {
+        "id": 423336,
+        "title": "The Scooby-Doo Project",
+        "posterPath": "/nOEdNxSqrWMiYLFJEM6poBu3bSH.jpg",
+        "backdropPath": "/2YnxrbLqUiaaoMRyecuamD2muDt.jpg",
+        "releaseYear": 1999,
+        "rating": 8
+      },
+      {
+        "id": 116322,
+        "title": "A Lenda da Llorona",
+        "posterPath": "/vBiqoYfDIWKKzZTiQScqgCO09UD.jpg",
+        "backdropPath": "/uMyPeZ5WjouTHVEckilshhHULAg.jpg",
+        "releaseYear": 2011,
+        "rating": 8
+      },
+      {
+        "id": 388284,
+        "title": "Enquanto o Lobo Não Vem",
+        "posterPath": "/rlBtWsrgD6YFcH3kDPHVp9qDvh5.jpg",
+        "backdropPath": "/9ScL5kYz06lt6rvI1dQAZyNbevA.jpg",
+        "releaseYear": 2017,
+        "rating": 8
+      },
+      {
+        "id": 1119090,
+        "title": "Eu sou Frankelda",
+        "posterPath": "/d7BsXPE4vv6UFaD52J4rlQq5pWU.jpg",
+        "backdropPath": "/pZr3484MENVj3m7toTUk7Cw4bnW.jpg",
+        "releaseYear": 2025,
+        "rating": 8
+      },
+      {
+        "id": 402871,
+        "title": "Don't Hug Me I'm Scared 6",
+        "posterPath": "/n9z1eVpRxzC88Qr3SYf6c7Y8tgM.jpg",
+        "backdropPath": "/ActNMdVnLRm9M3TzlvavJT7Vra4.jpg",
+        "releaseYear": 2016,
+        "rating": 8
+      },
+      {
+        "id": 118007,
+        "title": "O Esqueleto da Sra. Morales",
+        "posterPath": "/tiEk8dT46cK2KVFxITIqm0kT3iD.jpg",
+        "backdropPath": "/yNhbxY6IM3ewszPFZjAdoOH7BUt.jpg",
+        "releaseYear": 1960,
+        "rating": 8
+      },
+      {
+        "id": 14836,
+        "title": "Coraline e o Mundo Secreto",
+        "posterPath": "/rranXmvqPT4NoXzmxhFtXr9nNYT.jpg",
+        "backdropPath": "/hofnlIyF6bePkgQOpcuRWLvzf15.jpg",
+        "releaseYear": 2009,
+        "rating": 8
+      },
+      {
+        "id": 234,
+        "title": "O Gabinete do Dr. Caligari",
+        "posterPath": "/j09TT0S1crBSYjPu14vgzSSFqFo.jpg",
+        "backdropPath": "/sLq72hBx8Xs2IISVsZJqgjOd31b.jpg",
+        "releaseYear": 1920,
+        "rating": 7.9
+      },
+      {
+        "id": 10728,
+        "title": "Fausto",
+        "posterPath": "/esg6dLlq3QRu5Ar60dEY7cM2VMe.jpg",
+        "backdropPath": "/dQbnFqsbtyHS7OD108vuFJiUyzy.jpg",
+        "releaseYear": 1926,
+        "rating": 7.9
+      },
+      {
+        "id": 281979,
+        "title": "Doctor Who: As Águas de Marte",
+        "posterPath": "/ikb6cZI8RXUqcxApMJmIdimAJ1X.jpg",
+        "backdropPath": "/zjx8V9rTkJ1O6O1wpjTQ4NysRQS.jpg",
+        "releaseYear": 2009,
+        "rating": 7.9
+      },
+      {
+        "id": 10242,
+        "title": "O Que Terá Acontecido a Baby Jane?",
+        "posterPath": "/5YOJEWsqeYz0EUcB7S1foR2UmVb.jpg",
+        "backdropPath": "/gkXL5ka6ciU4A4KYSvLIAXtvh7k.jpg",
+        "releaseYear": 1962,
+        "rating": 7.9
+      },
+      {
+        "id": 68627,
+        "title": "Hasta el viento tiene miedo",
+        "posterPath": "/mhHaWBFoXhDtdQznZIdx5ZoxZLz.jpg",
+        "backdropPath": "/xC8gdQutqAOmIp048c5reM986jB.jpg",
+        "releaseYear": 1968,
+        "rating": 7.8
+      },
+      {
+        "id": 805,
+        "title": "O Bebê de Rosemary",
+        "posterPath": "/uYgvlHceRFjAFbsNeMInYcLZLUb.jpg",
+        "backdropPath": "/qszuXKhzYR24oRpsmh7eZaPbvL8.jpg",
+        "releaseYear": 1968,
+        "rating": 7.8
+      },
+      {
+        "id": 49797,
+        "title": "Eu Vi o Diabo",
+        "posterPath": "/dMPwI1RnKsngDppHHJfymmzJvfl.jpg",
+        "backdropPath": "/dXDFWWxiEb6tg4ojMWQJrSI0Tun.jpg",
+        "releaseYear": 2010,
+        "rating": 7.8
+      },
+      {
+        "id": 68632,
+        "title": "El libro de piedra",
+        "posterPath": "/jfx0gPzmECyZg1z39wl6MR74Ke1.jpg",
+        "backdropPath": "/c9QSAjnkMX9KocxexKJp3njQ4qc.jpg",
+        "releaseYear": 1969,
+        "rating": 7.8
+      },
+      {
+        "id": 14282,
+        "title": "Ninja Scroll: O Filme",
+        "posterPath": "/pepgQDbKDMATqQff6xVTgH5rXig.jpg",
+        "backdropPath": "/mOd8oNCNyKOXs58FzdD1pPygWD.jpg",
+        "releaseYear": 1993,
+        "rating": 7.8
+      },
+      {
+        "id": 1304313,
+        "title": "Maldição da Múmia",
+        "posterPath": "/fI6XBw8k5CWNwxLEYZwpjA89TPg.jpg",
+        "backdropPath": "/wr8k3DsJvqlFeR3xE1xfIsasNUb.jpg",
+        "releaseYear": 2026,
+        "rating": 7.8
+      },
+      {
+        "id": 136,
+        "title": "Monstros",
+        "posterPath": "/ujTGsie0k5JEq6p7AnBdzw6RGIF.jpg",
+        "backdropPath": "/r18vpGFsNf6n984x4KdJmAAWKkP.jpg",
+        "releaseYear": 1932,
+        "rating": 7.8
+      },
+      {
+        "id": 18352,
+        "title": "O Cremador",
+        "posterPath": "/zk2bvJamZ8K06cJ3QHAHK7IE7kp.jpg",
+        "backdropPath": "/fMjdPM3pdc7T0NVoVqXtXEuJvG2.jpg",
+        "releaseYear": 1969,
+        "rating": 7.8
+      },
+      {
+        "id": 28968,
+        "title": "Veneno Para as Fadas",
+        "posterPath": "/b4bOVSACDvRxfXYWI7bCtLqm51g.jpg",
+        "backdropPath": "/pgrRRmjuX6cMqqwgqSpGl93jD4s.jpg",
+        "releaseYear": 1986,
+        "rating": 7.8
+      },
+      {
+        "id": 22137,
+        "title": "O Reino",
+        "posterPath": "/vphyoRIKMgM56lEnCNOPPzZ1Ggj.jpg",
+        "backdropPath": "/nQ1woqbLcKjkpfEbfAEoAey6W3n.jpg",
+        "releaseYear": 1994,
+        "rating": 7.8
+      },
+      {
+        "id": 9552,
+        "title": "O Exorcista",
+        "posterPath": "/bYTMDg3eGFuO7emXbQip02a8zvQ.jpg",
+        "backdropPath": "/xcjJ5khg2yzOa282mza39Lbrm7j.jpg",
+        "releaseYear": 1973,
+        "rating": 7.8
+      },
+      {
+        "id": 396535,
+        "title": "Invasão Zumbi",
+        "posterPath": "/nfi7ByzbOtm3IN7ilspC4z3jaca.jpg",
+        "backdropPath": "/brnfCYyz8EMbBrHgmh8sCwBi5i1.jpg",
+        "releaseYear": 2016,
+        "rating": 7.7
+      },
+      {
+        "id": 30959,
+        "title": "Kwaidan: As Quatro Faces do Medo",
+        "posterPath": "/lxOxZVhGkmnz7jFJDS8EfkhxmmN.jpg",
+        "backdropPath": "/9GAU0z2wVA8M2D2w36CaloWYYgv.jpg",
+        "releaseYear": 1965,
+        "rating": 7.7
+      }
+    ],
+    "adventure-fantasy": [
+      {
+        "id": 1144107,
+        "title": "A Lenda de Hei 2",
+        "posterPath": "/l1Q7YzanazjJescEkSfcRuIj1hR.jpg",
+        "backdropPath": "/5tVZ1W5Pt6YbmJE4wrWcbVEUlAV.jpg",
+        "releaseYear": 2025,
+        "rating": 9
+      },
+      {
+        "id": 1560520,
+        "title": "Batman: A Queda do Morcego - Parte 1",
+        "posterPath": "/kOeLi6uIhAlWchS7ZkgDwWSavYT.jpg",
+        "backdropPath": "/caBIySpwuFi2i7ynvHIlnxJLOdN.jpg",
+        "releaseYear": 2026,
+        "rating": 9
+      },
+      {
+        "id": 980431,
+        "title": "Avatar Aang: O Último Mestre do Ar",
+        "posterPath": "/tiUtJXN4OZaK2PQM0q8mbbBgKS4.jpg",
+        "backdropPath": "/ezbrL1dMymKQZw7mDEWa2ZTzN7d.jpg",
+        "releaseYear": 2026,
+        "rating": 8.9
+      },
+      {
+        "id": 1007757,
+        "title": "Como Mágica",
+        "posterPath": "/2TZiL4ZYOwWeIjGfz3glpMuPqpN.jpg",
+        "backdropPath": "/zMwhWailP1WY7sb6AoE6b8ugoy.jpg",
+        "releaseYear": 2026,
+        "rating": 8.8
+      },
+      {
+        "id": 1359607,
+        "title": "Uma Dragão Carente",
+        "posterPath": "/pqVtCXwhTUyH3U6h4Su56FTTPgQ.jpg",
+        "backdropPath": "/nBKrBDxNx10SuAKPLRtBXoRku5y.jpg",
+        "releaseYear": 2025,
+        "rating": 8.8
+      },
+      {
+        "id": 1311031,
+        "title": "Demon Slayer: Kimetsu no Yaiba Castelo Infinito",
+        "posterPath": "/41XdjOXGQoH0HTDNqEfwKGvGgwm.jpg",
+        "backdropPath": "/1RgPyOhN4DRs225BGTlHJqCudII.jpg",
+        "releaseYear": 2025,
+        "rating": 8.8
+      },
+      {
+        "id": 122019,
+        "title": "Macario",
+        "posterPath": "/xX9JGtsnXQAR7e1fWkr7zBuQUHN.jpg",
+        "backdropPath": "/6SKhqqAPrJyPz9Cx1N1jaOBqV0a.jpg",
+        "releaseYear": 1960,
+        "rating": 8.7
+      },
+      {
+        "id": 1333100,
+        "title": "Attack on Titan: O ÚLTIMO ATAQUE",
+        "posterPath": "/rSeFqgr6RibIxonuTHUeaj44shq.jpg",
+        "backdropPath": "/yPJyXYfDrlD7bEjAtTAQ8nqmRIf.jpg",
+        "releaseYear": 2024,
+        "rating": 8.7
+      },
+      {
+        "id": 1338799,
+        "title": "JUJUTSU KAISEN: Hidden Inventory / Premature Death - The Movie",
+        "posterPath": "/tEYdXbQa7v7hchC2ZYkBbyKeCfL.jpg",
+        "backdropPath": "/w8j0HVX7xasNVGAva2T3W4ncoN4.jpg",
+        "releaseYear": 2025,
+        "rating": 8.7
+      },
+      {
+        "id": 687163,
+        "title": "Devoradores de Estrelas",
+        "posterPath": "/2i8uru7rlbHKaoIbC2V4FZLT7uW.jpg",
+        "backdropPath": "/2I1OFQJ0L9T0dpU6FobKFWV2PxX.jpg",
+        "releaseYear": 2026,
+        "rating": 8.6
+      },
+      {
+        "id": 1218925,
+        "title": "Chainsaw Man – O Filme: Arco da Reze",
+        "posterPath": "/tj1XhCQ2Rw2sT2o7lIdqPIYvjsx.jpg",
+        "backdropPath": "/pQBjQCtldmru3EhWVH83qKfnvPL.jpg",
+        "releaseYear": 2025,
+        "rating": 8.6
+      },
+      {
+        "id": 129,
+        "title": "A Viagem de Chihiro",
+        "posterPath": "/hhoKhsyJ3hFaxEm5pMdZRiTu2lJ.jpg",
+        "backdropPath": "/mSDsSDwaP3E7dEfUPWy4J0djt4O.jpg",
+        "releaseYear": 2001,
+        "rating": 8.5
+      },
+      {
+        "id": 122,
+        "title": "O Senhor dos Anéis: O Retorno do Rei",
+        "posterPath": "/rU4oIKv5I4C59DpcXKmT7kNwGI0.jpg",
+        "backdropPath": "/ctiw6FZK4N36LmkjSklWEbuvlq9.jpg",
+        "releaseYear": 2003,
+        "rating": 8.5
+      },
+      {
+        "id": 497,
+        "title": "À Espera de um Milagre",
+        "posterPath": "/etnQFCNnTbXAi1wWB6WCWWzetjL.jpg",
+        "backdropPath": "/amZavErrjrdgDwhsIdpWxHNenIx.jpg",
+        "releaseYear": 1999,
+        "rating": 8.5
+      },
+      {
+        "id": 157336,
+        "title": "Interestelar",
+        "posterPath": "/tR1XVa5bxgdh2bRw2u0DzrgkO2l.jpg",
+        "backdropPath": "/8sNiAPPYU14PUepFNeSNGUTiHW.jpg",
+        "releaseYear": 2014,
+        "rating": 8.5
+      },
+      {
+        "id": 120,
+        "title": "O Senhor dos Anéis: A Sociedade do Anel",
+        "posterPath": "/tlvsNCwWEIgwAM23aNzTmMIcPEZ.jpg",
+        "backdropPath": "/z51Wzj94hvAIsWfknifKTqKJRwp.jpg",
+        "releaseYear": 2001,
+        "rating": 8.5
+      },
+      {
+        "id": 121,
+        "title": "O Senhor dos Anéis: As Duas Torres",
+        "posterPath": "/mCs8vxvScCqVM3YFMQIdbrdFEhu.jpg",
+        "backdropPath": "/6G73mNyooWAEQTpckPSnFxFoNmc.jpg",
+        "releaseYear": 2002,
+        "rating": 8.4
+      },
+      {
+        "id": 969681,
+        "title": "Homem-Aranha: Um Novo Dia",
+        "posterPath": "/x0nvYzQpyJc5pdT9lMnkMuYAg0O.jpg",
+        "backdropPath": "/r08LxMJCbf1SiJIWeyH9aJmdqwC.jpg",
+        "releaseYear": 2026,
+        "rating": 8.4
+      },
+      {
+        "id": 772071,
+        "title": "Cuando sea joven",
+        "posterPath": "/9hPa1NDUZCjGBDt0nvg4hnWis7W.jpg",
+        "backdropPath": "/ejnlCzBd5pOGAYCpxC93NXSrdrz.jpg",
+        "releaseYear": 2022,
+        "rating": 8.4
+      },
+      {
+        "id": 620249,
+        "title": "A Lenda de Hei",
+        "posterPath": "/vmlg5d0oF2Ehe19Cz83oEMKhM6e.jpg",
+        "backdropPath": "/niMCrXNVxEYXHSeQU0GPos0vdED.jpg",
+        "releaseYear": 2019,
+        "rating": 8.4
+      },
+      {
+        "id": 324857,
+        "title": "Homem-Aranha: No Aranhaverso",
+        "posterPath": "/ybQSBSrINtjWsJQ6Ih8sva8HlEZ.jpg",
+        "backdropPath": "/1ntePsIqeklfmrQJqZPncCydsqY.jpg",
+        "releaseYear": 2018,
+        "rating": 8.4
+      },
+      {
+        "id": 667276,
+        "title": "Las leyendas: El origen",
+        "posterPath": "/fR49hZdFJ6ZtRS23JW79VYmZgI7.jpg",
+        "backdropPath": "/iGOzuXMymytSWdB8w2R04uyDLAU.jpg",
+        "releaseYear": 2021,
+        "rating": 8.4
+      },
+      {
+        "id": 40096,
+        "title": "O Auto da Compadecida",
+        "posterPath": "/y3IhuITELtprMhUd7bccu629rba.jpg",
+        "backdropPath": "/alQqTpmEkxSLgajfEYTsTH6nAKB.jpg",
+        "releaseYear": 2000,
+        "rating": 8.4
+      },
+      {
+        "id": 1891,
+        "title": "Guerra nas Estrelas: O Império Contra-Ataca",
+        "posterPath": "/dLGT8b4Ut10z44uYLaip4QiwKta.jpg",
+        "backdropPath": "/k9pshruhCpJAdH9RaGJO6jaWQ4X.jpg",
+        "releaseYear": 1980,
+        "rating": 8.4
+      },
+      {
+        "id": 4935,
+        "title": "O Castelo Animado",
+        "posterPath": "/1hTfaEWktMJPxCk5nZNtK7F86C9.jpg",
+        "backdropPath": "/nv5wwZou159v5OC61i4ElR7OqyY.jpg",
+        "releaseYear": 2004,
+        "rating": 8.4
+      },
+      {
+        "id": 637663,
+        "title": "DC Showcase: Morte",
+        "posterPath": "/fJLdnDKooRpY56dLD0gnskDUwU7.jpg",
+        "backdropPath": "/75qZEe83YLt06ARmRp6KS47huyD.jpg",
+        "releaseYear": 2019,
+        "rating": 8.4
+      },
+      {
+        "id": 569094,
+        "title": "Homem-Aranha: Através do Aranhaverso",
+        "posterPath": "/fBS6y0LYX4kU6pPSBYMdQy6SIHX.jpg",
+        "backdropPath": "/kVd3a9YeLGkoeR50jGEXM6EqseS.jpg",
+        "releaseYear": 2023,
+        "rating": 8.3
+      },
+      {
+        "id": 494656,
+        "title": "La leyenda del Charro Negro",
+        "posterPath": "/fDLJ5vIeRL68cIHlob11w2pBzH0.jpg",
+        "backdropPath": "/3AXR3AFTHdU38OR14jfcK8FjJ5H.jpg",
+        "releaseYear": 2018,
+        "rating": 8.3
+      },
+      {
+        "id": 105,
+        "title": "De Volta para o Futuro",
+        "posterPath": "/i996T0lI1fGtFEowiH3V6eZthL0.jpg",
+        "backdropPath": "/5bzPWQ2dFUl2aZKkp7ILJVVkRed.jpg",
+        "releaseYear": 1985,
+        "rating": 8.3
+      },
+      {
+        "id": 128,
+        "title": "Princesa Mononoke",
+        "posterPath": "/7EadOwHmyQgOnlghRiWBygNtnjl.jpg",
+        "backdropPath": "/gl0jzn4BupSbL2qMVeqrjKkF9Js.jpg",
+        "releaseYear": 1997,
+        "rating": 8.3
+      },
+      {
+        "id": 1184918,
+        "title": "Robô Selvagem",
+        "posterPath": "/gAHNIZKG8fmK7njOTpMmLKJXiag.jpg",
+        "backdropPath": "/1pmXyN3sKeYoUhu5VBZiDU4BX21.jpg",
+        "releaseYear": 2024,
+        "rating": 8.3
+      },
+      {
+        "id": 1181107,
+        "title": "O Rei dos Reis",
+        "posterPath": "/bkU5XUKhTZNWVsGAjgko9iDYCKa.jpg",
+        "backdropPath": "/mr2LvZydvor6CDZhrpJLRYMCcBc.jpg",
+        "releaseYear": 2025,
+        "rating": 8.3
+      },
+      {
+        "id": 791523,
+        "title": "O Bosque Selvagem",
+        "posterPath": "/mcuUYNWGJHPEaRumOlgSZCzMRPc.jpg",
+        "backdropPath": "/cf7cL3raEGYTGa3qT8LOas7QWgN.jpg",
+        "releaseYear": 2026,
+        "rating": 8.3
+      },
+      {
+        "id": 533514,
+        "title": "Violet Evergarden: O Filme",
+        "posterPath": "/klSuPjBIpZcogieQgETCkBYoM8S.jpg",
+        "backdropPath": "/wGwSWDG3LIQxchg2M8HV7bDqYKU.jpg",
+        "releaseYear": 2020,
+        "rating": 8.3
+      },
+      {
+        "id": 1585,
+        "title": "A Felicidade Não Se Compra",
+        "posterPath": "/u9oQTcUTcWxJwv60JkGVjIBzfuB.jpg",
+        "backdropPath": "/ch3lDc4xQ9MpsNEpnRhvR8PIxxK.jpg",
+        "releaseYear": 1946,
+        "rating": 8.3
+      },
+      {
+        "id": 1356039,
+        "title": "Contra-Ataque",
+        "posterPath": "/iQsMy1xn8NG1VfVWFpEhhAsp4pi.jpg",
+        "backdropPath": "/deUWVEgNh2IGjShyymZhaYP40ye.jpg",
+        "releaseYear": 2025,
+        "rating": 8.3
+      },
+      {
+        "id": 18491,
+        "title": "Neon Genesis Evangelion: O Fim do Evangelho",
+        "posterPath": "/42SN2dxxGPOTDrhntM1uP3RSaUb.jpg",
+        "backdropPath": "/AfyuI3glMCBDFmNPj9PY6DwbgGp.jpg",
+        "releaseYear": 1997,
+        "rating": 8.3
+      },
+      {
+        "id": 2405,
+        "title": "José",
+        "posterPath": "/5RdAYSlyAAa3xexhPsuY66Blj3i.jpg",
+        "backdropPath": "/2cn22NVt8khIUnubnB5oAUAoImF.jpg",
+        "releaseYear": 1995,
+        "rating": 8.3
+      },
+      {
+        "id": 1139087,
+        "title": "Era uma vez um Estúdio",
+        "posterPath": "/s9kAmpg4F95vJXx1BD3T7zC9oYT.jpg",
+        "backdropPath": "/8KJMOKyl9rpgb9ELEwhfBMIaTHw.jpg",
+        "releaseYear": 2023,
+        "rating": 8.2
+      },
+      {
+        "id": 299534,
+        "title": "Vingadores: Ultimato",
+        "posterPath": "/q6725aR8Zs4IwGMXzZT8aC8lh41.jpg",
+        "backdropPath": "/7RyHsO4yDXtBv1zUU3mTpHeQ0d5.jpg",
+        "releaseYear": 2019,
+        "rating": 8.2
+      }
+    ],
+    "brazilian-cinema": [
+      {
+        "id": 1437787,
+        "title": "Todo Mundo no Rio com Lady Gaga",
+        "posterPath": "/pScBxx41NYzLre9yKzZStzJL60B.jpg",
+        "backdropPath": "/tjNTigSCksjAtw4fJh6YjiTpQDE.jpg",
+        "releaseYear": 2025,
+        "rating": 8.8
+      },
+      {
+        "id": 612304,
+        "title": "Divaldo: O Mensageiro da Paz",
+        "posterPath": "/a0qUWUddEMySjvvOUpAAlXWNrZt.jpg",
+        "backdropPath": "/pgUxkk7iPJ0gv4jqxwIKU0Ji3iL.jpg",
+        "releaseYear": 2019,
+        "rating": 8.8
+      },
+      {
+        "id": 156031,
+        "title": "Doce de Mãe",
+        "posterPath": "/k1MIeEnpnFz1uFhGyIkgEw9RDO.jpg",
+        "backdropPath": "/5e5O0yAPlf0wbeSNeipmLJzCVib.jpg",
+        "releaseYear": 2012,
+        "rating": 8.7
+      },
+      {
+        "id": 735291,
+        "title": "Luccas Neto em: O Mapa do Tesouro",
+        "posterPath": "/4RDxMKvGGqNElnHpjPenlHEJUg.jpg",
+        "backdropPath": "/mVRe2wyb0KAkvaxdIjq40eXs5Up.jpg",
+        "releaseYear": 2020,
+        "rating": 8.7
+      },
+      {
+        "id": 765613,
+        "title": "Emicida: AmarElo - É Tudo Pra Ontem",
+        "posterPath": "/Ac23UNPF7aNpxCRGdx9Aqfg4jsU.jpg",
+        "backdropPath": "/y9Xa7GOcQZ00sOozjRgD6pMN2pq.jpg",
+        "releaseYear": 2020,
+        "rating": 8.6
+      },
+      {
+        "id": 76183,
+        "title": "Nós Que Aqui Estamos por Vós Esperamos",
+        "posterPath": "/iXiaIrEpbUhSg1RGxlRJLJPZgCf.jpg",
+        "backdropPath": "/i4SBEubblFwXGZbJLODjmC8LWvR.jpg",
+        "releaseYear": 1999,
+        "rating": 8.6
+      },
+      {
+        "id": 779773,
+        "title": "Luccas Neto em: Acampamento de Férias 3",
+        "posterPath": "/nTmYMM7divfQx6CrGUEnU0EbLEZ.jpg",
+        "backdropPath": "/7rmheqf7YLp78b2fTbn9fvEinsj.jpg",
+        "releaseYear": 2021,
+        "rating": 8.5
+      },
+      {
+        "id": 1056212,
+        "title": "Irmão do Jorel Especial de Natal: Irmão do Noel",
+        "posterPath": "/mxW52O017kOnxRob4Df8sSMYt8S.jpg",
+        "backdropPath": "/eo9vuC75CyDxsAcRLPDk8a2MeMB.jpg",
+        "releaseYear": 2022,
+        "rating": 8.5
+      },
+      {
+        "id": 392709,
+        "title": "System of a Down - Rock in Rio",
+        "posterPath": "/hOnWAl0IYjr6MogwdfhF2R7cK3B.jpg",
+        "backdropPath": "/bbNe4BPpcdaj2ca7lih1LkVohEE.jpg",
+        "releaseYear": 2015,
+        "rating": 8.4
+      },
+      {
+        "id": 598,
+        "title": "Cidade de Deus",
+        "posterPath": "/gfnXixcGC060QcG6JPxN6AMdVsq.jpg",
+        "backdropPath": "/uvitbjFU4JqvMwIkMWHp69bmUzG.jpg",
+        "releaseYear": 2002,
+        "rating": 8.4
+      },
+      {
+        "id": 40096,
+        "title": "O Auto da Compadecida",
+        "posterPath": "/y3IhuITELtprMhUd7bccu629rba.jpg",
+        "backdropPath": "/alQqTpmEkxSLgajfEYTsTH6nAKB.jpg",
+        "releaseYear": 2000,
+        "rating": 8.4
+      },
+      {
+        "id": 86321,
+        "title": "Jogo de Cena",
+        "posterPath": "/abdJT8J5wRLwx7MBYj3OudLdU0Q.jpg",
+        "backdropPath": "/d19maTtZRMpjyfcK58oMhePIFrE.jpg",
+        "releaseYear": 2007,
+        "rating": 8.4
+      },
+      {
+        "id": 86320,
+        "title": "Cabra Marcado Para Morrer",
+        "posterPath": "/fdll4h8DHM4W1AXDh44WlfvY1rC.jpg",
+        "backdropPath": "/f8zh7tSRsp4h3tGaD6ZRRWANXSX.jpg",
+        "releaseYear": 1984,
+        "rating": 8.4
+      },
+      {
+        "id": 1393615,
+        "title": "Feito Pipa",
+        "posterPath": "/r57aBaVsIzaMqUYlX6UwvX5duh2.jpg",
+        "backdropPath": "/q3U4EThxyLPSN3YV6IBEXNVcKTD.jpg",
+        "releaseYear": 2026,
+        "rating": 8.3
+      },
+      {
+        "id": 1033303,
+        "title": "Racionais: Das Ruas de São Paulo Pro Mundo",
+        "posterPath": "/mRsRonH875t4CU7wFpDCqCPQ9Qz.jpg",
+        "backdropPath": "/nTzvTiyS1rPOMLSwwMUTMefzp0u.jpg",
+        "releaseYear": 2022,
+        "rating": 8.3
+      },
+      {
+        "id": 56083,
+        "title": "Cia. de Comédia Os Melhores do Mundo - Hermanoteu na Terra de Godah",
+        "posterPath": "/63y5BfDt4vpnTdzDM1yIGDWmdCe.jpg",
+        "backdropPath": "/cBC0S7hWKlcdJbNlvHQ76kzN5Rn.jpg",
+        "releaseYear": 2009,
+        "rating": 8.3
+      },
+      {
+        "id": 458803,
+        "title": "Sepultura Endurance",
+        "posterPath": "/sxvVQ3UTSu92WzxJ3pWZs6Fn5wB.jpg",
+        "backdropPath": "/t0DkZ3OEpHkzVzEUWhAU81f15Ol.jpg",
+        "releaseYear": 2017,
+        "rating": 8.3
+      },
+      {
+        "id": 146904,
+        "title": "Rio, Zona Norte",
+        "posterPath": "/uAcU7ZNutXWSdJiFIsrLFgRNlvu.jpg",
+        "backdropPath": "/9d05S1MGjfwF42lOa4OIud9WRFz.jpg",
+        "releaseYear": 1957,
+        "rating": 8.2
+      },
+      {
+        "id": 495026,
+        "title": "Whindersson Nunes: Proparoxítona",
+        "posterPath": "/wNKsnmnf9K5M2xhwCjtIs54c4Jo.jpg",
+        "backdropPath": null,
+        "releaseYear": 2017,
+        "rating": 8.2
+      },
+      {
+        "id": 203158,
+        "title": "Eles Não Usam Black-Tie",
+        "posterPath": "/r0jXCh59NOJaFKtf9tqglIm3n7N.jpg",
+        "backdropPath": "/7qoRAL3ceJ5LH0pZ0KxkqkC0JMW.jpg",
+        "releaseYear": 1981,
+        "rating": 8.2
+      },
+      {
+        "id": 45318,
+        "title": "Ilha das Flores",
+        "posterPath": "/sGLv72iYI46tNldBSjYp4GIz1sw.jpg",
+        "backdropPath": "/41dlwQGNLTTTmEajckj3l2wdqxS.jpg",
+        "releaseYear": 1989,
+        "rating": 8.2
+      },
+      {
+        "id": 662745,
+        "title": "Turma da Mônica: Lições",
+        "posterPath": "/gzaLnQ2CctXaHqatSlRbSVp8Bh4.jpg",
+        "backdropPath": "/sPgQg5DK8GL6uCcUw9s8PuE2Y80.jpg",
+        "releaseYear": 2021,
+        "rating": 8.2
+      },
+      {
+        "id": 672979,
+        "title": "Luccas Neto em: Acampamento de Férias 2",
+        "posterPath": "/vYgZa09ICwAB2TkonMfXRT4Dj8E.jpg",
+        "backdropPath": "/xYHaG6va9gARofmXDBeyy0zcdIp.jpg",
+        "releaseYear": 2020,
+        "rating": 8.2
+      },
+      {
+        "id": 466870,
+        "title": "João, o Maestro",
+        "posterPath": "/AoDIYvfFqZWI4MWP3M3VzOvnXyY.jpg",
+        "backdropPath": "/7saX7EJjsQbgj9ZTtMRcd9Lt0c.jpg",
+        "releaseYear": 2017,
+        "rating": 8.2
+      },
+      {
+        "id": 574674,
+        "title": "Estou Me Guardando para Quando o Carnaval Chegar",
+        "posterPath": "/pePGCu7krrUcg4EDgV6Wi9hiSYP.jpg",
+        "backdropPath": "/auWHYen6cZMdPHIqaWzARn38jvi.jpg",
+        "releaseYear": 2019,
+        "rating": 8.2
+      },
+      {
+        "id": 620683,
+        "title": "Minha Mãe é uma Peça 3: O Filme",
+        "posterPath": "/zw77BFPGJ73Lig8GwRzYj1XHq53.jpg",
+        "backdropPath": "/19vTfircuojU00I6xtRdy3DrF1e.jpg",
+        "releaseYear": 2019,
+        "rating": 8.2
+      },
+      {
+        "id": 59990,
+        "title": "O Pagador de Promessas",
+        "posterPath": "/wqxzal8qzNi97iaSSSBQVAsNsyl.jpg",
+        "backdropPath": "/k13mFZr51lcOxvLrHHCk9Llevcf.jpg",
+        "releaseYear": 1962,
+        "rating": 8.1
+      },
+      {
+        "id": 666,
+        "title": "Central do Brasil",
+        "posterPath": "/qfyWFhUhqeNRU9HmCaBDAxVKRZ9.jpg",
+        "backdropPath": "/lrLIy9OFRQg4VkhrCyolfNXJEUH.jpg",
+        "releaseYear": 1998,
+        "rating": 8.1
+      },
+      {
+        "id": 265297,
+        "title": "O Sal da Terra",
+        "posterPath": "/co47qUCNSa3LIPWwNcqq0PGhnJJ.jpg",
+        "backdropPath": "/lqtzWKCpejXdKb22cav5bB6MqSR.jpg",
+        "releaseYear": 2014,
+        "rating": 8.1
+      },
+      {
+        "id": 1256408,
+        "title": "Manas",
+        "posterPath": "/sGLx3nUukO3ysgyuvuO8XrplTjV.jpg",
+        "backdropPath": "/tyMzyCXUR91T5eKsJoEjNwFCNky.jpg",
+        "releaseYear": 2025,
+        "rating": 8.1
+      },
+      {
+        "id": 363103,
+        "title": "Nise: O Coração da Loucura",
+        "posterPath": "/eDEu2l4xvmhVuLerpHzzz2i1lgm.jpg",
+        "backdropPath": "/jk0j3DjkCpdjWXZ8fBIdPeKr1Ui.jpg",
+        "releaseYear": 2016,
+        "rating": 8.1
+      },
+      {
+        "id": 60142,
+        "title": "Edifício Master",
+        "posterPath": "/n3Nf5XD3PjoQoX0z41bNBwOC8Kx.jpg",
+        "backdropPath": "/4VVw78ytllyGkc8C7yjNATGq56i.jpg",
+        "releaseYear": 2002,
+        "rating": 8.1
+      },
+      {
+        "id": 7347,
+        "title": "Tropa de Elite",
+        "posterPath": "/wFMkqerSlifIae2cja6K1fdvz2G.jpg",
+        "backdropPath": "/huUgrGkCetYSkDl5fMvZCXCbFKl.jpg",
+        "releaseYear": 2007,
+        "rating": 8.1
+      },
+      {
+        "id": 1159596,
+        "title": "Oficina do Diabo",
+        "posterPath": "/1FLLIBXhSrqtGlmgmKylBeEIOaJ.jpg",
+        "backdropPath": "/ezd6Z3Hnuauden7jcvhd1L9GPB6.jpg",
+        "releaseYear": 2025,
+        "rating": 8
+      },
+      {
+        "id": 844532,
+        "title": "Doutor Gama",
+        "posterPath": "/sGAKqyhxuc3oJGCWzQtTnmHDDUi.jpg",
+        "backdropPath": "/chkaVct7GVanzOIKjpfqn669KuF.jpg",
+        "releaseYear": 2021,
+        "rating": 8
+      },
+      {
+        "id": 74360,
+        "title": "São Paulo, Sociedade Anônima",
+        "posterPath": "/9iSg7G6prnf3Y9nd3FIqO5IvMHa.jpg",
+        "backdropPath": "/7LLXBR8WUUDDi0lO75M4XXZQU5S.jpg",
+        "releaseYear": 1965,
+        "rating": 8
+      },
+      {
+        "id": 417548,
+        "title": "Holocausto Brasileiro",
+        "posterPath": "/rWqocW2kTdJf8WrGWQjH0L0RRrw.jpg",
+        "backdropPath": "/dmg5FvoJJlmxDTzp0xmho3gEGDO.jpg",
+        "releaseYear": 2016,
+        "rating": 8
+      },
+      {
+        "id": 434370,
+        "title": "Arábia",
+        "posterPath": "/saSMjlf8kZGb8CYNIe9j4TIpBRI.jpg",
+        "backdropPath": "/kFnKga6otnaXVo2kWvNAii05hWy.jpg",
+        "releaseYear": 2018,
+        "rating": 8
+      },
+      {
+        "id": 310569,
+        "title": "Que Horas Ela Volta?",
+        "posterPath": "/pLtU6oXgLmw3MweUMIALDlJYYDk.jpg",
+        "backdropPath": "/9h5BsxRmxLAvASADo2VcTlTUdb0.jpg",
+        "releaseYear": 2015,
+        "rating": 8
+      },
+      {
+        "id": 429210,
+        "title": "Bingo: O Rei das Manhãs",
+        "posterPath": "/fqIF4ERm1tmBRHZQs32DdIAM9OS.jpg",
+        "backdropPath": "/96el06riGUnHRJGXxhP9StZzhFt.jpg",
+        "releaseYear": 2017,
+        "rating": 8
+      }
+    ]
+  }
+}

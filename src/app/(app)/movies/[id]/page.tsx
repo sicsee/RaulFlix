@@ -8,7 +8,9 @@ import { formatRating, formatRuntime, formatDate } from "@/lib/utils";
 import { tmdbBackdropUrl, tmdbPosterUrl } from "@/lib/tmdb-image";
 import { MovieDetailActions } from "@/components/movie-detail-actions";
 import { ProfileAvatar } from "@/components/profile-avatar";
+import { MovieStoryShare } from "@/components/movie-story-share";
 import { getCurrentSession } from "@/lib/auth";
+import { getProfileAssetFlags, isProxyableAvatarUrl } from "@/server/profiles";
 
 export const revalidate = 30;
 
@@ -26,7 +28,7 @@ export default async function MovieDetailPage({
   const { id } = await params;
   const movie = await getMovieById(id);
   if (!movie) notFound();
-  const [{ locale, dict: t }, session] = await Promise.all([getI18n(), getCurrentSession()]);
+  const [{ locale, dict: t }, session, profileImageFlags] = await Promise.all([getI18n(), getCurrentSession(), getProfileAssetFlags()]);
   const isPt = locale === "pt";
   const d = t.movie_detail;
 
@@ -40,7 +42,9 @@ export default async function MovieDetailPage({
     profileName: entry.profile.displayName,
     profileSlug: entry.profile.slug,
     profileAvatarColor: entry.profile.themeColor,
-    profileAvatarUrl: `/api/profiles/${entry.profile.slug}/image?asset=avatar`,
+    profileAvatarUrl: profileImageFlags.get(entry.profile.slug)?.hasAvatar || isProxyableAvatarUrl(entry.profile.avatarUrl)
+      ? `/api/profiles/${entry.profile.slug}/image?asset=avatar&v=${entry.profile.updatedAt.getTime()}`
+      : entry.profile.avatarUrl,
     rating: entry.rating == null ? null : Number(entry.rating),
     status: entry.status,
     reviewShort: entry.reviewShort,
@@ -253,6 +257,20 @@ export default async function MovieDetailPage({
                           {isPt ? "Sem comentário por enquanto." : "No comment yet."}
                         </p>
                       )}
+                      {entry.status === "WATCHED" && typeof entry.rating === "number" && (session?.role === "admin" || session?.profile === entry.profileSlug) ? (
+                        <div className="mt-4 border-t border-white/[0.06] pt-3">
+                          <MovieStoryShare
+                            movieTitle={movie.title}
+                            releaseYear={movie.releaseYear ?? null}
+                            posterPath={movie.posterPath}
+                            backdropPath={movie.backdropPath}
+                            rating={entry.rating}
+                            profileName={entry.profileName}
+                            profileColor={accent}
+                            profileAvatarUrl={entry.profileAvatarUrl}
+                          />
+                        </div>
+                      ) : null}
                     </article>
                   );
                 })}
@@ -310,12 +328,12 @@ export default async function MovieDetailPage({
 
             <MovieDetailActions
               movieId={movie.id}
-              movieTitle={movie.title}
               entries={entries.map((entry) => ({
                 profileId: entry.profileId,
                 profileSlug: (entry.profileSlug as "nicolas" | "ester" | null | undefined) ?? null,
                 profileName: entry.profileName,
-                profileAvatarColor: entry.profileAvatarColor ?? null,
+                avatarColor: entry.profileAvatarColor ?? null,
+                profileAvatarUrl: entry.profileAvatarUrl,
                 rating: typeof entry.rating === "number" ? entry.rating : null,
                 status: entry.status,
                 reviewShort: entry.reviewShort ?? null,

@@ -53,6 +53,16 @@ export async function getProfileImage(slug: string) {
   return rows[0]?.image ?? null;
 }
 
+export function isProxyableAvatarUrl(value: string | null | undefined) {
+  if (!value) return false;
+  try {
+    const url = new URL(value);
+    return url.protocol === "https:" && url.hostname === "i.pinimg.com" && !url.username && !url.password && !url.port && /\.(jpe?g|png|webp|avif)$/i.test(url.pathname);
+  } catch {
+    return false;
+  }
+}
+
 export async function updateProfile(
   slug: string,
   data: {

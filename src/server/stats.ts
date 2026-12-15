@@ -4,6 +4,95 @@ import { prisma } from "@/lib/db";
 import { ensureDefaultProfiles } from "@/lib/auth";
 import { PROFILE_COLORS } from "@/lib/constants";
 
+export type FinalCutMovie = {
+  id: string;
+  title: string;
+  posterPath: string | null;
+  backdropPath: string | null;
+  releaseYear: number | null;
+  runtime: number | null;
+  rating: number | null;
+  watchedAt: Date;
+  genres: string[];
+};
+
+export type MonthlyFinalCut = {
+  slug: "nicolas" | "ester";
+  profileName: string;
+  movies: FinalCutMovie[];
+  watchedCount: number;
+  totalMinutes: number;
+  averageRating: number | null;
+  daysWatched: number;
+  favoriteGenres: { name: string; count: number }[];
+  topMovies: FinalCutMovie[];
+  latestMovies: FinalCutMovie[];
+};
+
+export async function getMonthlyFinalCut(
+  slug: "nicolas" | "ester",
+  month: Date,
+): Promise<MonthlyFinalCut | null> {
+  const profiles = await ensureDefaultProfiles();
+  const profile = profiles.find((candidate) => candidate.slug === slug);
+  if (!profile) return null;
+
+  const start = new Date(Date.UTC(month.getUTCFullYear(), month.getUTCMonth(), 1));
+  const end = new Date(Date.UTC(month.getUTCFullYear(), month.getUTCMonth() + 1, 1));
+  const entries = await prisma.movieEntry.findMany({
+    where: {
+      profileId: profile.id,
+      status: "WATCHED",
+      OR: [
+        { watchedDate: { gte: start, lt: end } },
+        { watchedDate: null, createdAt: { gte: start, lt: end } },
+      ],
+    },
+    include: { movie: { include: { genres: { include: { genre: true } } } } },
+  });
+
+  const movies: FinalCutMovie[] = entries.map((entry) => ({
+    id: entry.movie.id,
+    title: entry.movie.title,
+    posterPath: entry.movie.posterPath,
+    backdropPath: entry.movie.backdropPath,
+    releaseYear: entry.movie.releaseYear,
+    runtime: entry.movie.runtime,
+    rating: entry.rating == null ? null : Number(entry.rating),
+    watchedAt: entry.watchedDate ?? entry.createdAt,
+    genres: entry.movie.genres.map((item) => item.genre.name),
+  })).sort((a, b) => b.watchedAt.getTime() - a.watchedAt.getTime());
+
+  const ratedMovies = movies.filter((movie): movie is FinalCutMovie & { rating: number } => movie.rating != null);
+  const averageRating = ratedMovies.length
+    ? ratedMovies.reduce((sum, movie) => sum + movie.rating, 0) / ratedMovies.length
+    : null;
+  const genreCounts = new Map<string, number>();
+  for (const movie of movies) {
+    for (const genre of movie.genres) genreCounts.set(genre, (genreCounts.get(genre) ?? 0) + 1);
+  }
+  const favoriteGenres = [...genreCounts.entries()]
+    .map(([name, count]) => ({ name, count }))
+    .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name))
+    .slice(0, 4);
+  const topMovies = [...ratedMovies]
+    .sort((a, b) => (b.rating ?? 0) - (a.rating ?? 0) || b.watchedAt.getTime() - a.watchedAt.getTime())
+    .slice(0, 3);
+
+  return {
+    slug,
+    profileName: profile.displayName,
+    movies,
+    watchedCount: movies.length,
+    totalMinutes: movies.reduce((sum, movie) => sum + (movie.runtime ?? 0), 0),
+    averageRating,
+    daysWatched: new Set(movies.map((movie) => movie.watchedAt.toISOString().slice(0, 10))).size,
+    favoriteGenres,
+    topMovies,
+    latestMovies: movies.slice(0, 5),
+  };
+}
+
 export type ProfileStats = {
   profileId: string;
   slug: "nicolas" | "ester";

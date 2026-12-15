@@ -44,7 +44,6 @@ export type MovieDetailEntryInput = {
 
 type Props = {
   movieId: string;
-  movieTitle?: string;
   /** Preferred prop name (matches page.tsx). */
   entries?: MovieDetailEntryInput[];
   /** Legacy prop name (backward compat). */

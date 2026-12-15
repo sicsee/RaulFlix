@@ -30,6 +30,7 @@ model Profile {
   entries    MovieEntry[]
   watchlist  WatchlistItem[]
   top10      Top10Item[]
+  savedCuratedLists SavedCuratedList[]
 
   @@map("profiles")
 }
@@ -122,6 +123,19 @@ model WatchlistItem {
   @@unique([movieId, profileId])
   @@index([profileId, priority])
   @@map("watchlist_items")
+}
+
+model SavedCuratedList {
+  id        String   @id @default(cuid())
+  profileId String
+  listKey   String
+  createdAt DateTime @default(now())
+
+  profile Profile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+
+  @@unique([profileId, listKey])
+  @@index([profileId])
+  @@map("saved_curated_lists")
 }
 
 model Tag {
