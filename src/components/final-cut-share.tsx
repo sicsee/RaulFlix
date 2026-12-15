@@ -195,22 +195,22 @@ export function FinalCutShare(props: Props) {
         <Share2 className="h-4 w-4" /> Compartilhar no story
       </button>
       {open ? (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/80 p-3 backdrop-blur-sm sm:p-6" role="dialog" aria-modal="true" aria-label="Compartilhar Meu mês em filmes">
-          <div className="flex max-h-[96dvh] w-full max-w-6xl flex-col overflow-hidden rounded-3xl border border-white/10 bg-[#111315] shadow-2xl md:flex-row">
-            <div className="flex min-h-0 flex-1 items-center justify-center overflow-auto bg-[#08090a] p-3 sm:p-6">
-              <div className="relative aspect-[9/16] w-full max-w-[310px] overflow-hidden rounded-2xl border border-white/10 bg-[#171411] shadow-2xl">
+        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/85 p-2 backdrop-blur-sm sm:p-6" role="dialog" aria-modal="true" aria-label="Compartilhar Meu mês em filmes">
+          <div className="flex max-h-[94dvh] w-full max-w-6xl flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#111315] shadow-2xl sm:rounded-3xl md:flex-row">
+            <div className="flex h-[50dvh] min-h-0 shrink-0 items-center justify-center overflow-hidden bg-[#08090a] p-2 sm:h-auto sm:min-h-0 sm:flex-1 sm:p-6">
+              <div className="relative h-full max-w-full aspect-[9/16] overflow-hidden rounded-xl border border-white/10 bg-[#171411] shadow-2xl sm:h-auto sm:w-full sm:max-w-[310px] sm:rounded-2xl">
                 {props.backgroundImage ? <img src={props.backgroundImage} alt="" className="absolute inset-0 h-full w-full object-cover opacity-[.22]" /> : null}
                 <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_78%_18%,rgba(201,169,110,.16),transparent_38%),linear-gradient(145deg,rgba(25,24,22,.78),rgba(17,19,22,.72)_58%,rgba(9,11,13,.68))]" />
                 <div className="absolute inset-x-4 top-[9%] text-center final-cut-story-copy">
                   <p className="text-[9px] font-semibold tracking-[.2em] text-[#E8C97A]">RAULFLIX / MEU MÊS EM FILMES</p>
                   <p className="mt-2 text-xs font-medium uppercase tracking-[.16em] text-white/80 final-cut-story-month">{props.monthLabel}</p>
                   <p className="mt-1 text-[10px] text-white/60 final-cut-story-profile">{props.profileName}</p>
-                  <p className="mt-6 inline-block px-2 py-1 text-6xl font-bold leading-[1.12] text-white final-cut-story-count">{props.watchedCount}</p>
-                  <p className="mt-2 text-[9px] tracking-[.16em] text-white/65 final-cut-story-count-label">FILMES ASSISTIDOS</p>
-                  <div className="mt-5 grid grid-cols-3 gap-2 text-center final-cut-story-stats">
-                    <div className="min-w-0 rounded-lg border border-white/10 bg-[#101214]/75 px-1 py-2.5"><p className="text-sm font-semibold text-[#E8C97A]">{formatMinutes(props.totalMinutes)}</p><p className="mt-1 text-[7px] tracking-wider text-white/55">TEMPO</p></div>
-                    <div className="min-w-0 rounded-lg border border-white/10 bg-[#101214]/75 px-1 py-2.5"><p className="text-sm font-semibold text-[#E8C97A]">{props.averageRating?.toLocaleString("pt-BR", { maximumFractionDigits: 1 }) ?? "—"}</p><p className="mt-1 text-[7px] tracking-wider text-white/55">MÉDIA</p></div>
-                    <div className="min-w-0 rounded-lg border border-white/10 bg-[#101214]/75 px-1 py-2.5"><p className="truncate text-xs font-semibold text-[#E8C97A]">{props.favoriteGenre ?? "—"}</p><p className="mt-1 text-[7px] tracking-wider text-white/55">GÊNERO</p></div>
+                  <p className="mt-3 inline-block px-2 py-1 text-5xl font-bold leading-[1.12] text-white final-cut-story-count sm:mt-6 sm:text-6xl">{props.watchedCount}</p>
+                  <p className="mt-1 text-[8px] tracking-[.16em] text-white/65 final-cut-story-count-label sm:mt-2 sm:text-[9px]">FILMES ASSISTIDOS</p>
+                  <div className="mt-3 grid grid-cols-3 gap-1.5 text-center final-cut-story-stats sm:mt-5 sm:gap-2">
+                    <div className="min-w-0 rounded-lg border border-white/10 bg-[#101214]/75 px-1 py-1.5 sm:py-2.5"><p className="text-xs font-semibold text-[#E8C97A] sm:text-sm">{formatMinutes(props.totalMinutes)}</p><p className="mt-1 text-[6px] tracking-wider text-white/55 sm:text-[7px]">TEMPO</p></div>
+                    <div className="min-w-0 rounded-lg border border-white/10 bg-[#101214]/75 px-1 py-1.5 sm:py-2.5"><p className="text-xs font-semibold text-[#E8C97A] sm:text-sm">{props.averageRating?.toLocaleString("pt-BR", { maximumFractionDigits: 1 }) ?? "—"}</p><p className="mt-1 text-[6px] tracking-wider text-white/55 sm:text-[7px]">MÉDIA</p></div>
+                    <div className="min-w-0 rounded-lg border border-white/10 bg-[#101214]/75 px-1 py-1.5 sm:py-2.5"><p className="truncate text-[10px] font-semibold text-[#E8C97A] sm:text-xs">{props.favoriteGenre ?? "—"}</p><p className="mt-1 text-[6px] tracking-wider text-white/55 sm:text-[7px]">GÊNERO</p></div>
                   </div>
                 </div>
                 <div className="absolute inset-x-4 bottom-[8%] flex justify-center gap-2.5 final-cut-story-movies">
@@ -220,17 +220,17 @@ export function FinalCutShare(props: Props) {
                 <p className="absolute inset-x-0 bottom-[2%] text-center text-[8px] font-semibold tracking-[.2em] text-white/40 final-cut-story-footer">UM MÊS EM FILMES</p>
               </div>
             </div>
-              <div className="flex w-full shrink-0 flex-col justify-between border-t border-white/10 p-5 sm:p-7 md:w-80 md:border-l md:border-t-0">
+              <div className="flex max-h-[37dvh] w-full shrink-0 flex-col gap-3 overflow-y-auto border-t border-white/10 p-3 sm:max-h-none sm:gap-5 sm:p-7 md:w-80 md:border-l md:border-t-0">
               <div className="flex items-start justify-between">
                 <div><p className="text-xs uppercase tracking-[.18em] text-white/45">Retrospectiva mensal</p><h2 className="mt-2 text-xl font-semibold text-white">Prévia para Story</h2></div>
                 <button type="button" onClick={() => setOpen(false)} className="rounded-lg p-2 text-white/60 hover:bg-white/10 hover:text-white" aria-label="Fechar"><X className="h-5 w-5" /></button>
               </div>
-              <div className="my-6 space-y-3 text-sm leading-relaxed text-white/55">
+              <div className="hidden space-y-3 text-sm leading-relaxed text-white/55 sm:block sm:py-2">
                 <p>O fundo usa a imagem de um filme favorito, ou do filme mais bem avaliado, com opacidade baixa.</p>
                 <p>As notas aparecem nos destaques; os títulos ficam fora da imagem para manter o story limpo.</p>
               </div>
               <div className="space-y-2">
-                <button type="button" onClick={() => void downloadStory()} className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[var(--accent)] px-4 text-sm font-semibold text-[#17130c] transition hover:brightness-110"><Download className="h-4 w-4" /> Baixar imagem PNG</button>
+                <button type="button" onClick={() => void downloadStory()} className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-[var(--accent)] px-4 text-sm font-semibold text-[#17130c] transition hover:brightness-110 sm:min-h-12"><Download className="h-4 w-4" /> Baixar imagem PNG</button>
                 <p className="pt-1 text-center text-[11px] text-white/40">Imagem vertical em alta resolução, pronta para publicar no story.</p>
               </div>
             </div>

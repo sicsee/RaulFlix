@@ -62,38 +62,36 @@ export default async function FinalCutPage({
 
   return (
     <div className="space-y-8 pb-10 sm:space-y-10">
-      <section className="relative isolate min-h-[360px] overflow-hidden rounded-3xl border border-white/[0.08] bg-[radial-gradient(ellipse_at_78%_22%,rgba(201,169,110,.16),transparent_34%),linear-gradient(135deg,#171716,#101215_62%,#0b0c0e)] sm:min-h-[440px]">
+      <section className="relative isolate min-h-[400px] overflow-hidden rounded-2xl border border-white/[0.08] bg-[radial-gradient(ellipse_at_78%_22%,rgba(201,169,110,.16),transparent_34%),linear-gradient(135deg,#171716,#101215_62%,#0b0c0e)] p-4 sm:min-h-[440px] sm:rounded-3xl sm:p-0">
         {backgroundImagePath ? <img src={`/api/tmdb/image?path=${encodeURIComponent(backgroundImagePath)}&size=w1280`} alt="" className="absolute inset-0 h-full w-full object-cover opacity-[.22]" /> : null}
         <div className="absolute inset-0 bg-[linear-gradient(105deg,rgba(10,11,13,.78),rgba(10,11,13,.72)_65%,rgba(10,11,13,.68))]" />
         <div className="absolute inset-y-0 right-0 w-[38%] bg-[radial-gradient(ellipse_at_70%_52%,rgba(232,201,122,.13),transparent_62%)]" />
-        <div className="relative z-10 flex min-h-[360px] flex-col justify-between gap-10 p-5 sm:min-h-[440px] sm:p-9 lg:p-12">
-          <div className="flex flex-wrap items-center justify-between gap-4">
-            <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[.2em] text-[#E8C97A]"><Clapperboard className="h-4 w-4" /> RaulFlix · {isPt ? "Retrospectiva" : "Monthly recap"}</p>
+        <div className="relative z-10 flex min-h-[368px] flex-col justify-between gap-8 sm:min-h-[440px] sm:gap-10 sm:p-9 lg:p-12">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <p className="inline-flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[.16em] text-[#E8C97A] sm:text-xs sm:tracking-[.2em]"><Clapperboard className="h-4 w-4" /> RaulFlix · {isPt ? "Retrospectiva" : "Monthly recap"}</p>
             {isAdmin ? <div className="flex rounded-xl border border-white/10 bg-black/20 p-1 text-xs">
               {(["nicolas", "ester"] as const).map((profile) => <Link key={profile} href={`/final-cut?profile=${profile}&period=${monthPeriod}`} className={`rounded-lg px-3 py-2 capitalize ${slug === profile ? "bg-white/10 text-white" : "text-white/50 hover:text-white"}`}>{profile}</Link>)}
             </div> : null}
           </div>
           <div className="max-w-3xl">
-            <p className="flex items-center gap-2 text-sm text-white/55"><CalendarDays className="h-4 w-4" />{isPt ? "Sua retrospectiva de" : "Your recap for"} {monthLabel}</p>
-            <h1 className="font-display mt-3 max-w-2xl text-5xl font-semibold leading-[.98] tracking-[-.04em] text-[#F5F1EB] sm:text-7xl">{isPt ? "Meu mês em filmes" : "My month in films"}<span className="text-[#E8B84E]">.</span></h1>
-            <p className="mt-4 text-base text-white/65 sm:text-lg">{data.profileName}{isPt ? " em filmes, no último mês." : " in movies, last month."}</p>
-            <div className="mt-7 flex flex-wrap items-end gap-x-8 gap-y-5">
-              <div><p className="font-display text-6xl font-semibold leading-none text-white sm:text-7xl">{data.watchedCount}</p><p className="mt-2 text-xs uppercase tracking-[.15em] text-white/50">{isPt ? "filmes assistidos" : "films watched"}</p></div>
-              <div className="h-12 w-px bg-white/15" />
-              <div><p className="font-display text-3xl font-semibold text-[#E8C97A]">{average}</p><p className="mt-2 text-xs uppercase tracking-[.15em] text-white/50">{isPt ? "nota média /10" : "average rating /10"}</p></div>
-              <div className="h-12 w-px bg-white/15" />
-              <div><p className="font-display text-3xl font-semibold text-white">{formatMinutes(data.totalMinutes, locale)}</p><p className="mt-2 text-xs uppercase tracking-[.15em] text-white/50">{isPt ? "tempo de tela" : "screen time"}</p></div>
+            <p className="flex items-center gap-2 text-xs text-white/55 sm:text-sm"><CalendarDays className="h-4 w-4 shrink-0" />{isPt ? "Sua retrospectiva de" : "Your recap for"} {monthLabel}</p>
+            <h1 className="font-display mt-3 max-w-2xl text-[2.6rem] font-semibold leading-[.98] tracking-[-.045em] text-[#F5F1EB] sm:text-7xl">{isPt ? "Meu mês em filmes" : "My month in films"}<span className="text-[#E8B84E]">.</span></h1>
+            <p className="mt-3 text-sm text-white/65 sm:mt-4 sm:text-lg">{data.profileName}{isPt ? " em filmes, no último mês." : " in movies, last month."}</p>
+            <div className="mt-6 grid grid-cols-3 gap-3 sm:mt-7 sm:flex sm:flex-wrap sm:items-end sm:gap-x-8 sm:gap-y-5">
+              <div className="min-w-0"><p className="font-display text-4xl font-semibold leading-none text-white sm:text-7xl">{data.watchedCount}</p><p className="mt-2 text-[9px] uppercase leading-tight tracking-[.1em] text-white/50 sm:text-xs sm:tracking-[.15em]">{isPt ? "filmes assistidos" : "films watched"}</p></div>
+              <div className="min-w-0"><p className="font-display truncate text-2xl font-semibold text-[#E8C97A] sm:text-3xl">{average}</p><p className="mt-2 text-[9px] uppercase leading-tight tracking-[.1em] text-white/50 sm:text-xs sm:tracking-[.15em]">{isPt ? "nota média /10" : "average rating /10"}</p></div>
+              <div className="min-w-0"><p className="font-display truncate text-2xl font-semibold text-white sm:text-3xl">{formatMinutes(data.totalMinutes, locale)}</p><p className="mt-2 text-[9px] uppercase leading-tight tracking-[.1em] text-white/50 sm:text-xs sm:tracking-[.15em]">{isPt ? "tempo de tela" : "screen time"}</p></div>
             </div>
           </div>
         </div>
       </section>
 
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
         <div>
           <p className="text-xs font-semibold uppercase tracking-[.2em] text-white/40">{isPt ? "Seu mês, em poucas cenas" : "Your month in a few scenes"}</p>
           <h2 className="font-display mt-2 text-2xl font-semibold text-white">{monthLabel}</h2>
         </div>
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
           <FinalCutPeriodSelect
             period={monthPeriod}
             profile={isAdmin ? slug : undefined}
