@@ -18,7 +18,7 @@ export default async function DashboardPage() {
   const [{ locale, dict: d }, stats, recentResult, watchlistResult, topRatedResult, profiles] = await Promise.all([
     getI18n(),
     getDashboardStats(),
-    listMovies({ status: "WATCHED", sort: "recent", limit: 10 }),
+    listMovies({ status: "WATCHED", sort: "recent", limit: 5 }),
     listMovies({ status: "WATCHLIST", sort: "recent", limit: 10 }),
     listMovies({ watchedByBoth: true, status: "WATCHED", sort: "rating_desc", limit: 10 }),
     getDashboardProfiles(),
@@ -26,7 +26,7 @@ export default async function DashboardPage() {
   const isPt = locale === "pt";
 
   const featured = recentResult.items[0] ?? topRatedResult.items[0] ?? null;
-  const recent = recentResult.items.slice(0, 8);
+  const recent = recentResult.items.slice(0, 5);
   const watchlist = watchlistResult.items.slice(0, 8);
   const topRated = topRatedResult.items.filter((m) => m.id !== featured?.id).slice(0, 8);
 

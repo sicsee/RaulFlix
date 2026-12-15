@@ -1,6 +1,6 @@
 "use client";
 
-import { Download, Loader2, Share2, Video, X } from "lucide-react";
+import { Download, Share2, X } from "lucide-react";
 import { useState } from "react";
 import { useToast } from "@/components/toast-provider";
 
@@ -14,6 +14,7 @@ type Props = {
   favoriteGenre: string | null;
   watchedMovies: Movie[];
   topMovies: Movie[];
+  backgroundImage: string | null;
 };
 
 function imageUrl(path: string | null, size = "w500") {
@@ -26,19 +27,11 @@ function formatMinutes(minutes: number) {
   return hours ? `${hours}h${rest ? ` ${rest}m` : ""}` : `${rest} min`;
 }
 
-function backgroundMovies(movies: Movie[]) {
-  const withPosters = movies.filter((movie) => movie.posterPath);
-  if (withPosters.length <= 6) return withPosters;
-  return Array.from({ length: 6 }, (_, index) => withPosters[Math.floor(index * (withPosters.length - 1) / 5)]);
-}
-
 export function FinalCutShare(props: Props) {
   const [open, setOpen] = useState(false);
-  const [videoBusy, setVideoBusy] = useState(false);
   const toast = useToast();
 
-  async function downloadStory(asVideo = false) {
-    if (asVideo) setVideoBusy(true);
+  async function downloadStory() {
     try {
       const canvas = document.createElement("canvas");
       canvas.width = 1080;
@@ -58,39 +51,47 @@ export function FinalCutShare(props: Props) {
         context.drawImage(image, (image.width - cropWidth) / 2, (image.height - cropHeight) / 2, cropWidth, cropHeight, x, y, width, height);
       };
 
-      ctx.fillStyle = "#161411";
-      ctx.fillRect(0, 0, 1080, 1920);
-      const backgroundAssets = await Promise.all(backgroundMovies(props.watchedMovies).map(async (movie) => {
-        const src = imageUrl(movie.posterPath);
-        return src ? loadImage(src).catch(() => null) : null;
-      }));
-      const usableBackgrounds = backgroundAssets.filter((image): image is HTMLImageElement => image !== null);
-      if (usableBackgrounds.length === 1) drawCover(ctx, usableBackgrounds[0], 0, 0, 1080, 1920);
-      else usableBackgrounds.forEach((image, index) => drawCover(ctx, image, (index % 2) * 540, Math.floor(index / 2) * 640, 540, 640));
-      const shade = ctx.createLinearGradient(0, 0, 0, 1920);
-      shade.addColorStop(0, "rgba(10,11,13,.5)");
-      shade.addColorStop(.42, "rgba(10,11,13,.72)");
-      shade.addColorStop(1, "rgba(10,11,13,.98)");
-      ctx.fillStyle = shade;
-      ctx.fillRect(0, 0, 1080, 1920);
+      const background = ctx.createLinearGradient(0, 0, 1080, 1920);
+      background.addColorStop(0, "#191816");
+      background.addColorStop(.55, "#111316");
+      background.addColorStop(1, "#0b0c0e");
+      ctx.fillStyle = background;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      if (props.backgroundImage) {
+        const backdrop = await loadImage(props.backgroundImage).catch(() => null);
+        if (backdrop) {
+          ctx.save();
+          ctx.globalAlpha = .14;
+          ctx.filter = "brightness(.72) saturate(.68)";
+          drawCover(ctx, backdrop, 0, 0, canvas.width, canvas.height);
+          ctx.restore();
+        }
+      }
+      const glow = ctx.createRadialGradient(850, 300, 20, 850, 300, 700);
+      glow.addColorStop(0, "rgba(201,169,110,.16)");
+      glow.addColorStop(1, "rgba(201,169,110,0)");
+      ctx.fillStyle = glow;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
 
       ctx.textAlign = "center";
       ctx.fillStyle = "#E8B84E";
       ctx.font = "600 30px Arial";
-      ctx.fillText("RAULFLIX  /  MEU MÊS EM FILMES", 540, 160);
+      ctx.fillText("RAULFLIX  /  MEU MÊS EM FILMES", 540, 118);
       ctx.fillStyle = "#F5F1EB";
       ctx.font = "600 52px Arial";
-      ctx.fillText(props.monthLabel.toLocaleUpperCase("pt-BR"), 540, 232);
+      ctx.fillText(props.monthLabel.toLocaleUpperCase("pt-BR"), 540, 185);
       ctx.fillStyle = "rgba(245,241,235,.7)";
       ctx.font = "400 30px Arial";
-      ctx.fillText(props.profileName, 540, 290);
+      ctx.fillText(props.profileName, 540, 235);
 
       ctx.fillStyle = "#F5F1EB";
       ctx.font = "700 170px Arial";
-      ctx.fillText(String(props.watchedCount), 540, 550);
+      ctx.textBaseline = "middle";
+      ctx.fillText(String(props.watchedCount), 540, 365);
+      ctx.textBaseline = "alphabetic";
       ctx.fillStyle = "rgba(245,241,235,.7)";
       ctx.font = "500 27px Arial";
-      ctx.fillText(props.watchedCount === 1 ? "FILME ASSISTIDO" : "FILMES ASSISTIDOS", 540, 602);
+      ctx.fillText(props.watchedCount === 1 ? "FILME ASSISTIDO" : "FILMES ASSISTIDOS", 540, 485);
 
       const stats = [
         { value: formatMinutes(props.totalMinutes), label: "TEMPO DE TELA" },
@@ -102,39 +103,46 @@ export function FinalCutShare(props: Props) {
         const x = 540 + (index - 1) * 330;
         ctx.fillStyle = "rgba(12,14,16,.55)";
         ctx.beginPath();
-        ctx.roundRect(x - statWidth / 2, 690, statWidth, 158, 20);
+        ctx.roundRect(x - statWidth / 2, 560, statWidth, 168, 22);
         ctx.fill();
         ctx.fillStyle = "#E8C97A";
         ctx.font = stat.value.length > 10 ? "600 28px Arial" : "600 42px Arial";
-        ctx.fillText(stat.value, x, 755, statWidth - 24);
+        ctx.fillText(stat.value, x, 632, statWidth - 24);
         ctx.fillStyle = "rgba(245,241,235,.55)";
         ctx.font = "500 18px Arial";
-        ctx.fillText(stat.label, x, 805);
+        ctx.fillText(stat.label, x, 688);
       });
 
       ctx.fillStyle = "rgba(245,241,235,.75)";
       ctx.font = "500 22px Arial";
-      ctx.fillText("AS NOTAS DO MÊS", 540, 960);
+      ctx.fillText("AS NOTAS DO MÊS", 540, 850);
       const films = props.topMovies.slice(0, 3);
-      const cardWidth = films.length === 1 ? 360 : 260;
+      const cardWidth = films.length === 1 ? 400 : films.length === 2 ? 330 : 290;
       const posterHeight = cardWidth * 1.5;
-      const gap = 28;
+      const gap = 34;
       const totalWidth = films.length * cardWidth + Math.max(0, films.length - 1) * gap;
       const startX = (1080 - totalWidth) / 2;
       const cardAssets = await Promise.all(films.map(async (movie) => {
         const src = imageUrl(movie.posterPath);
         return src ? loadImage(src).catch(() => null) : null;
       }));
-      const baseStill = await createImageBitmap(canvas);
-      const drawHighlightCards = (context: CanvasRenderingContext2D, elapsed: number | null) => {
+      const filmStripY = 1118;
+      ctx.fillStyle = "rgba(214,166,64,.78)";
+      ctx.beginPath();
+      ctx.roundRect(38, filmStripY, canvas.width - 76, 38, 12);
+      ctx.fill();
+      for (let x = 52; x <= 1000; x += 44) {
+        ctx.fillStyle = "rgba(20,19,16,.72)";
+        ctx.beginPath();
+        ctx.roundRect(x, filmStripY + 7, 22, 8, 3);
+        ctx.roundRect(x, filmStripY + 23, 22, 8, 3);
+        ctx.fill();
+      }
+      const drawHighlightCards = (context: CanvasRenderingContext2D) => {
         films.forEach((movie, index) => {
-          const startAt = 450 + index * 850;
-          const appear = elapsed == null ? 1 : Math.max(0, Math.min(1, (elapsed - startAt) / 550));
-          if (appear <= 0) return;
           const x = startX + index * (cardWidth + gap);
-          const y = 1010 + (1 - appear) * 75;
+          const y = 910;
           context.save();
-          context.globalAlpha = appear;
           context.beginPath();
           context.roundRect(x, y, cardWidth, posterHeight, 16);
           context.clip();
@@ -155,73 +163,29 @@ export function FinalCutShare(props: Props) {
           context.fillStyle = "rgba(245,241,235,.66)";
           context.font = "500 19px Arial";
           context.fillText("/10", x + cardWidth / 2, y + posterHeight - 15);
+          context.strokeStyle = "rgba(232,201,122,.34)";
+          context.lineWidth = 2;
+          context.beginPath();
+          context.roundRect(x, y, cardWidth, posterHeight, 16);
+          context.stroke();
           context.restore();
         });
       };
-      drawHighlightCards(ctx, null);
+      drawHighlightCards(ctx);
 
       ctx.fillStyle = "rgba(245,241,235,.35)";
       ctx.font = "600 25px Arial";
       ctx.fillText("UM MÊS EM FILMES", 540, 1810);
-      let blob: Blob;
-      let extension = "png";
-      if (asVideo) {
-        if (typeof MediaRecorder === "undefined" || typeof canvas.captureStream !== "function") {
-          throw new Error("Este navegador não oferece exportação de vídeo. Você ainda pode baixar a imagem PNG.");
-        }
-        const supportedMime = ["video/mp4;codecs=avc1.42E01E", "video/mp4", "video/webm;codecs=vp9", "video/webm"]
-          .find((mime) => MediaRecorder.isTypeSupported(mime));
-        if (!supportedMime) throw new Error("Este navegador não oferece um formato de vídeo compatível. Baixe a imagem PNG.");
-        extension = supportedMime.includes("mp4") ? "mp4" : "webm";
-        const motionCanvas = document.createElement("canvas");
-        motionCanvas.width = canvas.width;
-        motionCanvas.height = canvas.height;
-        const motionContext = motionCanvas.getContext("2d");
-        if (!motionContext) throw new Error("Não foi possível preparar o vídeo.");
-        const stream = motionCanvas.captureStream(30);
-        const recorder = new MediaRecorder(stream, { mimeType: supportedMime, videoBitsPerSecond: 5_000_000 });
-        const recorded = new Promise<Blob>((resolve, reject) => {
-          const chunks: BlobPart[] = [];
-          recorder.ondataavailable = (event) => { if (event.data.size > 0) chunks.push(event.data); };
-          recorder.onerror = () => reject(new Error("O navegador interrompeu a gravação do vídeo."));
-          recorder.onstop = () => resolve(new Blob(chunks, { type: supportedMime }));
-        });
-        recorder.start(250);
-        const duration = 4300;
-        let startedAt: number | null = null;
-        await new Promise<void>((resolve) => {
-          const drawFrame = (timestamp: number) => {
-            if (startedAt == null) startedAt = timestamp;
-            const elapsed = timestamp - startedAt;
-            motionContext.clearRect(0, 0, canvas.width, canvas.height);
-            motionContext.drawImage(baseStill, 0, 0);
-            drawHighlightCards(motionContext, elapsed);
-            if (elapsed < duration) requestAnimationFrame(drawFrame);
-            else {
-              recorder.stop();
-              resolve();
-            }
-          };
-          requestAnimationFrame(drawFrame);
-        });
-        blob = await recorded;
-        baseStill.close();
-        stream.getTracks().forEach((track) => track.stop());
-      } else {
-        blob = await new Promise<Blob>((resolve, reject) => canvas.toBlob((result) => result ? resolve(result) : reject(new Error("Falha ao gerar o story.")), "image/png"));
-        baseStill.close();
-      }
+      const blob = await new Promise<Blob>((resolve, reject) => canvas.toBlob((result) => result ? resolve(result) : reject(new Error("Falha ao gerar o story.")), "image/png"));
       const url = URL.createObjectURL(blob);
       const anchor = document.createElement("a");
       anchor.href = url;
-      anchor.download = `raulflix-meu-mes-em-filmes-${props.monthLabel.toLowerCase().replace(/[^a-z0-9]+/g, "-")}.${extension}`;
+      anchor.download = `raulflix-meu-mes-em-filmes-${props.monthLabel.toLowerCase().replace(/[^a-z0-9]+/g, "-")}.png`;
       anchor.click();
       window.setTimeout(() => URL.revokeObjectURL(url), 1000);
-      toast.success(asVideo ? `Vídeo baixado em ${extension.toUpperCase()}.` : "Imagem do resumo baixada.");
+      toast.success("Imagem do resumo baixada.");
     } catch (error) {
       toast.error(error instanceof Error ? error.message : "Não foi possível gerar o story.");
-    } finally {
-      if (asVideo) setVideoBusy(false);
     }
   }
 
@@ -235,26 +199,25 @@ export function FinalCutShare(props: Props) {
           <div className="flex max-h-[96dvh] w-full max-w-6xl flex-col overflow-hidden rounded-3xl border border-white/10 bg-[#111315] shadow-2xl md:flex-row">
             <div className="flex min-h-0 flex-1 items-center justify-center overflow-auto bg-[#08090a] p-3 sm:p-6">
               <div className="relative aspect-[9/16] w-full max-w-[310px] overflow-hidden rounded-2xl border border-white/10 bg-[#171411] shadow-2xl">
-                <div className="absolute inset-0 grid grid-cols-2 grid-rows-3">
-                  {backgroundMovies(props.watchedMovies).map((movie, index) => <div key={`${movie.posterPath}-${index}`} className="relative overflow-hidden bg-[#171411]">{movie.posterPath ? <img src={imageUrl(movie.posterPath)!} alt="" className="absolute inset-0 h-full w-full object-cover" /> : null}</div>)}
-                </div>
-                <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/60 to-[#090b0d]" />
-                <div className="absolute inset-x-4 top-[9%] text-center">
+                {props.backgroundImage ? <img src={props.backgroundImage} alt="" className="absolute inset-0 h-full w-full object-cover opacity-[.22]" /> : null}
+                <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_78%_18%,rgba(201,169,110,.16),transparent_38%),linear-gradient(145deg,rgba(25,24,22,.78),rgba(17,19,22,.72)_58%,rgba(9,11,13,.68))]" />
+                <div className="absolute inset-x-4 top-[9%] text-center final-cut-story-copy">
                   <p className="text-[9px] font-semibold tracking-[.2em] text-[#E8C97A]">RAULFLIX / MEU MÊS EM FILMES</p>
-                  <p className="mt-2 text-xs font-medium uppercase tracking-[.16em] text-white/80">{props.monthLabel}</p>
-                  <p className="mt-1 text-[10px] text-white/60">{props.profileName}</p>
-                  <p className="mt-6 text-6xl font-bold leading-none text-white">{props.watchedCount}</p>
-                  <p className="mt-2 text-[9px] tracking-[.16em] text-white/65">FILMES ASSISTIDOS</p>
-                  <div className="mt-5 grid grid-cols-3 gap-1.5 text-center">
-                    <div className="rounded-lg bg-black/30 px-1 py-2"><p className="text-sm font-semibold text-[#E8C97A]">{formatMinutes(props.totalMinutes)}</p><p className="mt-1 text-[7px] text-white/55">TEMPO</p></div>
-                    <div className="rounded-lg bg-black/30 px-1 py-2"><p className="text-sm font-semibold text-[#E8C97A]">{props.averageRating?.toLocaleString("pt-BR", { maximumFractionDigits: 1 }) ?? "—"}</p><p className="mt-1 text-[7px] text-white/55">MÉDIA</p></div>
-                    <div className="rounded-lg bg-black/30 px-1 py-2"><p className="truncate text-xs font-semibold text-[#E8C97A]">{props.favoriteGenre ?? "—"}</p><p className="mt-1 text-[7px] text-white/55">GÊNERO</p></div>
+                  <p className="mt-2 text-xs font-medium uppercase tracking-[.16em] text-white/80 final-cut-story-month">{props.monthLabel}</p>
+                  <p className="mt-1 text-[10px] text-white/60 final-cut-story-profile">{props.profileName}</p>
+                  <p className="mt-6 inline-block px-2 py-1 text-6xl font-bold leading-[1.12] text-white final-cut-story-count">{props.watchedCount}</p>
+                  <p className="mt-2 text-[9px] tracking-[.16em] text-white/65 final-cut-story-count-label">FILMES ASSISTIDOS</p>
+                  <div className="mt-5 grid grid-cols-3 gap-2 text-center final-cut-story-stats">
+                    <div className="min-w-0 rounded-lg border border-white/10 bg-[#101214]/75 px-1 py-2.5"><p className="text-sm font-semibold text-[#E8C97A]">{formatMinutes(props.totalMinutes)}</p><p className="mt-1 text-[7px] tracking-wider text-white/55">TEMPO</p></div>
+                    <div className="min-w-0 rounded-lg border border-white/10 bg-[#101214]/75 px-1 py-2.5"><p className="text-sm font-semibold text-[#E8C97A]">{props.averageRating?.toLocaleString("pt-BR", { maximumFractionDigits: 1 }) ?? "—"}</p><p className="mt-1 text-[7px] tracking-wider text-white/55">MÉDIA</p></div>
+                    <div className="min-w-0 rounded-lg border border-white/10 bg-[#101214]/75 px-1 py-2.5"><p className="truncate text-xs font-semibold text-[#E8C97A]">{props.favoriteGenre ?? "—"}</p><p className="mt-1 text-[7px] tracking-wider text-white/55">GÊNERO</p></div>
                   </div>
                 </div>
-                <div className="absolute inset-x-3 bottom-[8%] flex justify-center gap-2">
-                  {props.topMovies.slice(0, 3).map((movie, index) => <div key={`${movie.posterPath}-${index}`} className="relative w-[28%] overflow-hidden rounded-md border border-white/15 bg-black/30 text-center"><div className="aspect-[2/3]">{movie.posterPath ? <img src={imageUrl(movie.posterPath)!} alt="" className="h-full w-full object-cover" /> : null}</div><div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 to-transparent pb-1 pt-5 text-base font-bold text-white">{movie.rating?.toLocaleString("pt-BR", { maximumFractionDigits: 1 }) ?? "—"}<span className="text-[7px] font-medium text-white/70">/10</span></div></div>)}
+                <div className="absolute inset-x-4 bottom-[8%] flex justify-center gap-2.5 final-cut-story-movies">
+                  <div aria-hidden="true" className="absolute left-[5%] right-[5%] top-1/2 h-2 -translate-y-1/2 rounded-full bg-[#D6A640]/75" />
+                  {props.topMovies.slice(0, 3).map((movie, index) => <div key={`${movie.posterPath}-${index}`} className="final-cut-story-movie relative w-[28%] overflow-hidden rounded-xl border border-[#E8C97A]/25 bg-[#101214] shadow-xl"><div className="aspect-[2/3]">{movie.posterPath ? <img src={imageUrl(movie.posterPath)!} alt="" className="h-full w-full object-cover" /> : null}</div><div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/95 via-black/55 to-transparent px-1 pb-2 pt-7 text-center text-base font-bold text-white">{movie.rating?.toLocaleString("pt-BR", { maximumFractionDigits: 1 }) ?? "—"}<span className="ml-0.5 text-[8px] font-medium text-white/70">/10</span></div></div>)}
                 </div>
-                <p className="absolute inset-x-0 bottom-[2%] text-center text-[8px] font-semibold tracking-[.2em] text-white/40">UM MÊS EM FILMES</p>
+                <p className="absolute inset-x-0 bottom-[2%] text-center text-[8px] font-semibold tracking-[.2em] text-white/40 final-cut-story-footer">UM MÊS EM FILMES</p>
               </div>
             </div>
               <div className="flex w-full shrink-0 flex-col justify-between border-t border-white/10 p-5 sm:p-7 md:w-80 md:border-l md:border-t-0">
@@ -263,13 +226,12 @@ export function FinalCutShare(props: Props) {
                 <button type="button" onClick={() => setOpen(false)} className="rounded-lg p-2 text-white/60 hover:bg-white/10 hover:text-white" aria-label="Fechar"><X className="h-5 w-5" /></button>
               </div>
               <div className="my-6 space-y-3 text-sm leading-relaxed text-white/55">
-                <p>Os pôsteres dos filmes assistidos no mês formam o fundo da composição.</p>
-                <p>No vídeo, as avaliações entram uma a uma sobre os pôsteres. Os títulos ficam fora da imagem.</p>
+                <p>O fundo usa a imagem de um filme favorito, ou do filme mais bem avaliado, com opacidade baixa.</p>
+                <p>As notas aparecem nos destaques; os títulos ficam fora da imagem para manter o story limpo.</p>
               </div>
               <div className="space-y-2">
-                <button type="button" onClick={() => void downloadStory(true)} disabled={videoBusy} className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[var(--accent)] px-4 text-sm font-semibold text-[#17130c] transition hover:brightness-110 disabled:opacity-60">{videoBusy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Video className="h-4 w-4" />}{videoBusy ? "Gerando vídeo…" : "Baixar vídeo animado"}</button>
-                <button type="button" onClick={() => void downloadStory()} disabled={videoBusy} className="inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-xl border border-white/10 px-4 text-sm text-white/70 transition hover:bg-white/[0.05] disabled:opacity-60"><Download className="h-4 w-4" /> Baixar imagem PNG</button>
-                <p className="pt-1 text-center text-[11px] text-white/40">As notas e os pôsteres entram em sequência. O formato depende do navegador.</p>
+                <button type="button" onClick={() => void downloadStory()} className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[var(--accent)] px-4 text-sm font-semibold text-[#17130c] transition hover:brightness-110"><Download className="h-4 w-4" /> Baixar imagem PNG</button>
+                <p className="pt-1 text-center text-[11px] text-white/40">Imagem vertical em alta resolução, pronta para publicar no story.</p>
               </div>
             </div>
           </div>

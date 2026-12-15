@@ -27,6 +27,7 @@ export type MonthlyFinalCut = {
   favoriteGenres: { name: string; count: number }[];
   topMovies: FinalCutMovie[];
   latestMovies: FinalCutMovie[];
+  backgroundMovie: { posterPath: string | null; backdropPath: string | null } | null;
 };
 
 export async function getMonthlyFinalCut(
@@ -39,7 +40,7 @@ export async function getMonthlyFinalCut(
 
   const start = new Date(Date.UTC(month.getUTCFullYear(), month.getUTCMonth(), 1));
   const end = new Date(Date.UTC(month.getUTCFullYear(), month.getUTCMonth() + 1, 1));
-  const entries = await prisma.movieEntry.findMany({
+  const [entries, favoriteBackground] = await Promise.all([prisma.movieEntry.findMany({
     where: {
       profileId: profile.id,
       status: "WATCHED",
@@ -49,7 +50,11 @@ export async function getMonthlyFinalCut(
       ],
     },
     include: { movie: { include: { genres: { include: { genre: true } } } } },
-  });
+  }), prisma.movieEntry.findFirst({
+    where: { profileId: profile.id, isFavorite: true },
+    orderBy: [{ rating: "desc" }, { updatedAt: "desc" }],
+    include: { movie: true },
+  })]);
 
   const movies: FinalCutMovie[] = entries.map((entry) => ({
     id: entry.movie.id,
@@ -90,6 +95,11 @@ export async function getMonthlyFinalCut(
     favoriteGenres,
     topMovies,
     latestMovies: movies.slice(0, 5),
+    backgroundMovie: favoriteBackground
+      ? { posterPath: favoriteBackground.movie.posterPath, backdropPath: favoriteBackground.movie.backdropPath }
+      : ratedMovies[0]
+        ? { posterPath: ratedMovies[0].posterPath, backdropPath: ratedMovies[0].backdropPath }
+        : null,
   };
 }
 
