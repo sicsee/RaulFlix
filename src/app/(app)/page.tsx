@@ -42,7 +42,17 @@ export default async function DashboardPage() {
   const nicolasProfile = profiles.find((profile) => profile.slug === "nicolas");
   const esterProfile = profiles.find((profile) => profile.slug === "ester");
 
-  const greeting = d.dashboard.greeting;
+  const hour = Number(
+    new Intl.DateTimeFormat("en-US", {
+      hour: "numeric",
+      hourCycle: "h23",
+      timeZone: "America/Sao_Paulo",
+    }).format(new Date()),
+  );
+  const greetingPeriod = hour < 12 ? "morning" : hour < 18 ? "afternoon" : "evening";
+  const greeting = isPt
+    ? `${greetingPeriod === "morning" ? "Bom dia" : greetingPeriod === "afternoon" ? "Boa tarde" : "Boa noite"}, Nicolas & Ester`
+    : `Good ${greetingPeriod}, Nicolas & Ester`;
   const subtitle = d.dashboard.greetingSub;
   const heroTitle = featured?.title ?? (isPt ? "Nossa história em filmes" : "Our story in movies");
   const heroBackdrop =
