@@ -112,7 +112,9 @@ export function MoviesFilters({ locale, basePath, genres, showWatchedBy = false,
         }`}
       >
         <label className="relative block">
-          <Search size={16} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-white/30" />
+          <span className="pointer-events-none absolute inset-y-0 left-3.5 flex items-center text-white/30">
+            <Search size={16} />
+          </span>
           <input
             type="text"
             value={query}
