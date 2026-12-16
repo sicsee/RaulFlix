@@ -655,12 +655,12 @@ export function MovieDetailActions({
           </label>
 
           {/* Actions */}
-          <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
+          <div className="grid grid-cols-2 items-center gap-2">
             <button
               type="button"
               onClick={() => void handleSave()}
               disabled={saving || (!canSave && !watchedTogether)}
-              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-[#d8a86d]/30 bg-[#d8a86d]/14 px-4 py-2.5 text-sm font-medium text-[#f2d8b6] transition-colors hover:bg-[#d8a86d]/20 disabled:opacity-60"
+              className="inline-flex min-h-11 min-w-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border border-[#d8a86d]/30 bg-[#d8a86d]/14 px-2 py-2.5 text-xs font-medium text-[#f2d8b6] transition-colors hover:bg-[#d8a86d]/20 disabled:opacity-60 sm:gap-2 sm:px-3 sm:text-sm"
             >
               {saving ? <span className="inline-block h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent" /> : null}
               {saving ? t.saving : watchedTogether ? t.saveBoth : t.save}
@@ -670,9 +670,9 @@ export function MovieDetailActions({
               type="button"
               onClick={() => void handleRemove()}
               disabled={saving || !activeEntry}
-              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/[0.03] px-4 py-2.5 text-sm text-white/75 transition-colors hover:bg-white/[0.06] disabled:opacity-50"
+              className="inline-flex min-h-11 min-w-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border border-white/10 bg-white/[0.03] px-2 py-2.5 text-xs text-white/75 transition-colors hover:bg-white/[0.06] disabled:opacity-50 sm:gap-2 sm:px-3 sm:text-sm"
             >
-              <Trash2 className="h-4 w-4" />
+              <Trash2 className="h-4 w-4 shrink-0" />
               {t.remove}
             </button>
           </div>
