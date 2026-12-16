@@ -47,7 +47,7 @@ export function AppShell({
   const [loggingOut, setLoggingOut] = useState(false);
   const [movieSearchOpen, setMovieSearchOpen] = useState(false);
   const [movieQuery, setMovieQuery] = useState("");
-  const [movieResults, setMovieResults] = useState<{ id: number; title: string; release_date: string; poster_path: string | null }[]>([]);
+  const [movieResults, setMovieResults] = useState<{ id: number; title: string; release_date: string; poster_path: string | null; media_type: "movie" | "tv" }[]>([]);
   const [movieSearching, setMovieSearching] = useState(false);
 
   const nav = [
@@ -105,10 +105,16 @@ export function AppShell({
       setMovieSearching(true);
       try {
         const lang = locale === "en" ? "en-US" : "pt-BR";
-        const response = await fetch(`/api/tmdb/search?q=${encodeURIComponent(query)}&lang=${lang}`, { signal: controller.signal });
-        if (!response.ok) throw new Error("SEARCH_FAILED");
-        const data = await response.json();
-        setMovieResults(data.results ?? []);
+        const [moviesResponse, seriesResponse] = await Promise.all([
+          fetch(`/api/tmdb/search?q=${encodeURIComponent(query)}&lang=${lang}`, { signal: controller.signal }),
+          fetch(`/api/tmdb/tv-search?q=${encodeURIComponent(query)}&lang=${lang}`, { signal: controller.signal }),
+        ]);
+        if (!moviesResponse.ok || !seriesResponse.ok) throw new Error("SEARCH_FAILED");
+        const [movies, series] = await Promise.all([moviesResponse.json(), seriesResponse.json()]);
+        setMovieResults([
+          ...(movies.results ?? []).map((item: { id: number; title: string; release_date: string; poster_path: string | null }) => ({ ...item, media_type: "movie" as const })),
+          ...(series.results ?? []).map((item: { id: number; name: string; first_air_date: string; poster_path: string | null }) => ({ id: item.id, title: item.name, release_date: item.first_air_date, poster_path: item.poster_path, media_type: "tv" as const })),
+        ]);
       } catch {
         if (!controller.signal.aborted) setMovieResults([]);
       } finally {
@@ -358,10 +364,10 @@ export function AppShell({
       {/* Main content */}
       {movieSearchOpen && (
         <div className="fixed inset-0 z-[60] flex items-start justify-center bg-black/70 px-4 pt-[10vh] backdrop-blur-sm" onMouseDown={(event) => { if (event.target === event.currentTarget) setMovieSearchOpen(false); }}>
-          <section role="dialog" aria-modal="true" aria-label={locale === "pt" ? "Buscar filmes" : "Search movies"} className="w-full max-w-xl overflow-hidden rounded-2xl border border-white/10 bg-[#11151c] shadow-2xl">
+          <section role="dialog" aria-modal="true" aria-label={locale === "pt" ? "Buscar filmes e séries" : "Search movies and series"} className="w-full max-w-xl overflow-hidden rounded-2xl border border-white/10 bg-[#11151c] shadow-2xl">
             <div className="flex items-center gap-3 border-b border-white/[0.08] px-4">
               <Search size={18} className="shrink-0 text-[var(--accent)]" />
-              <input autoFocus value={movieQuery} onChange={(event) => setMovieQuery(event.target.value)} onKeyDown={(event) => { if (event.key === "Escape") setMovieSearchOpen(false); }} placeholder={locale === "pt" ? "Buscar qualquer filme..." : "Search any movie..."} className="h-14 min-w-0 flex-1 bg-transparent text-sm text-white outline-none placeholder:text-white/40" />
+              <input autoFocus value={movieQuery} onChange={(event) => setMovieQuery(event.target.value)} onKeyDown={(event) => { if (event.key === "Escape") setMovieSearchOpen(false); }} placeholder={locale === "pt" ? "Buscar filmes e séries..." : "Search movies and series..."} className="h-14 min-w-0 flex-1 bg-transparent text-sm text-white outline-none placeholder:text-white/40" />
               <button type="button" onClick={() => setMovieSearchOpen(false)} aria-label={locale === "pt" ? "Fechar busca" : "Close search"} className="rounded-lg p-2 text-white/50 hover:bg-white/5 hover:text-white"><X size={18} /></button>
             </div>
             <div className="max-h-[60vh] overflow-y-auto p-2">
@@ -369,9 +375,9 @@ export function AppShell({
               {!movieSearching && movieQuery.trim().length < 2 ? <p className="px-3 py-5 text-sm text-white/50">{locale === "pt" ? "Digite pelo menos 2 caracteres." : "Type at least 2 characters."}</p> : null}
               {!movieSearching && movieQuery.trim().length >= 2 && movieResults.length === 0 ? <p className="px-3 py-5 text-sm text-white/50">{locale === "pt" ? "Nenhum filme encontrado." : "No movies found."}</p> : null}
               {movieResults.map((movie) => (
-                <Link key={movie.id} href={`/movies/tmdb/${movie.id}`} onClick={() => setMovieSearchOpen(false)} className="flex items-center gap-3 rounded-xl p-2 transition hover:bg-white/[0.06]">
+                <Link key={`${movie.media_type}-${movie.id}`} href={movie.media_type === "tv" ? `/add?type=tv&tmdbId=${movie.id}` : `/movies/tmdb/${movie.id}`} onClick={() => setMovieSearchOpen(false)} className="flex items-center gap-3 rounded-xl p-2 transition hover:bg-white/[0.06]">
                   <div className="h-16 w-11 shrink-0 overflow-hidden rounded-md bg-white/[0.06]">{movie.poster_path ? <Image src={`https://image.tmdb.org/t/p/w185${movie.poster_path}`} alt="" width={44} height={64} className="h-full w-full object-cover" /> : null}</div>
-                  <div className="min-w-0"><p className="truncate text-sm font-medium text-white">{movie.title}</p><p className="mt-1 text-xs text-white/45">{movie.release_date?.slice(0, 4) || "—"}</p></div>
+                  <div className="min-w-0"><p className="truncate text-sm font-medium text-white">{movie.title}</p><p className="mt-1 text-xs text-white/45">{movie.media_type === "tv" ? (locale === "pt" ? "Série" : "Series") : (locale === "pt" ? "Filme" : "Movie")} · {movie.release_date?.slice(0, 4) || "—"}</p></div>
                 </Link>
               ))}
             </div>

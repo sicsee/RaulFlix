@@ -205,9 +205,10 @@ function makeDefaultProfileDraft(status: EntryStatus = "WATCHED"): ProfileEntryD
 }
 
 function makeDefaultDraft(status: EntryStatus = "WATCHED"): Draft {
+  const entry = makeDefaultProfileDraft(status);
   return {
-    nicolas: makeDefaultProfileDraft(status),
-    ester: { ...makeDefaultProfileDraft(status), enabled: status === "WATCHLIST" },
+    nicolas: { ...entry, enabled: false },
+    ester: { ...entry, enabled: false },
   };
 }
 
@@ -257,8 +258,7 @@ export function AddMovieFlow({
   const [draft, setDraft] = useState<Draft>(() => {
     const initial = makeDefaultDraft(initialStatus);
     if (!isAdmin) {
-      initial.nicolas.enabled = accountProfile === "nicolas";
-      initial.ester.enabled = accountProfile === "ester";
+      initial[accountProfile].enabled = true;
     }
     return initial;
   });
@@ -347,8 +347,7 @@ export function AddMovieFlow({
       // Start each selected movie with a clean entry draft.
       const nextDraft = makeDefaultDraft(initialStatus);
       if (!isAdmin) {
-        nextDraft.nicolas.enabled = accountProfile === "nicolas";
-        nextDraft.ester.enabled = accountProfile === "ester";
+        nextDraft[accountProfile].enabled = true;
       }
       setDraft(nextDraft);
       setSuccess(false);
