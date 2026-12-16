@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Bookmark, Plus } from "lucide-react";
 import { getI18n } from "@/lib/locale";
-import { listMovies, listDistinctGenres } from "@/server/movies";
+import { listWatchlistPage, listDistinctGenres } from "@/server/movies";
 import { MoviesFilters } from "@/components/movies-filters";
 import { Pagination } from "@/components/pagination";
 import { EmptyState } from "@/components/empty-state";
@@ -9,7 +9,6 @@ import { MovieCard } from "@/components/movie-card";
 import { WatchlistRemoveButton } from "@/components/watchlist-remove-button";
 import type { MovieSort } from "@/lib/types";
 import { getCurrentSession } from "@/lib/auth";
-import { prisma } from "@/lib/db";
 import { tmdbPosterUrl } from "@/lib/tmdb-image";
 import { SeriesWatchlistRemoveButton } from "@/components/series-watchlist-remove-button";
 
@@ -29,27 +28,34 @@ export default async function WatchlistPage({ searchParams }: Props) {
   const [{ locale, dict }, session] = await Promise.all([getI18n(), getCurrentSession()]);
   const sort = (spStr(sp.sort) as MovieSort) || "recent";
 
-  const [data, genres, series] = await Promise.all([
-    listMovies({
+  const [data, genres] = await Promise.all([
+    listWatchlistPage({
       q: spStr(sp.q),
       sort,
       genre: spStr(sp.genre),
       year: Number(spStr(sp.year)) || undefined,
-      status: "WATCHLIST",
+      watchedBy: spStr(sp.watchedBy) === "ester" || spStr(sp.watchedBy) === "nicolas" ? spStr(sp.watchedBy) as "ester" | "nicolas" : undefined,
       page: Number(spStr(sp.page) || "1"),
       pageSize: 24,
     }),
     listDistinctGenres(),
-    session?.profile ? prisma.tvSeries.findMany({ where: { entries: { some: { status: "WATCHLIST", profile: { slug: session.profile } } } }, orderBy: { updatedAt: "desc" }, include: { entries: { where: { status: "WATCHLIST", profile: { slug: session.profile } }, include: { profile: true } } } }) : Promise.resolve([]),
   ]);
 
-  const movies = data.items;
+  const items = data.items;
   const totalPages = data.totalPages;
   const page = data.page;
   const totalLabel =
     locale === "pt"
       ? `${data.total} ${data.total === 1 ? "filme" : "filmes"}`
       : `${data.total} ${data.total === 1 ? "movie" : "movies"}`;
+  const renderItem = (item: (typeof data.items)[number]) => {
+    if (item.kind === "movie") {
+      const movie = item.movie;
+      return <div key={`movie-${movie.id}`} className="relative"><MovieCard movie={movie} locale={locale}/><WatchlistRemoveButton movieId={movie.id} profileSlugs={movie.entries.filter((entry) => entry.status === "WATCHLIST").filter((entry) => session?.role === "admin" || entry.profileSlug === session?.profile).map((entry) => entry.profileSlug)} label={dict.watchlist_page.remove} successLabel={locale === "pt" ? "Filme removido da watchlist." : "Movie removed from watchlist."} errorLabel={locale === "pt" ? "Não foi possível remover o filme da watchlist." : "Could not remove the movie from the watchlist."}/></div>;
+    }
+    const series = item.series;
+    return <div key={`series-${series.id}`} className="relative overflow-hidden rounded-xl border border-white/10 bg-white/[0.025]"><Link href={`/series/${series.id}`} className="group block"><div className="relative aspect-[2/3] overflow-hidden bg-white/5">{tmdbPosterUrl(series.posterPath, "w342") ? <img src={tmdbPosterUrl(series.posterPath, "w342")!} alt={series.name} className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"/> : null}<span className="absolute left-2 top-2 rounded-full bg-black/70 px-2 py-1 text-[10px] font-semibold text-white">{locale === "pt" ? "Série" : "Series"}</span></div><div className="space-y-1 p-3"><p className="truncate text-sm font-semibold">{series.name}</p><p className="text-xs text-white/45">{series.firstAirYear ?? "—"} · {locale === "pt" ? "Quero assistir" : "On watchlist"}</p></div></Link><SeriesWatchlistRemoveButton seriesId={series.id} profile={session?.profile ?? "nicolas"} label={dict.watchlist_page.remove} successLabel={locale === "pt" ? "Série removida da watchlist." : "Series removed from watchlist."} errorLabel={locale === "pt" ? "Não foi possível remover a série da watchlist." : "Could not remove series from watchlist."}/></div>;
+  };
 
   return (
     <div className="mx-auto max-w-6xl space-y-8 px-4 py-8 sm:px-6 sm:py-10">
@@ -74,7 +80,7 @@ export default async function WatchlistPage({ searchParams }: Props) {
         </div>
 
         <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-shrink-0 sm:items-end">
-          {movies.length > 0 ? (
+          {items.length > 0 ? (
             <p className="text-xs font-medium tracking-wide text-[var(--text-muted)]">
               {totalLabel}
             </p>
@@ -103,7 +109,7 @@ export default async function WatchlistPage({ searchParams }: Props) {
         />
       </div>
 
-      {movies.length === 0 && series.length === 0 ? (
+      {items.length === 0 ? (
         <EmptyState
           icon="bookmark"
           title={dict.watchlist_page.emptyTitle}
@@ -114,27 +120,7 @@ export default async function WatchlistPage({ searchParams }: Props) {
       ) : (
         <>
           <div className="stagger-grid grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
-            {movies.map((movie) => (
-              <div key={movie.id} className="relative">
-                <MovieCard movie={movie} locale={locale} />
-                <WatchlistRemoveButton
-                  movieId={movie.id}
-                  profileSlugs={movie.entries
-                    .filter((entry) => entry.status === "WATCHLIST")
-                    .filter((entry) => session?.role === "admin" || entry.profileSlug === session?.profile)
-                    .map((entry) => entry.profileSlug)}
-                  label={dict.watchlist_page.remove}
-                  successLabel={locale === "pt" ? "Filme removido da watchlist." : "Movie removed from watchlist."}
-                  errorLabel={locale === "pt" ? "Não foi possível remover o filme da watchlist." : "Could not remove the movie from the watchlist."}
-                />
-              </div>
-            ))}
-            {series.map((item) => (
-              <div key={`series-${item.id}`} className="relative overflow-hidden rounded-xl border border-white/10 bg-white/[0.025]">
-                <Link href={`/series/${item.id}`} className="group block"><div className="relative aspect-[2/3] overflow-hidden bg-white/5">{tmdbPosterUrl(item.posterPath, "w342") ? <img src={tmdbPosterUrl(item.posterPath, "w342")!} alt={item.name} className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"/> : null}<span className="absolute left-2 top-2 rounded-full bg-black/70 px-2 py-1 text-[10px] font-semibold text-white">Série</span></div><div className="space-y-1 p-3"><p className="truncate text-sm font-semibold">{item.name}</p><p className="text-xs text-white/45">{item.firstAirDate?.getFullYear() ?? "—"} · Quero assistir</p></div></Link>
-                <SeriesWatchlistRemoveButton seriesId={item.id} profile={session!.profile!} label={locale === "pt" ? "Remover da watchlist" : "Remove from watchlist"} successLabel={locale === "pt" ? "Série removida da watchlist." : "Series removed from watchlist."} errorLabel={locale === "pt" ? "Não foi possível remover a série da watchlist." : "Could not remove series from watchlist."}/>
-              </div>
-            ))}
+            {items.map(renderItem)}
           </div>
 
           <Pagination

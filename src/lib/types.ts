@@ -62,3 +62,24 @@ export type MovieCardDTO = {
 };
 
 export type MovieListItemDTO = MovieCardDTO;
+
+export type SeriesCardDTO = {
+  id: string;
+  tmdbId: number;
+  name: string;
+  originalName?: string | null;
+  overview: string | null;
+  posterPath: string | null;
+  backdropPath?: string | null;
+  firstAirDate: string | null;
+  firstAirYear: number | null;
+  voteAverage?: number | null;
+  entries: Array<Pick<MovieEntryDTO, "profileSlug" | "profileName" | "status" | "rating" | "reviewText" | "isFavorite">>;
+  coupleRating: number | null;
+  createdAt: string;
+  updatedAt: string;
+};
+
+export type WatchlistItemDTO =
+  | { kind: "movie"; movie: MovieCardDTO }
+  | { kind: "series"; series: SeriesCardDTO };

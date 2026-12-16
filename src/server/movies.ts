@@ -3,7 +3,7 @@ import "server-only";
 import { prisma } from "@/lib/db";
 import { ensureDefaultProfiles } from "@/lib/auth";
 import { getMovieDetails } from "@/lib/tmdb";
-import type { MovieCardDTO, MovieSort, StatusFilter } from "@/lib/types";
+import type { MovieCardDTO, MovieSort, StatusFilter, WatchlistItemDTO } from "@/lib/types";
 import { Prisma, MovieEntryStatus } from "@prisma/client";
 
 export const movieListInclude = {
@@ -562,6 +562,243 @@ export async function setMovieTags(movieId: string, tagNamesOrIds: string[]) {
     tags.push(tag);
   }
   return setMovieTagsByIds(movieId, tags.map((t) => t.id));
+}
+
+function normalizeSort(sort: MovieSort | undefined): MovieSort {
+  return sort ?? "recent";
+}
+
+function matchesQuery(haystack: Array<string | null | undefined>, q: string): boolean {
+  const needle = q.trim().toLowerCase();
+  if (!needle) return true;
+  return haystack.some((v) => (v ?? "").toLowerCase().includes(needle));
+}
+
+function toMovieEntryDTO(entry: {
+  profile: { slug: string; name: string };
+  status: string;
+  rating: unknown;
+  reviewShort: string | null;
+  isFavorite: boolean;
+}) {
+  return {
+    profileSlug: entry.profile.slug as "nicolas" | "ester",
+    profileName: entry.profile.name,
+    status: entry.status as "WATCHED" | "WATCHLIST",
+    rating: entry.rating == null ? null : Number(entry.rating as any),
+    reviewText: entry.reviewShort ?? null,
+    isFavorite: Boolean(entry.isFavorite),
+  };
+}
+
+function getCoupleRating(entries: Array<{ rating: unknown }>): number | null {
+  const ratings = entries
+    .map((e) => (e.rating == null ? null : Number(e.rating as any)))
+    .filter((v): v is number => typeof v === "number" && !Number.isNaN(v));
+  if (ratings.length === 2) return Number(((ratings[0] + ratings[1]) / 2).toFixed(1));
+  return ratings[0] ?? null;
+}
+
+function compareNullableNumber(a: number | null, b: number | null, dir: "asc" | "desc") {
+  if (a == null && b == null) return 0;
+  if (a == null) return 1;
+  if (b == null) return -1;
+  return dir === "asc" ? a - b : b - a;
+}
+
+function compareDateLike(a: string | null | undefined, b: string | null | undefined, dir: "asc" | "desc") {
+  const av = a ? new Date(a).getTime() : NaN;
+  const bv = b ? new Date(b).getTime() : NaN;
+  const aValid = Number.isFinite(av);
+  const bValid = Number.isFinite(bv);
+  if (!aValid && !bValid) return 0;
+  if (!aValid) return 1;
+  if (!bValid) return -1;
+  return dir === "asc" ? av - bv : bv - av;
+}
+
+export type ListWatchlistOptions = {
+  q?: string;
+  genre?: string;
+  year?: number;
+  sort?: MovieSort;
+  watchedBy?: "nicolas" | "ester";
+  page?: number;
+  pageSize?: number;
+};
+
+export type ListWatchlistResult = {
+  items: WatchlistItemDTO[];
+  total: number;
+  page: number;
+  pageSize: number;
+  totalPages: number;
+};
+
+export async function listWatchlistPage(opts: ListWatchlistOptions = {}): Promise<ListWatchlistResult> {
+  const q = (opts.q ?? "").trim();
+  const sort = normalizeSort(opts.sort);
+  const pageSize = Math.max(1, Math.min(opts.pageSize ?? 24, 100));
+  const page = Math.max(1, opts.page ?? 1);
+  const movieAnd: Prisma.MovieWhereInput[] = [];
+  if (q) {
+    movieAnd.push({
+      OR: [
+        { title: { contains: q, mode: "insensitive" } },
+        { originalTitle: { contains: q, mode: "insensitive" } },
+        { overview: { contains: q, mode: "insensitive" } },
+      ],
+    });
+  }
+  if (opts.genre) movieAnd.push({ genres: { some: { genre: { OR: [{ slug: opts.genre }, { name: opts.genre }] } } } });
+  if (opts.year) movieAnd.push({ releaseYear: opts.year });
+  if (opts.watchedBy) {
+    movieAnd.push({ entries: { some: { profile: { slug: opts.watchedBy }, status: "WATCHLIST" } } });
+  } else {
+    movieAnd.push({ entries: { some: { status: "WATCHLIST" } } });
+  }
+
+  const seriesAnd: Prisma.TvSeriesWhereInput[] = [];
+  if (q) {
+    seriesAnd.push({
+      OR: [
+        { name: { contains: q, mode: "insensitive" } },
+        { originalName: { contains: q, mode: "insensitive" } },
+        { overview: { contains: q, mode: "insensitive" } },
+      ],
+    });
+  }
+  if (opts.year) {
+    const start = new Date(Date.UTC(opts.year, 0, 1));
+    const end = new Date(Date.UTC(opts.year + 1, 0, 1));
+    seriesAnd.push({ firstAirDate: { gte: start, lt: end } });
+  }
+  // Series have no genres in schema; if a genre filter is active, exclude series.
+  if (opts.genre) {
+    seriesAnd.push({ id: "__never__" });
+  }
+  if (opts.watchedBy) {
+    seriesAnd.push({ entries: { some: { profile: { slug: opts.watchedBy }, status: "WATCHLIST" } } });
+  } else {
+    seriesAnd.push({ entries: { some: { status: "WATCHLIST" } } });
+  }
+
+  const [movies, series] = await Promise.all([
+    prisma.movie.findMany({
+      where: movieAnd.length ? { AND: movieAnd } : {},
+      include: {
+        entries: { include: { profile: true } },
+        genres: { include: { genre: true } },
+        tags: { include: { tag: true } },
+        top10: { include: { profile: true } },
+      },
+    }),
+    prisma.tvSeries.findMany({
+      where: seriesAnd.length ? { AND: seriesAnd } : {},
+      include: {
+        entries: { include: { profile: true } },
+      },
+    }),
+  ]);
+
+  const movieItems: WatchlistItemDTO[] = movies.map((m) => ({
+    kind: "movie" as const,
+    movie: mapMovieListItem(m),
+  }));
+
+  const seriesItems: WatchlistItemDTO[] = series.map((s) => {
+    const entries = s.entries
+      .filter((e) => e.status === "WATCHLIST" || e.status === "WATCHED")
+      .map((e) => ({
+        profileSlug: e.profile.slug as "nicolas" | "ester",
+        profileName: e.profile.displayName,
+        status: (e.status as "WATCHED" | "WATCHLIST"),
+        rating: e.rating == null ? null : Number(e.rating),
+        reviewText: e.reviewShort ?? null,
+        isFavorite: Boolean(e.isFavorite),
+      }));
+    const coupleRating = getCoupleRating(s.entries.map((e) => ({ rating: e.rating })));
+    const year = s.firstAirDate ? new Date(s.firstAirDate).getUTCFullYear() : null;
+    return {
+      kind: "series" as const,
+      series: {
+        id: s.id,
+        tmdbId: s.tmdbId,
+        name: s.name,
+        originalName: s.originalName ?? null,
+        overview: s.overview ?? null,
+        posterPath: s.posterPath ?? null,
+        backdropPath: s.backdropPath ?? null,
+        firstAirDate: s.firstAirDate ? s.firstAirDate.toISOString() : null,
+        firstAirYear: year,
+        voteAverage: s.voteAverageTmdb == null ? null : Number(s.voteAverageTmdb),
+        entries,
+        coupleRating,
+        createdAt: s.createdAt.toISOString(),
+        updatedAt: s.updatedAt.toISOString(),
+      },
+    };
+  });
+
+  // Only keep items that actually have a watchlist entry for the selected profile context.
+  const filtered = [...movieItems, ...seriesItems].filter((item) => {
+    const entries = item.kind === "movie" ? item.movie.entries : item.series.entries;
+    if (opts.watchedBy) {
+      return entries.some((e) => e.profileSlug === opts.watchedBy && e.status === "WATCHLIST");
+    }
+    return entries.some((e) => e.status === "WATCHLIST");
+  });
+
+  const dirTitle = sort === "title_desc" ? "desc" : "asc";
+  filtered.sort((a, b) => {
+    const aTitle = a.kind === "movie" ? a.movie.title : a.series.name;
+    const bTitle = b.kind === "movie" ? b.movie.title : b.series.name;
+    const aCreated = a.kind === "movie" ? a.movie.createdAt : a.series.createdAt;
+    const bCreated = b.kind === "movie" ? b.movie.createdAt : b.series.createdAt;
+    const aUpdated = a.kind === "movie" ? a.movie.updatedAt : a.series.updatedAt;
+    const bUpdated = b.kind === "movie" ? b.movie.updatedAt : b.series.updatedAt;
+    const aRelease = a.kind === "movie" ? a.movie.releaseDate : a.series.firstAirDate;
+    const bRelease = b.kind === "movie" ? b.movie.releaseDate : b.series.firstAirDate;
+    const aRating = a.kind === "movie" ? a.movie.coupleRating : a.series.coupleRating;
+    const bRating = b.kind === "movie" ? b.movie.coupleRating : b.series.coupleRating;
+    const aRuntime = a.kind === "movie" ? a.movie.runtime : null;
+    const bRuntime = b.kind === "movie" ? b.movie.runtime : null;
+    const aWatched = a.kind === "movie" ? (a.movie.entries.find((e) => e.watchedDate)?.watchedDate ?? null) : null;
+    const bWatched = b.kind === "movie" ? (b.movie.entries.find((e) => e.watchedDate)?.watchedDate ?? null) : null;
+
+    switch (sort) {
+      case "oldest":
+        return compareDateLike(aCreated, bCreated, "asc") || aTitle.localeCompare(bTitle, "pt-BR");
+      case "title_asc":
+      case "title_desc":
+        return dirTitle === "asc" ? aTitle.localeCompare(bTitle, "pt-BR") : bTitle.localeCompare(aTitle, "pt-BR");
+      case "rating_desc":
+        return compareNullableNumber(aRating, bRating, "desc") || aTitle.localeCompare(bTitle, "pt-BR");
+      case "rating_asc":
+        return compareNullableNumber(aRating, bRating, "asc") || aTitle.localeCompare(bTitle, "pt-BR");
+      case "release_desc":
+        return compareDateLike(aRelease, bRelease, "desc") || aTitle.localeCompare(bTitle, "pt-BR");
+      case "release_asc":
+        return compareDateLike(aRelease, bRelease, "asc") || aTitle.localeCompare(bTitle, "pt-BR");
+      case "runtime_desc":
+        return compareNullableNumber(aRuntime, bRuntime, "desc") || aTitle.localeCompare(bTitle, "pt-BR");
+      case "runtime_asc":
+        return compareNullableNumber(aRuntime, bRuntime, "asc") || aTitle.localeCompare(bTitle, "pt-BR");
+      case "watched_desc":
+        return compareDateLike(aWatched, bWatched, "desc") || compareDateLike(aUpdated, bUpdated, "desc");
+      case "recent":
+      default:
+        return compareDateLike(aCreated, bCreated, "desc") || aTitle.localeCompare(bTitle, "pt-BR");
+    }
+  });
+
+  const total = filtered.length;
+  const totalPages = Math.max(1, Math.ceil(total / pageSize));
+  const safePage = Math.min(page, totalPages);
+  const start = (safePage - 1) * pageSize;
+  const items = filtered.slice(start, start + pageSize);
+
+  return { items, total, page: safePage, pageSize, totalPages };
 }
 
 export async function listDistinctGenres(): Promise<string[]> {
