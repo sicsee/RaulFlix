@@ -228,6 +228,8 @@ export async function getDashboardStats(): Promise<DashboardStats> {
       where: { entries: { some: { status: "WATCHED" } }, runtime: { not: null } },
       _sum: { runtime: true },
     }),
+    prisma.tvSeries.count({ where: { entries: { some: { status: "WATCHED" } } } }),
+    prisma.tvSeries.count({ where: { entries: { some: { status: "WATCHLIST" } } } }),
   ]);
   const profileEntriesPromise = profilesPromise.then((profiles) =>
     Promise.all(
@@ -252,7 +254,7 @@ export async function getDashboardStats(): Promise<DashboardStats> {
         }),
     ),
   );
-  const [[totalMovies, watchlistCount, favoritesCount, avgAgg, runtimeAgg], profileEntries] = await Promise.all([
+  const [[totalMovies, watchlistCount, favoritesCount, avgAgg, runtimeAgg, watchedSeriesCount, watchlistSeriesCount], profileEntries] = await Promise.all([
     totalsPromise,
     profileEntriesPromise,
   ]);
@@ -261,8 +263,8 @@ export async function getDashboardStats(): Promise<DashboardStats> {
   const ester = profileEntries.find((p) => p.slug === "ester") ?? null;
 
   return {
-    totalMovies,
-    watchlistCount,
+    totalMovies: totalMovies + watchedSeriesCount,
+    watchlistCount: watchlistCount + watchlistSeriesCount,
     favoritesCount,
     avgRatingAll: avgAgg._avg.rating ? Number(avgAgg._avg.rating) : null,
     totalWatchMin: runtimeAgg._sum.runtime ?? 0,
