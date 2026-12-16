@@ -11,12 +11,14 @@ import { tmdbBackdropUrl, tmdbPosterUrl } from "@/lib/tmdb-image";
 import { formatRating } from "@/lib/utils";
 import { getDashboardProfiles } from "@/server/profiles";
 import { prisma } from "@/lib/db";
+import { getCurrentSession } from "@/lib/auth";
 
 export const metadata = { title: "Home" };
 export const dynamic = "force-dynamic";
 
 export default async function DashboardPage() {
-  const [{ locale, dict: d }, stats, recentResult, watchlistResult, topRatedResult, profiles, seriesResult] = await Promise.all([
+  const [session, { locale, dict: d }, stats, recentResult, watchlistResult, topRatedResult, profiles, seriesResult, seriesWatchlist] = await Promise.all([
+    getCurrentSession(),
     getI18n(),
     getDashboardStats(),
     listMovies({ status: "WATCHED", sort: "recent", limit: 5 }),
@@ -24,6 +26,7 @@ export default async function DashboardPage() {
     listMovies({ watchedByBoth: true, status: "WATCHED", sort: "rating_desc", limit: 10 }),
     getDashboardProfiles(),
     prisma.tvSeries.findMany({ where: { entries: { some: { status: "WATCHED" } } }, take: 4, orderBy: { updatedAt: "desc" }, select: { id: true, name: true, posterPath: true, firstAirDate: true } }),
+    prisma.tvSeries.findMany({ where: { entries: { some: { status: "WATCHLIST", profile: { slug: session?.profile ?? "nicolas" } } } }, take: 4, orderBy: { updatedAt: "desc" }, select: { id: true, name: true, posterPath: true, firstAirDate: true } }),
   ]);
   const isPt = locale === "pt";
 
@@ -189,12 +192,18 @@ export default async function DashboardPage() {
           href="/watchlist"
           linkLabel={d.common.seeAll}
         />
-        {watchlist.length > 0 ? (
+        {watchlist.length > 0 || seriesWatchlist.length > 0 ? (
           <div className="-mx-1 flex gap-4 overflow-x-auto px-1 pb-2 pt-1 [scrollbar-width:thin] snap-x snap-mandatory md:mx-0 md:grid md:grid-cols-4 md:gap-5 md:overflow-visible md:px-0 md:pb-0 xl:grid-cols-5">
             {watchlist.map((movie) => (
               <div key={movie.id} className="w-[42vw] min-w-[150px] max-w-[220px] shrink-0 snap-start sm:w-[30vw] md:w-auto md:min-w-0 md:max-w-none">
                 <MovieCard movie={movie} locale={locale} />
               </div>
+            ))}
+            {seriesWatchlist.map((series) => (
+              <Link key={`series-${series.id}`} href={`/series/${series.id}`} className="group flex w-[42vw] min-w-[150px] max-w-[220px] shrink-0 snap-start flex-col gap-2.5 sm:w-[30vw] md:w-auto md:min-w-0 md:max-w-none">
+                <div className="relative aspect-[2/3] w-full overflow-hidden rounded-[4px] bg-white/5">{series.posterPath ? <Image src={tmdbPosterUrl(series.posterPath, "w500")!} alt={series.name} fill sizes="(max-width:640px) 50vw, 25vw" className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"/> : null}<span className="absolute left-2 top-2 rounded-md bg-black/70 px-2 py-1 text-[10px] font-semibold text-white">{isPt ? "Série" : "Series"}</span></div>
+                <div className="space-y-0.5 px-0.5"><p className="line-clamp-2 font-display text-[15px] font-medium leading-[1.3] text-white">{series.name}</p><p className="font-mono text-[11px] text-white/45">{series.firstAirDate?.getFullYear() ?? "—"}</p></div>
+              </Link>
             ))}
           </div>
         ) : (
