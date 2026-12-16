@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { Heart, Star, Trophy, Film, ArrowLeftRight, Clock } from "lucide-react";
+import { Heart, Star, Trophy, Film, ArrowLeftRight, Clock, Tv } from "lucide-react";
 import { getProfileAssetFlags, getProfileBySlug } from "@/server/profiles";
 import { getTop10BySlug } from "@/server/top10";
 import { listMovies } from "@/server/movies";
