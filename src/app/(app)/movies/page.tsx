@@ -123,7 +123,7 @@ export default async function MoviesPage({
         nextLabel={locale === "pt" ? "Próxima" : "Next"}
       />
       </div>}
-        series={<SeriesLibrary accountProfile={session?.profile ?? "nicolas"} canChooseProfile={session?.role === "admin"} embedded />}
+        series={<SeriesLibrary accountProfile={session?.profile ?? "nicolas"} canChooseProfile={session?.role === "admin"} embedded locale={locale} />}
       />
     </div>
   );
