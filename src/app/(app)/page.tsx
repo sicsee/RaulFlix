@@ -31,7 +31,7 @@ export default async function DashboardPage() {
   const isPt = locale === "pt";
 
   const featured = recentResult.items[0] ?? topRatedResult.items[0] ?? null;
-  const recent = recentResult.items.slice(0, 4);
+  const recent = recentResult.items.slice(0, 5);
   const watchlist = watchlistResult.items.slice(0, 4);
   const topRated = topRatedResult.items.filter((m) => m.id !== featured?.id).slice(0, 8);
 
