@@ -17,8 +17,8 @@ export const metadata = { title: "Home" };
 export const dynamic = "force-dynamic";
 
 export default async function DashboardPage() {
-  const [session, { locale, dict: d }, stats, recentResult, watchlistResult, topRatedResult, profiles, seriesResult, seriesWatchlist] = await Promise.all([
-    getCurrentSession(),
+  const session = await getCurrentSession();
+  const [{ locale, dict: d }, stats, recentResult, watchlistResult, topRatedResult, profiles, seriesResult, seriesWatchlist] = await Promise.all([
     getI18n(),
     getDashboardStats(),
     listMovies({ status: "WATCHED", sort: "recent", limit: 5 }),
