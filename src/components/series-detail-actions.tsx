@@ -33,7 +33,7 @@ export function SeriesDetailActions({ seriesId, entries, accountProfile, isAdmin
   }));
   const [together, setTogether] = useState(false);
   const [saving, setSaving] = useState(false);
-  const [top10Set, setTop10Set] = useState<Set<Profile>>(() => new Set(top10));
+  const [top10Set, setTop10Set] = useState<Set<Profile>>(() => new Set(top10.filter((slug): slug is Profile => slug === "nicolas" || slug === "ester")));
   const [top10Busy, setTop10Busy] = useState(false);
   const active = drafts[profile];
   const activeEntry = entryByProfile[profile];
@@ -84,7 +84,7 @@ export function SeriesDetailActions({ seriesId, entries, accountProfile, isAdmin
         });
         const result = await response.json();
         if (!response.ok) throw new Error(result.error || "Falha ao salvar a avaliação.");
-        return { profile: target, entry: result.entry as Entry };
+        return { profile: target, entry: { ...result.entry, profile: target } as Entry };
       }));
       setEntryByProfile((current) => ({ ...current, ...Object.fromEntries(savedEntries.map(({ profile: slug, entry }) => [slug, entry])) }));
       toast.success(together ? "Avaliação salva para os dois." : "Avaliação salva.");
@@ -171,7 +171,7 @@ export function SeriesDetailActions({ seriesId, entries, accountProfile, isAdmin
         <div className="grid grid-cols-2 items-center gap-2"><button type="button" onClick={() => void save()} className="inline-flex min-h-11 min-w-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border border-[#d8a86d]/30 bg-[#d8a86d]/14 px-2 py-2.5 text-xs font-medium text-[#f2d8b6] transition-colors hover:bg-[#d8a86d]/20 sm:gap-2 sm:px-3 sm:text-sm">{saving ? <LoaderCircle className="h-4 w-4 animate-spin"/> : <Save className="h-4 w-4"/>}{saving ? "Salvando..." : together ? "Salvar para os dois" : "Salvar avaliação"}</button><button type="button" onClick={() => void remove()} disabled={!activeEntry} className="inline-flex min-h-11 min-w-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border border-white/10 bg-white/[0.03] px-2 py-2.5 text-xs text-white/75 transition-colors hover:bg-white/[0.06] disabled:opacity-50 sm:gap-2 sm:px-3 sm:text-sm"><Trash2 className="h-4 w-4 shrink-0"/>Remover registro</button></div>
       </fieldset>
 
-      {!canEdit ? <p className="rounded-xl border border-white/[0.06] bg-white/[0.02] px-3 py-2.5 text-xs text-white/45">Somente leitura: este registro pertence a {profileData.find((item) => item.slug === profile)?.name}.</p> : <p className="text-xs leading-relaxed text-white/40">Você pode salvar só a nota, só o comentário ou apenas marcar a série como assistida ou quero ver.</p>}
+      {!canEdit ? <p className="rounded-xl border border-white/[0.06] bg-white/[0.02] px-3 py-2.5 text-xs text-white/45">Somente leitura: {activeEntry ? `este registro pertence a ${profileData.find((item) => item.slug === profile)?.name}.` : `você não pode editar o perfil ${profileData.find((item) => item.slug === profile)?.name}.`}</p> : <p className="text-xs leading-relaxed text-white/40">Você pode salvar só a nota, só o comentário ou apenas marcar a série como assistida ou quero ver.</p>}
     </section>
   );
 }

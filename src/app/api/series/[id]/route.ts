@@ -29,3 +29,16 @@ export async function PATCH(request: NextRequest, { params }: { params: Promise<
   });
   return NextResponse.json({ entry });
 }
+
+export async function DELETE(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
+  const token = (await cookies()).get(SESSION_COOKIE)?.value;
+  if (!(await verifySessionToken(token))) return NextResponse.json({ error: "UNAUTHORIZED" }, { status: 401 });
+  const profileSlug = request.nextUrl.searchParams.get("profile");
+  if (profileSlug !== "nicolas" && profileSlug !== "ester") return NextResponse.json({ error: "INVALID_PROFILE" }, { status: 400 });
+  if (!(await canEditProfileCookieValue(token, profileSlug))) return NextResponse.json({ error: "FORBIDDEN" }, { status: 403 });
+  const { id } = await params;
+  const profile = await prisma.profile.findUnique({ where: { slug: profileSlug } });
+  if (!profile) return NextResponse.json({ error: "PROFILE_NOT_FOUND" }, { status: 404 });
+  await prisma.seriesEntry.deleteMany({ where: { seriesId: id, profileId: profile.id } });
+  return NextResponse.json({ ok: true });
+}
