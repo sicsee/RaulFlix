@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type PointerEvent } from "react";
-import { Download, ImagePlus, Move, Share2, X, ZoomIn } from "lucide-react";
+import { ImagePlus, Move, Share2, X, ZoomIn } from "lucide-react";
 import { useToast } from "@/components/toast-provider";
 
 type Props = {
@@ -206,14 +206,22 @@ export function MovieStoryShare(props: Props) {
       ctx.restore();
 
       const blob = await new Promise<Blob>((resolve, reject) => canvas.toBlob((result) => result ? resolve(result) : reject(new Error("Falha ao gerar imagem")), "image/png"));
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement("a");
-      link.href = url;
-      link.download = `raulflix-${props.movieTitle.toLowerCase().replace(/[^a-z0-9]+/g, "-")}.png`;
-      link.click();
-      window.setTimeout(() => URL.revokeObjectURL(url), 1000);
-      toast.success("Imagem pronta para compartilhar.");
+      const fileName = `raulflix-${props.movieTitle.toLowerCase().replace(/[^a-z0-9]+/g, "-")}.png`;
+      const file = new File([blob], fileName, { type: "image/png" });
+      if (navigator.share && navigator.canShare?.({ files: [file] })) {
+        await navigator.share({ files: [file], title: `RaulFlix · ${props.movieTitle}` });
+        toast.success("Imagem compartilhada.");
+      } else {
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = fileName;
+        link.click();
+        window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+        toast.success("Imagem pronta para salvar ou compartilhar.");
+      }
     } catch (error) {
+      if (error instanceof Error && error.name === "AbortError") return;
       toast.error(error instanceof Error ? error.message : "Não foi possível gerar a imagem.");
     }
   }
@@ -230,12 +238,12 @@ export function MovieStoryShare(props: Props) {
         <Share2 className="h-4 w-4" /> Compartilhar nota
       </button>
       {open ? (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/80 p-3 backdrop-blur-sm sm:p-6" role="dialog" aria-modal="true" aria-label="Compartilhar avaliação">
-          <div className="flex max-h-[96dvh] w-full max-w-7xl flex-col overflow-hidden rounded-3xl border border-white/10 bg-[#111315] shadow-2xl md:flex-row">
-            <div className="flex min-h-0 flex-1 items-center justify-center overflow-auto bg-[#08090a] p-3 sm:p-6">
+        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/80 p-2 backdrop-blur-sm sm:p-6" role="dialog" aria-modal="true" aria-label="Compartilhar avaliação">
+          <div className="flex max-h-[96dvh] w-full max-w-7xl flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#111315] shadow-2xl sm:rounded-3xl md:flex-row">
+            <div className="flex min-h-0 flex-[0_0_auto] items-center justify-center overflow-hidden bg-[#08090a] p-2 sm:min-h-0 sm:flex-1 sm:overflow-auto sm:p-6">
               <div
                 ref={stageRef}
-                className="relative aspect-[9/16] w-full max-w-[320px] touch-none select-none overflow-hidden rounded-2xl border border-white/10 bg-[#111315] shadow-2xl md:max-w-[390px] xl:max-w-[430px]"
+                className="relative h-[43dvh] max-h-[520px] aspect-[9/16] w-auto max-w-full touch-none select-none overflow-hidden rounded-xl border border-white/10 bg-[#111315] shadow-2xl sm:h-auto sm:w-full sm:max-w-[320px] sm:rounded-2xl md:max-w-[390px] xl:max-w-[430px]"
                 onPointerMove={moveDrag}
                 onPointerUp={endDrag}
                 onPointerCancel={endDrag}
@@ -263,7 +271,7 @@ export function MovieStoryShare(props: Props) {
                 {target === "background" ? <div className="pointer-events-none absolute left-1/2 top-3 -translate-x-1/2 rounded-full bg-black/50 px-3 py-1 text-[10px] text-white/75">Arraste para ajustar o fundo</div> : <div className="pointer-events-none absolute left-1/2 top-3 -translate-x-1/2 rounded-full bg-black/50 px-3 py-1 text-[10px] text-white/75">Arraste para mover o conteúdo</div>}
               </div>
             </div>
-            <div className="w-full shrink-0 overflow-y-auto border-t border-white/10 p-4 sm:p-6 md:w-96 md:border-l md:border-t-0">
+            <div className="max-h-[48dvh] w-full shrink-0 overflow-y-auto border-t border-white/10 p-3 sm:max-h-none sm:p-6 md:w-96 md:border-l md:border-t-0">
               <div className="flex items-center justify-between">
                 <div><p className="text-xs uppercase tracking-[.18em] text-[#A9A198]">Prévia do story</p><h2 className="mt-1 text-lg font-semibold text-white">Ajuste a composição</h2></div>
                 <button type="button" onClick={() => setOpen(false)} className="rounded-lg p-2 text-white/60 hover:bg-white/10 hover:text-white" aria-label="Fechar"><X className="h-5 w-5" /></button>
@@ -283,8 +291,8 @@ export function MovieStoryShare(props: Props) {
                 <input id="story-background" type="file" accept="image/*" className="sr-only" onChange={(event) => chooseBackground(event.target.files?.[0])} />
                 {customBackground ? <button type="button" onClick={() => { if (customBackground.startsWith("blob:")) URL.revokeObjectURL(customBackground); setCustomBackground(null); setBackgroundTransform(initialTransform); }} className="w-full text-center text-xs text-[#E8C97A]">Voltar à imagem do filme</button> : null}
               </div>
-              <button type="button" onClick={() => void downloadCard()} className="mt-6 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#E8B84E] px-4 text-sm font-semibold text-[#171512] transition hover:bg-[#f0c665]"><Download className="h-4 w-4" /> Baixar imagem</button>
-              <p className="mt-3 text-center text-[11px] leading-relaxed text-white/40">Depois, abra o Instagram e adicione a imagem ao story.</p>
+              <button type="button" onClick={() => void downloadCard()} className="mt-4 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#E8B84E] px-4 text-sm font-semibold text-[#171512] transition hover:bg-[#f0c665]"><Share2 className="h-4 w-4" /> Compartilhar / salvar imagem</button>
+              <p className="mt-3 text-center text-[11px] leading-relaxed text-white/40">No menu do celular, escolha Instagram ou Salvar Imagem.</p>
             </div>
           </div>
         </div>

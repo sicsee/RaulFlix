@@ -42,6 +42,28 @@ export type TmdbSearchResponse = {
   total_results: number;
 };
 
+export type TmdbTvSummary = {
+  id: number;
+  name: string;
+  original_name: string;
+  overview: string;
+  poster_path: string | null;
+  backdrop_path: string | null;
+  first_air_date: string;
+  vote_average: number;
+  original_language: string;
+};
+
+export async function searchTv(query: string, page = 1, language = "pt-BR") {
+  const q = query.trim();
+  if (!q) return { page: 1, results: [], total_pages: 0, total_results: 0 };
+  return tmdbFetch<{ page: number; results: TmdbTvSummary[]; total_pages: number; total_results: number }>("/search/tv", { query: q, page }, language);
+}
+
+export async function getTvDetails(tmdbId: number, language = "pt-BR") {
+  return tmdbFetch<TmdbTvSummary & { number_of_seasons?: number | null }>(`/tv/${tmdbId}`, {}, language);
+}
+
 async function tmdbFetch<T>(
   path: string,
   params: Record<string, string | number | undefined> = {},

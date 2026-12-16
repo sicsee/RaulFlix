@@ -65,8 +65,8 @@ export function AppShell({
     { href: "/", label: dict.nav.home, icon: Home, match: (p: string) => p === "/" },
     { href: "/movies", label: dict.nav.movies, icon: Film, match: (p: string) => p.startsWith("/movies") },
     { href: "/add", label: dict.nav.addMovie, icon: Plus, match: (p: string) => p === "/add", accent: true },
-    { href: "/watchlist", label: dict.nav.watchlist, icon: Bookmark, match: (p: string) => p.startsWith("/watchlist") },
     { href: "/lists", label: locale === "pt" ? "Listas" : "Lists", icon: List, match: (p: string) => p.startsWith("/lists") },
+    { href: "/settings", label: dict.nav.settings, icon: Settings, match: (p: string) => p.startsWith("/settings") },
   ];
 
   async function handleLogout() {

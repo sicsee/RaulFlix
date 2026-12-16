@@ -82,6 +82,7 @@ export function MoviesFilters({ locale, basePath, genres, showWatchedBy = false,
   );
 
   return (
+    <div className="flex min-w-0 flex-col items-end gap-1">
     <div className={`panel min-w-0 p-0 ${filtersOpen ? "w-full" : "w-fit max-w-full"} ${filtersOpen ? "" : "h-11"}`}>
       <div className={`flex ${filtersOpen ? "min-h-11" : "h-full"} items-center justify-between gap-3 px-2`}>
         <div className="flex items-center gap-2">
@@ -98,16 +99,6 @@ export function MoviesFilters({ locale, basePath, genres, showWatchedBy = false,
           </button>
           {pending && <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#d7a85b]" />}
         </div>
-        {hasFilters && (
-          <button
-            type="button"
-            onClick={clearAll}
-            className="inline-flex h-9 items-center gap-1.5 rounded-xl px-3 text-xs text-white/45 transition hover:bg-white/[0.05] hover:text-white"
-          >
-            <X size={13} />
-            {labels.clear}
-          </button>
-        )}
       </div>
 
       <div
@@ -171,6 +162,8 @@ export function MoviesFilters({ locale, basePath, genres, showWatchedBy = false,
           <option value="watched_desc">{labels.sortWatched}</option>
         </select>
       </div>
+      </div>
+      {hasFilters && <button type="button" onClick={clearAll} className="inline-flex h-9 items-center gap-1.5 rounded-xl px-3 text-xs text-white/45 transition hover:bg-white/[0.05] hover:text-white"><X size={13} />{labels.clear}</button>}
     </div>
   );
 }

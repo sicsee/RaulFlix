@@ -31,6 +31,8 @@ model Profile {
   watchlist  WatchlistItem[]
   top10      Top10Item[]
   savedCuratedLists SavedCuratedList[]
+  seriesEntries SeriesEntry[]
+  seriesTop10 SeriesTop10Item[]
 
   @@map("profiles")
 }
@@ -64,6 +66,64 @@ model Movie {
   @@index([releaseDate])
   @@index([createdAt])
   @@map("movies")
+}
+
+model TvSeries {
+  id               String            @id @default(cuid())
+  tmdbId           Int               @unique
+  name             String
+  originalName     String?
+  overview         String?
+  posterPath       String?
+  backdropPath     String?
+  firstAirDate     DateTime?
+  numberOfSeasons  Int?
+  originalLanguage String?
+  voteAverageTmdb  Decimal?           @db.Decimal(4, 3)
+  createdAt        DateTime           @default(now())
+  updatedAt        DateTime           @updatedAt
+  entries          SeriesEntry[]
+  top10            SeriesTop10Item[]
+
+  @@index([name])
+  @@index([firstAirDate])
+  @@map("tv_series")
+}
+
+model SeriesEntry {
+  id          String           @id @default(cuid())
+  seriesId    String
+  profileId   String
+  status      MovieEntryStatus @default(WATCHED)
+  rating      Decimal?         @db.Decimal(3, 1)
+  watchedDate DateTime?
+  reviewShort String?
+  isFavorite  Boolean          @default(false)
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @updatedAt
+  series      TvSeries         @relation(fields: [seriesId], references: [id], onDelete: Cascade)
+  profile     Profile          @relation(fields: [profileId], references: [id], onDelete: Cascade)
+
+  @@unique([seriesId, profileId])
+  @@index([profileId, status])
+  @@index([watchedDate])
+  @@map("series_entries")
+}
+
+model SeriesTop10Item {
+  id        String   @id @default(cuid())
+  profileId String
+  seriesId  String
+  rank      Int
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  profile   Profile  @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  series    TvSeries @relation(fields: [seriesId], references: [id], onDelete: Cascade)
+
+  @@unique([profileId, seriesId])
+  @@unique([profileId, rank])
+  @@index([profileId, rank])
+  @@map("series_top10_items")
 }
 
 model Genre {
