@@ -57,7 +57,7 @@ export default async function FinalCutPage({
   const monthLabel = new Intl.DateTimeFormat(isPt ? "pt-BR" : "en-US", { month: "long", year: "numeric", timeZone: "UTC" }).format(selectedMonth);
   const periodOptions = Array.from({ length: 12 }, (_, index) => new Date(Date.UTC(latestMonth.getUTCFullYear(), latestMonth.getUTCMonth() - index, 1)));
   const average = data.averageRating == null ? "—" : formatRating(data.averageRating);
-  const longestMovie = [...data.movies].sort((a, b) => (b.runtime ?? 0) - (a.runtime ?? 0))[0];
+  const longestMovie = data.movies.filter((entry) => entry.mediaType !== "tv").sort((a, b) => (b.runtime ?? 0) - (a.runtime ?? 0))[0];
   const backgroundImagePath = data.backgroundMovie?.backdropPath ?? data.backgroundMovie?.posterPath ?? null;
 
   return (
@@ -78,7 +78,7 @@ export default async function FinalCutPage({
             <h1 className="font-display mt-3 max-w-2xl text-[2.6rem] font-semibold leading-[.98] tracking-[-.045em] text-[#F5F1EB] sm:text-7xl">{isPt ? "Meu mês em filmes" : "My month in films"}<span className="text-[#E8B84E]">.</span></h1>
             <p className="mt-3 text-sm text-white/65 sm:mt-4 sm:text-lg">{data.profileName}{isPt ? " em filmes, no último mês." : " in movies, last month."}</p>
             <div className="mt-6 grid grid-cols-3 gap-3 sm:mt-7 sm:flex sm:flex-wrap sm:items-end sm:gap-x-8 sm:gap-y-5">
-              <div className="min-w-0"><p className="font-display text-4xl font-semibold leading-none text-white sm:text-7xl">{data.watchedCount}</p><p className="mt-2 text-[9px] uppercase leading-tight tracking-[.1em] text-white/50 sm:text-xs sm:tracking-[.15em]">{isPt ? "filmes assistidos" : "films watched"}</p></div>
+              <div className="min-w-0"><p className="font-display text-4xl font-semibold leading-none text-white sm:text-7xl">{data.watchedCount}</p><p className="mt-2 text-[9px] uppercase leading-tight tracking-[.1em] text-white/50 sm:text-xs sm:tracking-[.15em]">{isPt ? "títulos assistidos" : "titles watched"}</p></div>
               <div className="min-w-0"><p className="font-display truncate text-2xl font-semibold text-[#E8C97A] sm:text-3xl">{average}</p><p className="mt-2 text-[9px] uppercase leading-tight tracking-[.1em] text-white/50 sm:text-xs sm:tracking-[.15em]">{isPt ? "nota média /10" : "average rating /10"}</p></div>
               <div className="min-w-0"><p className="font-display truncate text-2xl font-semibold text-white sm:text-3xl">{formatMinutes(data.totalMinutes, locale)}</p><p className="mt-2 text-[9px] uppercase leading-tight tracking-[.1em] text-white/50 sm:text-xs sm:tracking-[.15em]">{isPt ? "tempo de tela" : "screen time"}</p></div>
             </div>
@@ -121,7 +121,7 @@ export default async function FinalCutPage({
 
           <section className="space-y-4">
             <div><p className="text-xs font-semibold uppercase tracking-[.2em] text-white/40">{isPt ? "Em destaque" : "In the spotlight"}</p><h2 className="font-display mt-2 text-2xl font-semibold text-white">{isPt ? "Os favoritos do mês" : "The month's favorites"}</h2></div>
-            {data.topMovies.length ? <div className="grid gap-4 sm:grid-cols-3">{data.topMovies.map((movie, index) => <Link key={movie.id} href={`/movies/${movie.id}`} className="group flex items-center gap-4 rounded-2xl border border-white/[0.07] bg-[#15171b] p-3 transition hover:border-white/15 hover:bg-white/[0.04]">
+            {data.topMovies.length ? <div className="grid gap-4 sm:grid-cols-3">{data.topMovies.map((movie, index) => <Link key={`${movie.mediaType ?? "movie"}-${movie.id}`} href={movie.mediaType === "tv" ? `/series/${movie.id}` : `/movies/${movie.id}`} className="group flex items-center gap-4 rounded-2xl border border-white/[0.07] bg-[#15171b] p-3 transition hover:border-white/15 hover:bg-white/[0.04]">
               <span className="font-display w-7 text-center text-2xl font-semibold text-[#E8C97A]">{index + 1}</span>
               <div className="relative aspect-[2/3] w-16 shrink-0 overflow-hidden rounded-lg bg-black/30">{movie.posterPath ? <Image src={`https://image.tmdb.org/t/p/w185${movie.posterPath}`} alt="" fill className="object-cover transition group-hover:scale-105" sizes="64px" /> : null}</div>
               <div className="min-w-0"><p className="line-clamp-2 font-medium text-white">{movie.title}</p><p className="mt-1 text-xs text-white/45">{movie.releaseYear ?? "—"}</p><p className="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-[#E8C97A]"><Star className="h-3 w-3 fill-current" />{movie.rating == null ? "—" : formatRating(movie.rating)}<span className="text-xs font-normal text-white/40">/10</span></p></div>
@@ -130,7 +130,7 @@ export default async function FinalCutPage({
 
           <section className="space-y-4">
             <div><p className="text-xs font-semibold uppercase tracking-[.2em] text-white/40">{isPt ? "A linha do tempo" : "The timeline"}</p><h2 className="font-display mt-2 text-2xl font-semibold text-white">{isPt ? "O que você assistiu" : "What you watched"}</h2></div>
-            <div className="divide-y divide-white/[0.06] rounded-2xl border border-white/[0.07] bg-[#15171b] px-4 sm:px-6">{data.latestMovies.map((movie) => <Link key={movie.id} href={`/movies/${movie.id}`} className="flex items-center gap-4 py-4">
+            <div className="divide-y divide-white/[0.06] rounded-2xl border border-white/[0.07] bg-[#15171b] px-4 sm:px-6">{data.latestMovies.map((movie) => <Link key={`${movie.mediaType ?? "movie"}-${movie.id}`} href={movie.mediaType === "tv" ? `/series/${movie.id}` : `/movies/${movie.id}`} className="flex items-center gap-4 py-4">
               <span className="w-14 shrink-0 text-xs text-white/40">{formatWatchedDate(movie.watchedAt, locale)}</span>
               <span className="min-w-0 flex-1 truncate text-sm font-medium text-white">{movie.title}</span>
               {movie.rating != null ? <span className="inline-flex shrink-0 items-center gap-1 text-sm text-[#E8C97A]"><Star className="h-3 w-3 fill-current" />{formatRating(movie.rating)}</span> : <span className="text-xs text-white/30">—</span>}

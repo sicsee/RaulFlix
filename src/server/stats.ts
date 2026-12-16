@@ -6,6 +6,7 @@ import { PROFILE_COLORS } from "@/lib/constants";
 
 export type FinalCutMovie = {
   id: string;
+  mediaType?: "movie" | "tv";
   title: string;
   posterPath: string | null;
   backdropPath: string | null;
@@ -40,7 +41,7 @@ export async function getMonthlyFinalCut(
 
   const start = new Date(Date.UTC(month.getUTCFullYear(), month.getUTCMonth(), 1));
   const end = new Date(Date.UTC(month.getUTCFullYear(), month.getUTCMonth() + 1, 1));
-  const [entries, favoriteBackground] = await Promise.all([prisma.movieEntry.findMany({
+  const [entries, seriesEntries, favoriteBackground] = await Promise.all([prisma.movieEntry.findMany({
     where: {
       profileId: profile.id,
       status: "WATCHED",
@@ -50,7 +51,7 @@ export async function getMonthlyFinalCut(
       ],
     },
     include: { movie: { include: { genres: { include: { genre: true } } } } },
-  }), prisma.movieEntry.findFirst({
+  }), prisma.seriesEntry.findMany({ where: { profileId: profile.id, status: "WATCHED", OR: [{ watchedDate: { gte: start, lt: end } }, { watchedDate: null, createdAt: { gte: start, lt: end } }] }, include: { series: true } }), prisma.movieEntry.findFirst({
     where: { profileId: profile.id, isFavorite: true },
     orderBy: [{ rating: "desc" }, { updatedAt: "desc" }],
     include: { movie: true },
@@ -68,7 +69,21 @@ export async function getMonthlyFinalCut(
     genres: entry.movie.genres.map((item) => item.genre.name),
   })).sort((a, b) => b.watchedAt.getTime() - a.watchedAt.getTime());
 
-  const ratedMovies = movies.filter((movie): movie is FinalCutMovie & { rating: number } => movie.rating != null);
+  const series: FinalCutMovie[] = seriesEntries.map((entry) => ({
+    id: entry.series.id,
+    mediaType: "tv",
+    title: entry.series.name,
+    posterPath: entry.series.posterPath,
+    backdropPath: entry.series.backdropPath,
+    releaseYear: entry.series.firstAirDate?.getFullYear() ?? null,
+    runtime: null,
+    rating: entry.rating == null ? null : Number(entry.rating),
+    watchedAt: entry.watchedDate ?? entry.createdAt,
+    genres: [],
+  }));
+  const allEntries = [...movies, ...series].sort((a, b) => b.watchedAt.getTime() - a.watchedAt.getTime());
+
+  const ratedMovies = allEntries.filter((movie): movie is FinalCutMovie & { rating: number } => movie.rating != null);
   const averageRating = ratedMovies.length
     ? ratedMovies.reduce((sum, movie) => sum + movie.rating, 0) / ratedMovies.length
     : null;
@@ -87,14 +102,14 @@ export async function getMonthlyFinalCut(
   return {
     slug,
     profileName: profile.displayName,
-    movies,
-    watchedCount: movies.length,
+    movies: allEntries,
+    watchedCount: allEntries.length,
     totalMinutes: movies.reduce((sum, movie) => sum + (movie.runtime ?? 0), 0),
     averageRating,
-    daysWatched: new Set(movies.map((movie) => movie.watchedAt.toISOString().slice(0, 10))).size,
+    daysWatched: new Set(allEntries.map((movie) => movie.watchedAt.toISOString().slice(0, 10))).size,
     favoriteGenres,
     topMovies,
-    latestMovies: movies.slice(0, 5),
+    latestMovies: allEntries.slice(0, 5),
     backgroundMovie: favoriteBackground
       ? { posterPath: favoriteBackground.movie.posterPath, backdropPath: favoriteBackground.movie.backdropPath }
       : ratedMovies[0]
