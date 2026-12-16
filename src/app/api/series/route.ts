@@ -19,6 +19,7 @@ export async function GET(request: NextRequest) {
   if (!profile) return NextResponse.json({ error: "PROFILE_NOT_FOUND" }, { status: 404 });
   const status = request.nextUrl.searchParams.get("status");
   const q = request.nextUrl.searchParams.get("q")?.trim();
+  const language = request.nextUrl.searchParams.get("lang") === "en-US" ? "en-US" : "pt-BR";
   const where = {
     entries: {
       some: {
@@ -32,6 +33,17 @@ export async function GET(request: NextRequest) {
     prisma.tvSeries.findMany({ where, orderBy: [{ name: "asc" }], select: { id: true, tmdbId: true, name: true, overview: true, posterPath: true, firstAirDate: true, entries: { where: { status: { in: ["WATCHED", "WATCHLIST"] } }, select: { status: true, rating: true, profile: { select: { slug: true, displayName: true, themeColor: true, avatarUrl: true } } } } } }),
     request.nextUrl.searchParams.get("includeTop10") === "true" ? prisma.seriesTop10Item.findMany({ where: { profileId: profile.id }, include: { series: true }, orderBy: { rank: "asc" } }) : Promise.resolve([]),
   ]);
+  if (language === "en-US") {
+    const localized = await Promise.all(series.map(async (item) => {
+      try {
+        const details = await getTvDetails(item.tmdbId, language);
+        return { ...item, name: details.name || item.name };
+      } catch {
+        return item;
+      }
+    }));
+    return NextResponse.json({ series: localized, top10 });
+  }
   return NextResponse.json({ series, top10 });
 }
 
