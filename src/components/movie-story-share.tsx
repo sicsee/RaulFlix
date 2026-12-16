@@ -209,8 +209,20 @@ export function MovieStoryShare(props: Props) {
       const fileName = `raulflix-${props.movieTitle.toLowerCase().replace(/[^a-z0-9]+/g, "-")}.png`;
       const file = new File([blob], fileName, { type: "image/png" });
       if (navigator.share && navigator.canShare?.({ files: [file] })) {
-        await navigator.share({ files: [file], title: `RaulFlix · ${props.movieTitle}` });
-        toast.success("Imagem compartilhada.");
+        try {
+          await navigator.share({ files: [file], title: `RaulFlix · ${props.movieTitle}` });
+          toast.success("Imagem compartilhada.");
+        } catch (shareError) {
+          if (shareError instanceof Error && shareError.name === "AbortError") return;
+          if (!(shareError instanceof Error) || shareError.name !== "SecurityError") throw shareError;
+          const fallbackUrl = URL.createObjectURL(blob);
+          const fallbackLink = document.createElement("a");
+          fallbackLink.href = fallbackUrl;
+          fallbackLink.download = fileName;
+          fallbackLink.click();
+          window.setTimeout(() => URL.revokeObjectURL(fallbackUrl), 1000);
+          toast.info("Este navegador bloqueou o compartilhamento nesta conexão. A imagem foi baixada para você compartilhar manualmente.");
+        }
       } else {
         const url = URL.createObjectURL(blob);
         const link = document.createElement("a");

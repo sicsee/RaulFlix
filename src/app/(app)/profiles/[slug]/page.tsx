@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import { Heart, Star, Trophy, Film, ArrowLeftRight, Clock } from "lucide-react";
 import { getProfileAssetFlags, getProfileBySlug } from "@/server/profiles";
@@ -10,6 +11,7 @@ import { MovieCard } from "@/components/movie-card";
 import { ProfileTop10 } from "@/components/profile-top10";
 import { tmdbPosterUrl } from "@/lib/tmdb-image";
 import { getCurrentSession } from "@/lib/auth";
+import { prisma } from "@/lib/db";
 
 export const dynamic = "force-dynamic";
 
@@ -41,8 +43,10 @@ export default async function ProfilePage({
   if (profile.slug !== "nicolas" && profile.slug !== "ester") notFound();
   const profileSlug = profile.slug;
 
-  const [top10, ratings, favorites, allMovies] = await Promise.all([
+  const [top10, seriesTop10, allSeries, ratings, favorites, allMovies] = await Promise.all([
     getTop10BySlug(slug),
+    prisma.seriesTop10Item.findMany({ where: { profile: { slug } }, include: { series: true }, orderBy: { rank: "asc" } }),
+    prisma.tvSeries.findMany({ orderBy: { name: "asc" }, select: { id: true, name: true, posterPath: true, firstAirDate: true } }),
     listMovies({ profile: profileSlug, status: "WATCHED", sort: "rating_desc", pageSize: 100 }),
     listMovies({ favoritedBy: profileSlug, sort: "recent", pageSize: 12 }),
     listMovies({ sort: "title_asc", pageSize: 500 }),
@@ -123,6 +127,11 @@ export default async function ProfilePage({
           </div>
         ))}
       </section>
+
+      <section className="space-y-5">
+        <div className="flex items-center justify-between gap-4"><div><p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-white/35">RaulFlix</p><h2 className="font-display mt-2 text-2xl font-semibold text-[var(--foreground)]">Top 10 de séries</h2></div><span className="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 text-xs tabular-nums text-white/60">{seriesTop10.length}/10</span></div>
+        <ProfileTop10 slug={profileSlug} canEdit={canEdit} mediaType="series" initial={seriesTop10.map(({ series }) => ({ id: series.id, title: series.name, releaseYear: series.firstAirDate?.getFullYear() ?? null, posterUrl: tmdbPosterUrl(series.posterPath, "w342") }))} candidates={allSeries.map((series) => ({ id: series.id, title: series.name, releaseYear: series.firstAirDate?.getFullYear() ?? null, posterUrl: tmdbPosterUrl(series.posterPath, "w342") }))} labels={{ title: "Top 10 de séries", empty: isPt ? "Adicione séries ao seu Top 10." : "Add series to your Top 10.", add: isPt ? "Adicionar série" : "Add series", save: isPt ? "Salvar Top 10" : "Save Top 10", saving: isPt ? "Salvando..." : "Saving...", searchPlaceholder: isPt ? "Buscar séries..." : "Search series...", noResults: isPt ? "Nenhuma série encontrada." : "No series found.", remove: isPt ? "Remover do Top 10" : "Remove from Top 10", dragHint: isPt ? "Arraste para ordenar do 1 ao 10." : "Drag to rank from 1 to 10.", readOnly: isPt ? "Visualização somente leitura." : "Read-only view.", limitReached: isPt ? "Limite de 10 séries atingido." : "10 series limit reached.", saved: isPt ? "Top 10 de séries salvo." : "Series Top 10 saved.", saveFailed: isPt ? "Não foi possível salvar o Top 10 de séries." : "Could not save series Top 10."}} />
+      </section>
       {/* Top 10 */}
       <section className="space-y-5">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
@@ -154,7 +163,7 @@ export default async function ProfilePage({
             id: it.movie.id,
             title: it.movie.title,
             originalTitle: it.movie.originalTitle,
-            posterUrl: tmdbPosterUrl(it.movie.posterPath, "w185"),
+            posterUrl: tmdbPosterUrl(it.movie.posterPath, "w342"),
             releaseYear: it.movie.releaseYear,
           }))}
           candidates={allMovies.items
@@ -163,7 +172,7 @@ export default async function ProfilePage({
               id: m.id,
               title: m.title,
               originalTitle: m.originalTitle,
-              posterUrl: tmdbPosterUrl(m.posterPath, "w185"),
+              posterUrl: tmdbPosterUrl(m.posterPath, "w342"),
               releaseYear: m.releaseYear,
             }))}
           labels={{
@@ -271,3 +280,5 @@ export default async function ProfilePage({
     </div>
   );
 }
+
+

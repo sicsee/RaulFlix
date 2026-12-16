@@ -100,6 +100,8 @@ export function MoviesFilters({ locale, basePath, genres, showWatchedBy = false,
           {pending && <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#d7a85b]" />}
         </div>
       </div>
+      {hasFilters && <button type="button" onClick={clearAll} className="inline-flex min-h-9 items-center gap-1.5 rounded-xl px-3 text-xs text-white/45 transition hover:bg-white/[0.05] hover:text-white"><X size={13} />{labels.clear}</button>}
+      </div>
 
       <div
         id="movies-filter-options"
@@ -161,7 +163,6 @@ export function MoviesFilters({ locale, basePath, genres, showWatchedBy = false,
           <option value="rating_desc">{labels.sortRating}</option>
           <option value="watched_desc">{labels.sortWatched}</option>
         </select>
-      </div>
       </div>
       {hasFilters && <button type="button" onClick={clearAll} className="inline-flex h-9 items-center gap-1.5 rounded-xl px-3 text-xs text-white/45 transition hover:bg-white/[0.05] hover:text-white"><X size={13} />{labels.clear}</button>}
     </div>

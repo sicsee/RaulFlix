@@ -6,6 +6,11 @@ import type { MovieSort } from "@/lib/types";
 import { MovieCard } from "@/components/movie-card";
 import { MoviesFilters } from "@/components/movies-filters";
 import { Pagination } from "@/components/pagination";
+import { SeriesLibrary } from "@/components/series-library";
+import { getCurrentSession } from "@/lib/auth";
+import { CatalogTypeSwitch } from "@/components/catalog-type-switch";
+import { prisma } from "@/lib/db";
+import { AddCatalogButton } from "@/components/add-catalog-button";
 
 export const dynamic = "force-dynamic";
 
@@ -32,6 +37,7 @@ export default async function MoviesPage({
 }) {
   const sp = await searchParams;
   const { t, locale } = await getI18n();
+  const session = await getCurrentSession();
 
   const rawSort = typeof sp.sort === "string" ? sp.sort : "recent";
   const sort = SORTS[rawSort] ?? "recent";
@@ -52,34 +58,24 @@ export default async function MoviesPage({
     pageSize: 24,
   };
 
-  const [{ items, total, page, pageSize }, genres] = await Promise.all([
+  const [{ items, total, page, pageSize }, genres, seriesTotal] = await Promise.all([
     listMovies({ ...filters, status: "WATCHED" }),
     listDistinctGenres(),
+    prisma.tvSeries.count(),
   ]);
   const totalPages = Math.max(1, Math.ceil(total / pageSize));
 
   return (
     <div className="space-y-6">
-      <header className="page-header flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <p className="section-kicker">{t.nav.movies}</p>
-          <h1 className="font-display mt-3 text-[clamp(2rem,4.5vw,3.4rem)] font-bold tracking-[-0.03em] text-[#f5f1ea]">
-            {t.movies_page.title}
-          </h1>
-          <p className="mt-2 text-sm text-white/45">
-            {total} {t.movies_page.countLabel}
-          </p>
-        </div>
-      </header>
-
-      <div className="flex items-start justify-between gap-3">
-        <Link
-          href="/add"
-          className="inline-flex h-11 shrink-0 items-center gap-2 rounded-xl bg-[#e6b15c] px-3.5 text-sm font-semibold text-[#120f0a] shadow-[0_8px_24px_rgba(230,177,92,0.18)] transition hover:bg-[#f0c06f]"
-        >
-          <Plus size={16} />
-          {t.nav.addMovie}
-        </Link>
+      <CatalogTypeSwitch
+        moviesTitle={t.movies_page.title}
+        moviesKicker={t.nav.movies}
+        moviesCount={`${total} ${t.movies_page.countLabel}`}
+        seriesTitle={locale === "pt" ? "Nossas Séries" : "Our Series"}
+        seriesKicker={locale === "pt" ? "NOSSAS SÉRIES" : "OUR SERIES"}
+        seriesCount={`${seriesTotal} ${locale === "pt" ? "séries no catálogo" : "series in the catalog"}`}
+        movies={<div className="space-y-6"><div className="flex items-start justify-between gap-3">
+        <AddCatalogButton href="/add" label={t.nav.addMovie} />
         <MoviesFilters
           locale={locale}
           genres={genres}
@@ -125,6 +121,9 @@ export default async function MoviesPage({
         searchParams={sp as Record<string, string | undefined>}
         previousLabel={locale === "pt" ? "Anterior" : "Previous"}
         nextLabel={locale === "pt" ? "Próxima" : "Next"}
+      />
+      </div>}
+        series={<SeriesLibrary accountProfile={session?.profile ?? "nicolas"} canChooseProfile={session?.role === "admin"} embedded />}
       />
     </div>
   );

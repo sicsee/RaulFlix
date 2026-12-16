@@ -10,24 +10,26 @@ import { ProfileAvatar } from "@/components/profile-avatar";
 import { tmdbBackdropUrl, tmdbPosterUrl } from "@/lib/tmdb-image";
 import { formatRating } from "@/lib/utils";
 import { getDashboardProfiles } from "@/server/profiles";
+import { prisma } from "@/lib/db";
 
 export const metadata = { title: "Home" };
 export const dynamic = "force-dynamic";
 
 export default async function DashboardPage() {
-  const [{ locale, dict: d }, stats, recentResult, watchlistResult, topRatedResult, profiles] = await Promise.all([
+  const [{ locale, dict: d }, stats, recentResult, watchlistResult, topRatedResult, profiles, seriesResult] = await Promise.all([
     getI18n(),
     getDashboardStats(),
     listMovies({ status: "WATCHED", sort: "recent", limit: 5 }),
     listMovies({ status: "WATCHLIST", sort: "recent", limit: 10 }),
     listMovies({ watchedByBoth: true, status: "WATCHED", sort: "rating_desc", limit: 10 }),
     getDashboardProfiles(),
+    prisma.tvSeries.findMany({ where: { entries: { some: { status: "WATCHED" } } }, take: 4, orderBy: { updatedAt: "desc" }, select: { id: true, name: true, posterPath: true, firstAirDate: true } }),
   ]);
   const isPt = locale === "pt";
 
   const featured = recentResult.items[0] ?? topRatedResult.items[0] ?? null;
-  const recent = recentResult.items.slice(0, 5);
-  const watchlist = watchlistResult.items.slice(0, 8);
+  const recent = recentResult.items.slice(0, 4);
+  const watchlist = watchlistResult.items.slice(0, 4);
   const topRated = topRatedResult.items.filter((m) => m.id !== featured?.id).slice(0, 8);
 
   const nicolasAvg = stats.nicolas?.avgRating != null ? formatRating(stats.nicolas.avgRating) : "-";
@@ -169,6 +171,11 @@ export default async function DashboardPage() {
             }
           />
         )}
+      </section>
+
+      <section className="space-y-5">
+        <SectionHeader eyebrow={isPt ? "Também estamos vendo" : "Also watching"} title={isPt ? "Séries" : "Series"} href="/movies#series" linkLabel={isPt ? "Ver séries" : "View series"} />
+        {seriesResult.length ? <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">{seriesResult.map((series) => <Link key={series.id} href={`/series/${series.id}`} className="group relative aspect-[2/3] overflow-hidden rounded-xl border border-white/10 bg-white/5">{series.posterPath ? <Image src={tmdbPosterUrl(series.posterPath, "w500")!} alt={series.name} fill sizes="(max-width:640px) 45vw, 22vw" className="object-cover transition duration-300 group-hover:scale-[1.03]" /> : null}<div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 to-transparent p-3 pt-12"><p className="truncate text-sm font-semibold text-white">{series.name}</p></div></Link>)}</div> : <Link href="/movies#series" className="panel block p-5 text-sm text-white/55 hover:text-white">{isPt ? "Adicione séries para elas aparecerem aqui." : "Add series to see them here."}</Link>}
       </section>
 
       {/* DISCOVER / SUGGESTIONS (TMDB) - client component, no function props */}

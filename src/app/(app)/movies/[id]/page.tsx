@@ -59,7 +59,7 @@ export default async function MovieDetailPage({
   return (
     <div className="-mx-4 -mt-6 sm:-mx-6 lg:-mx-8">
       {/* ── Hero ───────────────────────────────────────────────────── */}
-      <section className="relative min-h-[420px] overflow-hidden sm:min-h-[500px] lg:min-h-[560px]">
+      <section className="relative min-h-[340px] overflow-hidden sm:min-h-[410px] lg:min-h-[460px]">
         {backdrop ? (
           <Image
             src={backdrop}
@@ -75,7 +75,7 @@ export default async function MovieDetailPage({
         <div className="absolute inset-0 bg-gradient-to-t from-[#0E0D0C] via-[#0E0D0C]/60 to-[#0E0D0C]/10" />
         <div className="absolute inset-0 bg-gradient-to-r from-[#0E0D0C]/90 via-[#0E0D0C]/40 to-transparent" />
 
-        <div className="relative mx-auto flex min-h-[420px] max-w-[1400px] flex-col justify-end px-4 pb-8 pt-24 sm:min-h-[500px] sm:px-6 sm:pb-10 lg:min-h-[560px] lg:px-8">
+        <div className="relative mx-auto flex min-h-[340px] max-w-6xl flex-col justify-end px-4 pb-7 pt-20 sm:min-h-[410px] sm:px-6 sm:pb-8 lg:min-h-[460px] lg:px-8">
           <div className="flex flex-col gap-6 md:flex-row md:items-end md:gap-8">
             {/* Poster (desktop) */}
             <div className="hidden shrink-0 md:block">
@@ -191,7 +191,7 @@ export default async function MovieDetailPage({
       </section>
 
       {/* ── Content ────────────────────────────────────────────────── */}
-      <div className="mx-auto max-w-[1400px] px-4 py-8 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-6xl px-4 py-7 sm:px-6 lg:px-8">
         <div className="grid gap-8 lg:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)]">
           <div className="space-y-8">
             {movie.overview && (

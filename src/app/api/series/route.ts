@@ -6,7 +6,8 @@ import { prisma } from "@/lib/db";
 import { getTvDetails } from "@/lib/tmdb";
 import { z } from "zod";
 
-const createSchema = z.object({ tmdbId: z.number().int().positive(), profile: z.enum(["nicolas", "ester"]) });
+const entrySchema = z.object({ status: z.enum(["WATCHED", "WATCHLIST"]).optional(), rating: z.number().min(0).max(10).nullable().optional(), reviewShort: z.string().max(280).nullable().optional(), watchedDate: z.string().nullable().optional(), isFavorite: z.boolean().optional() }).optional();
+const createSchema = z.object({ tmdbId: z.number().int().positive(), mediaType: z.literal("tv").optional(), nicolas: entrySchema, ester: entrySchema, profile: z.enum(["nicolas", "ester"]).optional() });
 
 export async function GET(request: NextRequest) {
   const token = (await cookies()).get(SESSION_COOKIE)?.value;
@@ -28,11 +29,13 @@ export async function POST(request: NextRequest) {
   if (!session) return NextResponse.json({ error: "UNAUTHORIZED" }, { status: 401 });
   const parsed = createSchema.safeParse(await request.json().catch(() => null));
   if (!parsed.success) return NextResponse.json({ error: "INVALID_BODY" }, { status: 400 });
-  if (!(await canEditProfileCookieValue(token, parsed.data.profile))) return NextResponse.json({ error: "FORBIDDEN" }, { status: 403 });
+  const entries = parsed.data.profile
+    ? [{ slug: parsed.data.profile, data: { status: "WATCHLIST" as const } }]
+    : (["nicolas", "ester"] as const).flatMap((slug) => parsed.data[slug] ? [{ slug, data: parsed.data[slug]! }] : []);
+  if (!entries.length) return NextResponse.json({ error: "PROFILE_REQUIRED" }, { status: 400 });
+  for (const entry of entries) if (!(await canEditProfileCookieValue(token, entry.slug))) return NextResponse.json({ error: "FORBIDDEN" }, { status: 403 });
   try {
     const details = await getTvDetails(parsed.data.tmdbId);
-    const profile = await prisma.profile.findUnique({ where: { slug: parsed.data.profile } });
-    if (!profile) return NextResponse.json({ error: "PROFILE_NOT_FOUND" }, { status: 404 });
     const series = await prisma.tvSeries.upsert({
       where: { tmdbId: details.id },
       update: {},
@@ -45,10 +48,21 @@ export async function POST(request: NextRequest) {
         voteAverageTmdb: typeof details.vote_average === "number" ? details.vote_average : null,
       },
     });
-    await prisma.seriesEntry.upsert({
-      where: { seriesId_profileId: { seriesId: series.id, profileId: profile.id } },
-      update: {}, create: { seriesId: series.id, profileId: profile.id, status: "WATCHLIST" },
-    });
+    for (const entry of entries) {
+      const profile = await prisma.profile.findUnique({ where: { slug: entry.slug } });
+      if (!profile) continue;
+      await prisma.seriesEntry.upsert({
+        where: { seriesId_profileId: { seriesId: series.id, profileId: profile.id } },
+        update: {
+          ...(entry.data.status ? { status: entry.data.status } : {}),
+          ...(entry.data.rating !== undefined ? { rating: entry.data.rating } : {}),
+          ...(entry.data.reviewShort !== undefined ? { reviewShort: entry.data.reviewShort } : {}),
+          ...(entry.data.watchedDate !== undefined ? { watchedDate: entry.data.watchedDate ? new Date(entry.data.watchedDate) : null } : {}),
+          ...(entry.data.isFavorite !== undefined ? { isFavorite: entry.data.isFavorite } : {}),
+        },
+        create: { seriesId: series.id, profileId: profile.id, status: entry.data.status ?? "WATCHLIST", rating: entry.data.rating ?? null, reviewShort: entry.data.reviewShort ?? null, watchedDate: entry.data.watchedDate ? new Date(entry.data.watchedDate) : null, isFavorite: entry.data.isFavorite ?? false },
+      });
+    }
     return NextResponse.json({ series });
   } catch (error) {
     const message = error instanceof Error ? error.message : "TMDB_ERROR";

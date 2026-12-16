@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getCurrentSession } from "@/lib/auth";
 
-const SIZES = new Set(["w500", "w780", "w1280", "original"]);
+const SIZES = new Set(["w185", "w342", "w500", "w780", "w1280", "original"]);
 
 export async function GET(request: NextRequest) {
   if (!(await getCurrentSession())) return NextResponse.json({ error: "UNAUTHORIZED" }, { status: 401 });

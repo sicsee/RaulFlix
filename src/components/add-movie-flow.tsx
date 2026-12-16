@@ -38,6 +38,7 @@ type SearchResult = {
   backdrop_path: string | null;
   release_date: string;
   vote_average: number;
+  media_type?: "movie" | "tv";
 };
 
 type MovieDetails = {
@@ -213,21 +214,36 @@ function makeDefaultDraft(status: EntryStatus = "WATCHED"): Draft {
 export function AddMovieFlow({
   locale,
   initialStatus = "WATCHED",
+  initialMediaType = "movie",
   accountProfile,
   isAdmin,
 }: {
   locale: string;
   initialStatus?: EntryStatus;
+  initialMediaType?: "movie" | "tv";
   accountProfile: ProfileSlug;
   isAdmin: boolean;
 }) {
   const toast = useToast();
-  const t = locale === "pt" || locale.startsWith("pt-") ? pt : en;
+  const baseText = locale === "pt" || locale.startsWith("pt-") ? pt : en;
   const router = useRouter();
   const searchParams = useSearchParams();
   const prefillTmdbId = searchParams.get("tmdbId");
 
   const [q, setQ] = useState("");
+  const [mediaType, setMediaType] = useState<"movie" | "tv">(initialMediaType);
+  const t: T = mediaType === "tv" ? {
+    ...baseText,
+    searchTitle: locale.startsWith("pt") ? "Adicionar série" : "Add series",
+    searchSubtitle: locale.startsWith("pt") ? "Busque no TMDB, escolha a série e registre as notas de cada perfil." : "Search TMDB, pick a series and record each profile's notes.",
+    selected: locale.startsWith("pt") ? "Série selecionada" : "Selected series",
+    change: locale.startsWith("pt") ? "Trocar série" : "Change series",
+    reviewPlaceholder: locale.startsWith("pt") ? "O que achou da série? (opcional)" : "What did you think of the series? (optional)",
+    save: locale.startsWith("pt") ? "Salvar série" : "Save series",
+    saveSuccess: locale.startsWith("pt") ? "Série salva!" : "Series saved!",
+    saveError: locale.startsWith("pt") ? "Não foi possível salvar a série." : "Could not save the series.",
+    configureFirst: locale.startsWith("pt") ? "Busque e selecione uma série primeiro." : "Search and select a series first.",
+  } : baseText;
   const [results, setResults] = useState<SearchResult[]>([]);
   const [searching, setSearching] = useState(false);
   const [searchError, setSearchError] = useState<string | null>(null);
@@ -274,13 +290,13 @@ export function AddMovieFlow({
       setSearching(true);
       setSearchError(null);
       setHasSearched(true);
-      fetch(`/api/tmdb/search?q=${encodeURIComponent(query)}`, { signal: controller.signal })
+      fetch(`/api/tmdb/${mediaType === "tv" ? "tv-search" : "search"}?q=${encodeURIComponent(query)}`, { signal: controller.signal })
         .then(async (res) => {
           const data = await res.json().catch(() => ({}));
           if (!res.ok) throw new Error(data?.error || "SEARCH_FAILED");
           return data as { results?: SearchResult[] };
         })
-        .then((data) => setResults(Array.isArray(data.results) ? data.results : []))
+        .then((data) => setResults(Array.isArray(data.results) ? data.results.map((r: any) => mediaType === "tv" ? ({ ...r, title: r.name, original_title: r.original_name, release_date: r.first_air_date, media_type: "tv" }) : r) : []))
         .catch((err: unknown) => {
           if (err instanceof Error && err.name === "AbortError") return;
           setSearchError(err instanceof Error ? err.message : t.saveError);
@@ -295,7 +311,7 @@ export function AddMovieFlow({
       controller.abort();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [q]);
+  }, [q, mediaType]);
 
   async function runSearch(e?: React.FormEvent) {
     e?.preventDefault();
@@ -305,10 +321,10 @@ export function AddMovieFlow({
     setSearchError(null);
     setHasSearched(true);
     try {
-      const res = await fetch(`/api/tmdb/search?q=${encodeURIComponent(query)}`);
+      const res = await fetch(`/api/tmdb/${mediaType === "tv" ? "tv-search" : "search"}?q=${encodeURIComponent(query)}`);
       const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(data?.error || "SEARCH_FAILED");
-      setResults(Array.isArray(data.results) ? data.results : []);
+      setResults(Array.isArray(data.results) ? data.results.map((r: any) => mediaType === "tv" ? ({ ...r, title: r.name, original_title: r.original_name, release_date: r.first_air_date, media_type: "tv" }) : r) : []);
     } catch (err) {
       setSearchError(err instanceof Error ? err.message : t.saveError);
       setResults([]);
@@ -321,10 +337,10 @@ export function AddMovieFlow({
     setLoadingDetails(tmdbId);
     setSaveError(null);
     try {
-      const res = await fetch(`/api/tmdb/movie?id=${tmdbId}`);
+      const res = await fetch(`/api/tmdb/${mediaType === "tv" ? "tv" : "movie"}?id=${tmdbId}`);
       const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(data?.error || "DETAILS_FAILED");
-      const m = data.movie as MovieDetails;
+      const m = (data.movie ?? data.series) as MovieDetails;
       setSelected(m);
       setModalOpen(true);
       setWatchedTogether(false);
@@ -422,11 +438,13 @@ export function AddMovieFlow({
     const savedToWatchlist = entries.length > 0 && entries.every((entry) => entry.status === "WATCHLIST");
 
     try {
-      const res = await fetch("/api/movies", {
+      const endpoint = mediaType === "tv" ? "/api/series" : "/api/movies";
+      const res = await fetch(endpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           tmdbId: selected.tmdbId,
+          mediaType,
           nicolas: entries.find((e) => e.profile === "nicolas"),
           ester: entries.find((e) => e.profile === "ester"),
         }),
@@ -435,14 +453,14 @@ export function AddMovieFlow({
       if (!res.ok) {
         throw new Error(typeof data?.error === "string" ? data.error : t.saveError);
       }
-      const movieId = data?.movie?.id as string | undefined;
+      const movieId = (data?.movie?.id ?? data?.series?.id) as string | undefined;
       setSuccess(true);
       playUiSound("success");
       toast.success(savedToWatchlist
         ? (locale === "pt" ? "Filme adicionado à watchlist." : "Movie added to your watchlist.")
         : t.saveSuccess);
       if (movieId) {
-        router.push(savedToWatchlist ? "/watchlist" : `/movies/${movieId}`);
+        router.push(savedToWatchlist ? "/watchlist" : mediaType === "tv" ? "/movies#series" : `/movies/${movieId}`);
         router.refresh();
       } else {
         router.push(savedToWatchlist ? "/watchlist" : "/movies");
@@ -493,6 +511,9 @@ export function AddMovieFlow({
           </div>
 
           <form onSubmit={runSearch} className="flex flex-col gap-3 sm:flex-row">
+            <div className="flex shrink-0 rounded-xl border border-white/10 bg-black/20 p-1">
+              {(["movie", "tv"] as const).map((type) => <button key={type} type="button" onClick={() => { setMediaType(type); setResults([]); setHasSearched(false); }} className={`rounded-lg px-3 py-2 text-xs font-medium ${mediaType === type ? "bg-white/10 text-white" : "text-white/45"}`}>{type === "movie" ? "Filmes" : "Séries"}</button>)}
+            </div>
             <div className="relative flex-1">
               <Search size={16} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[#7a7670]" />
               <input
@@ -537,7 +558,7 @@ export function AddMovieFlow({
               <div className="grid gap-3 sm:grid-cols-2 max-h-[720px] overflow-auto pr-1">
                 {results.map((r) => {
                   const poster = tmdbImage(r.poster_path, "w342");
-                  const year = r.release_date ? r.release_date.slice(0, 4) : "—";
+                  const year = (r.release_date || "").slice(0, 4) || "—";
                   const isSelected = selected?.tmdbId === r.id;
                   const isLoading = loadingDetails === r.id;
                   return (

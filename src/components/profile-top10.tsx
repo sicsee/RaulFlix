@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
-import { GripVertical, Plus, Trash2, Save, Search, X, Trophy, Film } from "lucide-react";
+import { GripVertical, Plus, Trash2, Save, Search, X, Trophy, Film, Tv } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { useToast } from "@/components/toast-provider";
@@ -19,6 +19,7 @@ type MovieLite = {
 type Props = {
   slug: string;
   canEdit: boolean;
+  mediaType?: "movie" | "series";
   initial: MovieLite[];
   candidates: MovieLite[]; // movies this profile has watched / can pick from
   labels: {
@@ -70,7 +71,7 @@ function rankTheme(index: number) {
   return RANK_THEMES[Math.min(index, RANK_THEMES.length - 1)];
 }
 
-export function ProfileTop10({ slug, canEdit, initial, candidates, labels }: Props) {
+export function ProfileTop10({ slug, canEdit, initial, candidates, labels, mediaType = "movie" }: Props) {
   const router = useRouter();
   const toast = useToast();
   const [items, setItems] = useState<MovieLite[]>(initial.slice(0, 10));
@@ -80,6 +81,7 @@ export function ProfileTop10({ slug, canEdit, initial, candidates, labels }: Pro
   const [pickerOpen, setPickerOpen] = useState(false);
   const [isPending, startTransition] = useTransition();
   const [draggingId, setDraggingId] = useState<string | null>(null);
+  const [editing, setEditing] = useState(false);
 
   useEffect(() => {
     if (appliedSignature.current === initialSignature) return;
@@ -141,22 +143,28 @@ export function ProfileTop10({ slug, canEdit, initial, candidates, labels }: Pro
   function save() {
     startTransition(async () => {
       try {
-        const res = await fetch(`/api/profiles/${slug}/top10`, {
+        const res = await fetch(`/api/profiles/${slug}/${mediaType === "series" ? "series-top10" : "top10"}`, {
           method: "PUT",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ movieIds: items.map((i) => i.id) }),
+          body: JSON.stringify(mediaType === "series" ? { seriesIds: items.map((i) => i.id) } : { movieIds: items.map((i) => i.id) }),
         });
         if (!res.ok) {
           const data = await res.json().catch(() => ({}));
           throw new Error((data as { error?: string })?.error || "SAVE_FAILED");
         }
         toast.success(labels.saved);
+        setEditing(false);
         router.refresh();
       } catch (err) {
         toast.error(labels.saveFailed);
       }
     });
   }
+
+  if (!editing) return <section className="space-y-4 rounded-2xl border border-white/[0.07] bg-[#161618]/70 p-4 sm:p-6">
+    <div className="flex items-center justify-between gap-3"><p className="text-sm text-white/45">{items.length}/10 {mediaType === "series" ? "séries" : "filmes"}</p>{canEdit ? <Button type="button" onClick={() => setEditing(true)} className="h-9 rounded-xl border border-white/10 bg-white/[0.04] px-4 text-sm text-white hover:bg-white/[0.08]">Editar Top 10</Button> : null}</div>
+    {items.length ? <div className="grid grid-cols-3 gap-2 sm:grid-cols-5 sm:gap-3 lg:grid-cols-8 xl:grid-cols-10">{items.map((movie, index) => <article key={movie.id} className="min-w-0"><div className="relative aspect-[2/3] overflow-hidden rounded-lg border border-white/10 bg-white/[0.04]">{movie.posterUrl ? <Image src={movie.posterUrl} alt={movie.title} fill sizes="(max-width:640px) 30vw, (max-width:1024px) 18vw, 12vw" className="object-cover"/> : null}<span className="absolute left-1.5 top-1.5 grid h-6 w-6 place-items-center rounded-full border border-white/25 bg-black/75 text-xs font-bold text-white shadow-lg" aria-label={`Posição ${index + 1}`}>{index + 1}</span></div><p className="mt-1.5 truncate text-xs font-medium text-[#F5F1EB]">{movie.title}</p><p className="text-[10px] text-white/40">{movie.releaseYear ?? "—"}</p></article>)}</div> : <p className="rounded-xl border border-dashed border-white/10 p-8 text-center text-sm text-white/50">{labels.empty}</p>}
+  </section>;
 
   return (
     <div className="space-y-5 rounded-2xl border border-white/[0.07] bg-[#161618]/70 p-4 sm:p-6 backdrop-blur-sm">
@@ -176,7 +184,7 @@ export function ProfileTop10({ slug, canEdit, initial, candidates, labels }: Pro
           <p className="mt-2 text-sm text-[#A1A1AA]">{canEdit ? labels.dragHint : labels.readOnly}</p>
         </div>
 
-        {canEdit ? <Button
+        {canEdit ? <div className="flex gap-2"><Button type="button" onClick={() => setEditing(false)} className="h-10 rounded-xl border border-white/10 bg-white/[0.04] px-4 text-sm text-white hover:bg-white/[0.08]">Cancelar</Button><Button
           type="button"
           onClick={save}
           disabled={isPending}
@@ -184,7 +192,7 @@ export function ProfileTop10({ slug, canEdit, initial, candidates, labels }: Pro
         >
           <Save className="mr-2 h-4 w-4" />
           {isPending ? labels.saving : labels.save}
-        </Button> : null}
+        </Button></div> : null}
       </div>
 
       {/* Current top 10 list */}
@@ -192,7 +200,7 @@ export function ProfileTop10({ slug, canEdit, initial, candidates, labels }: Pro
         {items.length === 0 ? (
           <div className="flex flex-col items-center justify-center gap-3 rounded-xl border border-dashed border-white/[0.1] bg-white/[0.015] px-6 py-10 text-center">
             <div className="flex h-11 w-11 items-center justify-center rounded-full bg-white/[0.04] text-white/35 ring-1 ring-white/[0.06]">
-              <Film className="h-5 w-5" />
+              {mediaType === "series" ? <Tv className="h-5 w-5" /> : <Film className="h-5 w-5" />}
             </div>
             <p className="max-w-sm text-sm leading-relaxed text-[#A1A1AA]">{labels.empty}</p>
           </div>
@@ -303,7 +311,7 @@ export function ProfileTop10({ slug, canEdit, initial, candidates, labels }: Pro
             )}
           >
             <Plus className="h-4 w-4 text-[#D4A24C]" />
-            {items.length >= 10 ? labels.limitReached : labels.add}
+              {items.length >= 10 ? labels.limitReached : labels.add}
           </button>
 
         </div>

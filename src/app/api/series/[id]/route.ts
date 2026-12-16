@@ -5,7 +5,7 @@ import { SESSION_COOKIE } from "@/lib/constants";
 import { prisma } from "@/lib/db";
 import { z } from "zod";
 
-const schema = z.object({ profile: z.enum(["nicolas", "ester"]), status: z.enum(["WATCHED", "WATCHLIST"]).optional(), rating: z.number().min(0).max(10).nullable().optional(), watchedDate: z.string().nullable().optional() });
+const schema = z.object({ profile: z.enum(["nicolas", "ester"]), status: z.enum(["WATCHED", "WATCHLIST"]).optional(), rating: z.number().min(0).max(10).nullable().optional(), watchedDate: z.string().nullable().optional(), reviewShort: z.string().max(280).nullable().optional(), isFavorite: z.boolean().optional() });
 
 export async function PATCH(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   const token = (await cookies()).get(SESSION_COOKIE)?.value;
@@ -22,8 +22,10 @@ export async function PATCH(request: NextRequest, { params }: { params: Promise<
       ...(body.data.status !== undefined ? { status: body.data.status } : {}),
       ...(body.data.rating !== undefined ? { rating: body.data.rating } : {}),
       ...(body.data.watchedDate !== undefined ? { watchedDate: body.data.watchedDate ? new Date(body.data.watchedDate) : null } : {}),
+      ...(body.data.reviewShort !== undefined ? { reviewShort: body.data.reviewShort } : {}),
+      ...(body.data.isFavorite !== undefined ? { isFavorite: body.data.isFavorite } : {}),
     },
-    create: { seriesId: id, profileId: profile.id, status: body.data.status ?? "WATCHLIST", rating: body.data.rating ?? null, watchedDate: body.data.watchedDate ? new Date(body.data.watchedDate) : null },
+    create: { seriesId: id, profileId: profile.id, status: body.data.status ?? "WATCHLIST", rating: body.data.rating ?? null, watchedDate: body.data.watchedDate ? new Date(body.data.watchedDate) : null, reviewShort: body.data.reviewShort ?? null, isFavorite: body.data.isFavorite ?? false },
   });
   return NextResponse.json({ entry });
 }
