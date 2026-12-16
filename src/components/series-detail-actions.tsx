@@ -10,9 +10,10 @@ import { useToast } from "@/components/toast-provider";
 type Profile = "nicolas" | "ester";
 type Status = "WATCHED" | "WATCHLIST";
 type Entry = { profile: Profile; status: Status; rating: number | null; watchedDate: string | null; reviewShort: string | null; isFavorite: boolean };
+type EntryInput = Omit<Entry, "profile"> & { profile: string };
 type Draft = { status: Status; rating: number | null; watchedDate: string; review: string; isFavorite: boolean };
 
-function draftFrom(entry?: Entry): Draft {
+function draftFrom(entry?: Pick<Entry, "status" | "rating" | "watchedDate" | "reviewShort" | "isFavorite">): Draft {
   return {
     status: entry?.status ?? "WATCHLIST",
     rating: entry?.rating ?? null,
@@ -22,11 +23,11 @@ function draftFrom(entry?: Entry): Draft {
   };
 }
 
-export function SeriesDetailActions({ seriesId, entries, accountProfile, isAdmin, top10 }: { seriesId: string; entries: Entry[]; accountProfile: Profile; isAdmin: boolean; top10: string[] }) {
+export function SeriesDetailActions({ seriesId, entries, accountProfile, isAdmin, top10 }: { seriesId: string; entries: EntryInput[]; accountProfile: Profile; isAdmin: boolean; top10: string[] }) {
   const router = useRouter();
   const toast = useToast();
   const [profile, setProfile] = useState<Profile>(accountProfile);
-  const [entryByProfile, setEntryByProfile] = useState<Partial<Record<Profile, Entry>>>(() => Object.fromEntries(entries.map((entry) => [entry.profile, entry])));
+  const [entryByProfile, setEntryByProfile] = useState<Partial<Record<Profile, Entry>>>(() => Object.fromEntries(entries.filter((entry) => entry.profile === "nicolas" || entry.profile === "ester").map((entry) => [entry.profile, { ...entry, profile: entry.profile as Profile }])));
   const [drafts, setDrafts] = useState<Record<Profile, Draft>>(() => ({
     nicolas: draftFrom(entries.find((entry) => entry.profile === "nicolas")),
     ester: draftFrom(entries.find((entry) => entry.profile === "ester")),
