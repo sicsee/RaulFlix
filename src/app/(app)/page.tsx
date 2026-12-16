@@ -188,7 +188,23 @@ export default async function DashboardPage() {
 
       <section className="space-y-5">
         <SectionHeader eyebrow={isPt ? "Também estamos vendo" : "Also watching"} title={isPt ? "Séries" : "Series"} href="/movies#series" linkLabel={isPt ? "Ver séries" : "View series"} />
-        {seriesResult.length ? <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">{seriesResult.map((series) => <Link key={series.id} href={`/series/${series.id}`} className="group relative aspect-[2/3] overflow-hidden rounded-xl border border-white/10 bg-white/5">{series.posterPath ? <Image src={tmdbPosterUrl(series.posterPath, "w500")!} alt={series.name} fill sizes="(max-width:640px) 45vw, 22vw" className="object-cover transition duration-300 group-hover:scale-[1.03]" /> : null}<div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 to-transparent p-3 pt-12"><p className="truncate text-sm font-semibold text-white">{series.name}</p></div></Link>)}</div> : <Link href="/movies#series" className="panel block p-5 text-sm text-white/55 hover:text-white">{isPt ? "Adicione séries para elas aparecerem aqui." : "Add series to see them here."}</Link>}
+        {seriesResult.length ? (
+          <div className="-mx-1 flex snap-x snap-mandatory gap-4 overflow-x-auto px-1 pb-2 pt-1 [scrollbar-width:thin] md:mx-0 md:grid md:grid-cols-4 md:gap-5 md:overflow-visible md:px-0 md:pb-0 xl:grid-cols-5">
+            {seriesResult.map((series) => (
+              <div key={series.id} className="w-[42vw] min-w-[150px] max-w-[220px] shrink-0 snap-start sm:w-[30vw] md:w-auto md:min-w-0 md:max-w-none">
+                <Link href={`/series/${series.id}`} className="group flex flex-col gap-2.5 rounded-[4px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]">
+                  <div className="poster-card relative aspect-[2/3] w-full overflow-hidden rounded-[4px] bg-[var(--bg-elevated)]">
+                    {series.posterPath ? <Image src={tmdbPosterUrl(series.posterPath, "w500")!} alt={series.name} fill sizes="(max-width: 640px) 50vw, (max-width: 1024px) 25vw, 16vw" className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03] group-hover:brightness-[1.03]" /> : null}
+                  </div>
+                  <div className="space-y-0.5 px-0.5">
+                    <p className="line-clamp-2 font-display text-[15px] font-medium leading-[1.3] tracking-[-0.005em] text-[var(--fg)] transition-colors duration-200 group-hover:text-[var(--accent-cream)]">{series.name}</p>
+                    <p className="font-mono text-[11px] tracking-[0.01em] text-[var(--fg-muted)]">{series.firstAirDate?.getFullYear() ?? "—"}</p>
+                  </div>
+                </Link>
+              </div>
+            ))}
+          </div>
+        ) : <Link href="/movies#series" className="panel block p-5 text-sm text-white/55 hover:text-white">{isPt ? "Adicione séries para elas aparecerem aqui." : "Add series to see them here."}</Link>}
       </section>
 
       {/* DISCOVER / SUGGESTIONS (TMDB) - client component, no function props */}
