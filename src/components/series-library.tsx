@@ -9,9 +9,10 @@ import { ProfileAvatar } from "@/components/profile-avatar";
 import { AddCatalogButton } from "@/components/add-catalog-button";
 
 type Profile = "nicolas" | "ester";
+type Props = { accountProfile: Profile; canChooseProfile: boolean; embedded?: boolean; locale?: "pt" | "en" };
 type SeriesRecord = { id: string; tmdbId: number; name: string; overview: string | null; posterPath: string | null; firstAirDate: string | null; entries: { profile: { slug: Profile; displayName: string; themeColor: string; avatarUrl: string | null }; status: "WATCHED" | "WATCHLIST"; rating: number | string | null }[] };
 
-export function SeriesLibrary({ accountProfile, canChooseProfile, embedded = false }: { accountProfile: Profile; canChooseProfile: boolean; embedded?: boolean }) {
+export function SeriesLibrary({ accountProfile, canChooseProfile, embedded = false, locale = "pt" }: Props) {
   const toast = useToast();
   const [profile, setProfile] = useState<Profile>(accountProfile);
   const [series, setSeries] = useState<SeriesRecord[]>([]);
@@ -20,11 +21,11 @@ export function SeriesLibrary({ accountProfile, canChooseProfile, embedded = fal
   const [statusFilter, setStatusFilter] = useState<"all" | "WATCHED" | "WATCHLIST">("all");
 
   const load = useCallback(async () => {
-    const response = await fetch(`/api/series?profile=${profile}&status=${statusFilter}`, { cache: "no-store" });
+    const response = await fetch(`/api/series?profile=${profile}&status=${statusFilter}&lang=${locale === "en" ? "en-US" : "pt-BR"}`, { cache: "no-store" });
     const data = await response.json();
     if (!response.ok) throw new Error(data.error || "Não foi possível carregar as séries.");
     setSeries(data.series ?? []);
-  }, [profile, statusFilter]);
+  }, [profile, statusFilter, locale]);
 
   useEffect(() => { void load().catch((error) => toast.error(error.message)); }, [load, toast]);
   async function update(id: string, body: Record<string, unknown>) {
@@ -76,7 +77,7 @@ export function SeriesLibrary({ accountProfile, canChooseProfile, embedded = fal
               return (
                 <article key={item.id} className="overflow-hidden rounded-xl border border-white/10 bg-white/[0.025]">
                   <Link href={`/series/${item.id}`} aria-label={`Abrir ${item.name}`} className="group relative block aspect-[2/3] overflow-hidden bg-white/5">
-                    {item.posterPath ? <Image src={`/api/tmdb/image?path=${encodeURIComponent(item.posterPath)}&size=w342`} alt={item.name} fill sizes="(max-width: 639px) 44vw, (max-width: 1023px) 29vw, 18vw" className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"/> : <div className="grid h-full place-items-center"><Tv/></div>}
+                    {item.posterPath ? <Image src={`/api/tmdb/image?path=${encodeURIComponent(item.posterPath)}&size=w342`} alt={item.name} fill unoptimized sizes="(max-width: 639px) 44vw, (max-width: 1023px) 29vw, 18vw" className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"/> : <div className="grid h-full place-items-center"><Tv/></div>}
                     <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 bg-gradient-to-t from-black/85 via-black/40 to-transparent p-2.5 pt-12">
                       <div className="flex -space-x-1.5">
                         {viewers.map((viewer) => (
