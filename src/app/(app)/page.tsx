@@ -25,7 +25,7 @@ export default async function DashboardPage() {
     listMovies({ status: "WATCHLIST", sort: "recent", limit: 10 }),
     listMovies({ watchedByBoth: true, status: "WATCHED", sort: "rating_desc", limit: 10 }),
     getDashboardProfiles(),
-    prisma.tvSeries.findMany({ where: { entries: { some: { status: "WATCHED" } } }, take: 4, orderBy: { updatedAt: "desc" }, select: { id: true, name: true, posterPath: true, firstAirDate: true } }),
+    prisma.tvSeries.findMany({ where: { entries: { some: { status: "WATCHED" } } }, take: 5, orderBy: { updatedAt: "desc" }, select: { id: true, name: true, posterPath: true, firstAirDate: true } }),
     prisma.tvSeries.findMany({ where: { entries: { some: { status: "WATCHLIST", profile: { slug: session?.profile ?? "nicolas" } } } }, take: 4, orderBy: { updatedAt: "desc" }, select: { id: true, name: true, posterPath: true, firstAirDate: true } }),
   ]);
   const isPt = locale === "pt";
