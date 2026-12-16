@@ -119,8 +119,8 @@ export default async function WatchlistPage({ searchParams }: Props) {
         />
       ) : (
         <>
-          <div className="stagger-grid grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
-            {items.map(renderItem)}
+          <div className="stagger-grid -mx-1 flex snap-x snap-mandatory gap-4 overflow-x-auto px-1 pb-2 [scrollbar-width:thin]">
+            {items.slice(0, 5).map((item) => <div key={`${item.kind}-${item.kind === "movie" ? item.movie.id : item.series.id}`} className="w-[42vw] min-w-[150px] max-w-[220px] shrink-0 snap-start md:w-[19vw] md:max-w-[240px]">{renderItem(item)}</div>)}
           </div>
 
           <Pagination
