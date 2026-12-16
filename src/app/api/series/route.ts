@@ -3,6 +3,7 @@ import { cookies } from "next/headers";
 import { canEditProfileCookieValue, verifySessionToken } from "@/lib/auth";
 import { SESSION_COOKIE } from "@/lib/constants";
 import { prisma } from "@/lib/db";
+import { MovieEntryStatus } from "@prisma/client";
 import { getTvDetails } from "@/lib/tmdb";
 import { z } from "zod";
 
@@ -16,9 +17,20 @@ export async function GET(request: NextRequest) {
   const profileSlug = request.nextUrl.searchParams.get("profile") === "ester" ? "ester" : session.profile ?? "nicolas";
   const profile = await prisma.profile.findUnique({ where: { slug: profileSlug } });
   if (!profile) return NextResponse.json({ error: "PROFILE_NOT_FOUND" }, { status: 404 });
+  const status = request.nextUrl.searchParams.get("status");
+  const q = request.nextUrl.searchParams.get("q")?.trim();
+  const where = {
+    entries: {
+      some: {
+        profileId: profile.id,
+        ...(status === "WATCHED" || status === "WATCHLIST" ? { status: status as MovieEntryStatus } : {}),
+      },
+    },
+    ...(q ? { name: { contains: q, mode: "insensitive" as const } } : {}),
+  };
   const [series, top10] = await Promise.all([
-    prisma.tvSeries.findMany({ orderBy: [{ name: "asc" }], include: { entries: { include: { profile: true } }, top10: { where: { profileId: profile.id }, select: { rank: true } } } }),
-    prisma.seriesTop10Item.findMany({ where: { profileId: profile.id }, include: { series: true }, orderBy: { rank: "asc" } }),
+    prisma.tvSeries.findMany({ where, orderBy: [{ name: "asc" }], select: { id: true, tmdbId: true, name: true, overview: true, posterPath: true, firstAirDate: true, entries: { where: { status: { in: ["WATCHED", "WATCHLIST"] } }, select: { status: true, rating: true, profile: { select: { slug: true, displayName: true, themeColor: true, avatarUrl: true } } } } } }),
+    request.nextUrl.searchParams.get("includeTop10") === "true" ? prisma.seriesTop10Item.findMany({ where: { profileId: profile.id }, include: { series: true }, orderBy: { rank: "asc" } }) : Promise.resolve([]),
   ]);
   return NextResponse.json({ series, top10 });
 }
