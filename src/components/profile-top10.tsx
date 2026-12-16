@@ -81,7 +81,46 @@ export function ProfileTop10({ slug, canEdit, initial, candidates, labels, media
   const [pickerOpen, setPickerOpen] = useState(false);
   const [isPending, startTransition] = useTransition();
   const [draggingId, setDraggingId] = useState<string | null>(null);
+  const pointerDrag = useRef<{ pointerId: number; id: string } | null>(null);
   const [editing, setEditing] = useState(false);
+
+  useEffect(() => {
+    function onPointerMove(event: PointerEvent) {
+      const activeDrag = pointerDrag.current;
+      if (!activeDrag || event.pointerId !== activeDrag.pointerId) return;
+
+      const target = document
+        .elementFromPoint(event.clientX, event.clientY)
+        ?.closest<HTMLElement>("[data-top10-id]");
+      const overId = target?.dataset.top10Id;
+      if (!overId || overId === activeDrag.id) return;
+
+      setItems((current) => {
+        const from = current.findIndex((item) => item.id === activeDrag.id);
+        const to = current.findIndex((item) => item.id === overId);
+        if (from < 0 || to < 0 || from === to) return current;
+        const next = [...current];
+        const [moved] = next.splice(from, 1);
+        next.splice(to, 0, moved);
+        return next;
+      });
+    }
+
+    function onPointerEnd(event: PointerEvent) {
+      if (pointerDrag.current?.pointerId !== event.pointerId) return;
+      pointerDrag.current = null;
+      setDraggingId(null);
+    }
+
+    window.addEventListener("pointermove", onPointerMove);
+    window.addEventListener("pointerup", onPointerEnd);
+    window.addEventListener("pointercancel", onPointerEnd);
+    return () => {
+      window.removeEventListener("pointermove", onPointerMove);
+      window.removeEventListener("pointerup", onPointerEnd);
+      window.removeEventListener("pointercancel", onPointerEnd);
+    };
+  }, []);
 
   useEffect(() => {
     if (appliedSignature.current === initialSignature) return;
@@ -209,6 +248,7 @@ export function ProfileTop10({ slug, canEdit, initial, candidates, labels, media
             {items.map((movie, index) => (
               <li
                 key={movie.id}
+                data-top10-id={movie.id}
                 draggable={canEdit}
                 onDragStart={() => canEdit && onDragStart(movie.id)}
                 onDragOver={(e) => canEdit && onDragOver(e, movie.id)}
@@ -221,7 +261,13 @@ export function ProfileTop10({ slug, canEdit, initial, candidates, labels, media
               >
                 {canEdit ? <button
                   type="button"
-                  className="inline-flex h-9 w-9 shrink-0 cursor-grab items-center justify-center rounded-xl text-white/30 hover:bg-white/[0.05] hover:text-white/60 active:cursor-grabbing"
+                  onPointerDown={(event) => {
+                    if (event.pointerType === "mouse") return;
+                    event.preventDefault();
+                    pointerDrag.current = { pointerId: event.pointerId, id: movie.id };
+                    setDraggingId(movie.id);
+                  }}
+                  className="inline-flex h-9 w-9 shrink-0 touch-none cursor-grab items-center justify-center rounded-xl text-white/30 hover:bg-white/[0.05] hover:text-white/60 active:cursor-grabbing"
                   aria-label="Drag"
                   tabIndex={-1}
                 >
