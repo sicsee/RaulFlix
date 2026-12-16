@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Calendar, Clock, ExternalLink, Film, Heart, Star } from "lucide-react";
+import { ArrowLeft, Calendar, Clock, ExternalLink, Film, Heart, Star } from "lucide-react";
 import { getMovieById } from "@/server/movies";
 import { getI18n } from "@/lib/locale";
 import { formatRating, formatRuntime, formatDate } from "@/lib/utils";
@@ -76,6 +76,7 @@ export default async function MovieDetailPage({
         <div className="absolute inset-0 bg-gradient-to-r from-[#0E0D0C]/90 via-[#0E0D0C]/40 to-transparent" />
 
         <div className="relative mx-auto flex min-h-[340px] max-w-6xl flex-col justify-end px-4 pb-7 pt-20 sm:min-h-[410px] sm:px-6 sm:pb-8 lg:min-h-[460px] lg:px-8">
+          <Link href="/movies" className="absolute left-4 top-5 inline-flex min-h-10 items-center gap-2 rounded-xl border border-white/10 bg-black/35 px-3 text-sm text-white/80 backdrop-blur transition hover:bg-black/55 sm:left-6 lg:left-8"><ArrowLeft size={16}/>{isPt ? "Voltar aos filmes" : "Back to movies"}</Link>
           <div className="flex flex-col gap-6 md:flex-row md:items-end md:gap-8">
             {/* Poster (desktop) */}
             <div className="hidden shrink-0 md:block">
@@ -345,12 +346,6 @@ export default async function MovieDetailPage({
               locale={locale}
             />
 
-            <Link
-              href="/movies"
-              className="inline-flex items-center gap-2 text-sm text-[#8A827A] transition hover:text-[#D5CABB]"
-            >
-              ← {t.movies_page.title}
-            </Link>
           </aside>
         </div>
       </div>
